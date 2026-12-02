@@ -60,20 +60,23 @@ Elemente. Vita. Globus. Das Regal mit den Projekten und dem Schreibtisch“.
     data-verweis="website" ein Verweis, der im Platzhalter reiner Text wird. Danach steht keine Markierung mehr da (geprüft), und
     jedes aria-labelledby, aria-describedby und aria-controls zeigt auf eine vorhandene id (geprüft).
 
-Eine private Seite in beiden Ausgaben (2. Dezember 2026, PRIVATE_SEITEN). Dominik: „Ich würde gerne ene neue Subseite machen, die
-nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet (Ich würde da gerne Briefe/romantische Briefe an meinen
-derzeitigen Crush schrieben.) Sie soll nicht öffentlich einsehbar sein ...“ und kurz darauf: „Es soll ähnlich wie die Satoshi
-Unterseite sein ... "Bitte den Link nur mit Zustimmung des Autors teilen."“ Die Seite briefe-an-juliet.html geht mit, gleich, was
-AUSGABE sagt, und sieht in beiden Ausgaben gleich aus (sie trägt keine Markierung data-nur oder data-verweis; geprüft):
+Eine private Seite in beiden Ausgaben (2. Dezember 2026, PRIVATE_SEITEN). Dominik: „Ich würde gerne eine neue Subseite machen, die
+nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet ... Sie soll nicht öffentlich einsehbar sein ...“ und kurz
+darauf: „Es soll ähnlich wie die Satoshi Unterseite sein ... ‚Bitte den Link nur mit Zustimmung des Autors teilen.‘“ Die Seite
+briefe-an-juliet.html geht mit, gleich, was AUSGABE sagt, und sieht in beiden Ausgaben gleich aus (sie trägt keine Markierung
+data-nur oder data-verweis; geprüft):
   - Unter /briefe-an-juliet (cleanUrls; /briefe-an-juliet.html leitet Vercel mit 308 dorthin), immer mit noindex: im Kopf
     <meta name="robots" content="noindex"> wie auf den übrigen Seiten mit noindex, in vercel.json dazu X-Robots-Tag noindex für
     /briefe-an-juliet, auch in der vollen Website, die sonst keinen X-Robots-Tag kennt (dort als letzte Regel unter headers, im
     Stil der Datei). Nie in der Sitemap, keine strukturierten Daten, keine Weiterleitung.
   - Canonical und Open Graph wie auf den übrigen Seiten, aber mit eigenem Vorschaubild (VORSCHAU, eine Tabelle je Seite mit Bild
-    und Alt-Text; ohne Eintrag bilder/vorschau.jpg mit VORSCHAU_ALT). Dominik: „Ich will ihr jetzt nur einen Teaser schicken der
-    Seite ... Um sie neugierig zu machen.“ Für die Briefe bilder/vorschau-briefe-an-juliet.jpg, 1200 × 630 wie jedes
-    Vorschaubild (geprüft). Das Bild entsteht später: fehlt es, baut er nicht, mit einer Meldung, die es nennt; solange der Alt-Text
-    in VORSCHAU noch [[ZU PRÜFEN …]] ist, baut er nur als Entwurf (die Meldung nennt die Zeile hier im Werkzeug).
+    und Alt-Text; ohne Eintrag bilder/vorschau.jpg mit VORSCHAU_ALT), denn der Link wird in WhatsApp und iMessage geteilt, die das
+    Bild vor dem Öffnen zeigen. Für die Briefe bilder/vorschau-briefe-an-juliet.jpg, 1200 × 630 wie jedes
+    Vorschaubild (geprüft), aus werkzeuge/vorschaubild-briefe-an-juliet.html (node website-c/werkzeuge/bilder.cjs
+    briefe-an-juliet rechnet nur dieses Bild): „Briefe an Juliet“ in der Hand der Seite, darunter die Kugel mit dem roten Faden
+    von Gran Canaria nach Coburg, links unten die Flaschenpost, das Wichtige im mittigen Quadrat (WhatsApp beschneidet oft so).
+    Fehlt das Bild, baut er nicht, mit einer Meldung, die es nennt; steht im Alt-Text in VORSCHAU [[ZU PRÜFEN …]], baut er nur
+    als Entwurf (die Meldung nennt die Zeile hier im Werkzeug).
   - Verweise: die Seite nur auf sich selbst (Anker), Impressum und Datenschutz, keine Adresse für Anfragen, nichts nach außen
     (VERWEISE_PLATZHALTER; dieselbe Regel prüft der Bau in der vollen Website). Auf sie verweist keine andere ausgelieferte Datei,
     und keine nennt sie, weder ihren Namen („briefe-an-juliet“, in jeder Schreibung) noch ihren Titel („Briefe an Juliet“): keine
@@ -195,9 +198,9 @@ VERWEISE_PLATZHALTER = {
 }
 
 # ---------- Private Seiten (2. Dezember 2026) ----------
-# Dominik: „Ich würde gerne ene neue Subseite machen, die nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet (Ich
-# würde da gerne Briefe/romantische Briefe an meinen derzeitigen Crush schrieben.) Sie soll nicht öffentlich einsehbar sein ...“,
-# kurz darauf: „Es soll ähnlich wie die Satoshi Unterseite sein ... "Bitte den Link nur mit Zustimmung des Autors teilen."“
+# Dominik: „Ich würde gerne eine neue Subseite machen, die nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet ...
+# Sie soll nicht öffentlich einsehbar sein ...“, kurz darauf: „Es soll ähnlich wie die Satoshi Unterseite sein ... ‚Bitte den Link
+# nur mit Zustimmung des Autors teilen.‘“
 # Eine private Seite geht in beiden Ausgaben mit, gleich, was AUSGABE sagt (oben im Kopf des Werkzeugs beschrieben): immer noindex
 # (im Kopf und als X-Robots-Tag), nie in der Sitemap, keine strukturierten Daten, keine Weiterleitung; sie verweist nur auf sich
 # selbst (Anker), Impressum und Datenschutz (VERWEISE_PLATZHALTER), und keine andere ausgelieferte Datei verweist auf sie oder nennt
@@ -228,11 +231,14 @@ VORSCHAU_ALT = ('Dominik Jäkel, Schriftsteller. Dominik Jäkel schreibt seit Ja
                 'berühmtesten. Rechts ein Globus mit Europa und Afrika.')
 # Das Vorschaubild für geteilte Links je Seite: (Bild, Alt-Text), ein JPEG mit 1200 × 630 (so steht es in og:image:width und
 # :height; geprüft). Eine Seite ohne eigenen Eintrag zeigt VORSCHAUBILD mit VORSCHAU_ALT. Die Briefe an Juliet bekommen ein eigenes
-# (2. Dezember 2026; Dominik: „Ich will ihr jetzt nur einen Teaser schicken der Seite ... Um sie neugierig zu machen.“). Das Bild
-# entsteht später: fehlt es in website-c/, baut er nicht; den Alt-Text hier eintragen, sobald es da ist (bis dahin offen, also nur
-# als Entwurf)
+# (2. Dezember 2026; WhatsApp und iMessage zeigen es vor dem Öffnen des Links), gerechnet
+# aus werkzeuge/vorschaubild-briefe-an-juliet.html (node website-c/werkzeuge/bilder.cjs briefe-an-juliet); fehlt es in website-c/,
+# baut er nicht. Der Alt-Text beschreibt nur, was zu sehen ist. Steht der Faden auf der Seite in Tinte (--faden: var(--tinte) in
+# briefe-an-juliet.html, ebenso in der Vorlage, dann das Bild neu rechnen), heißt es hier „ein Faden“ statt „ein roter Faden“
 VORSCHAU = {
-    'briefe-an-juliet.html': ('bilder/vorschau-briefe-an-juliet.jpg', '[[ZU PRÜFEN: Alt-Text des Vorschaubilds der Briefe]]'),
+    'briefe-an-juliet.html': ('bilder/vorschau-briefe-an-juliet.jpg',
+                              'Briefe an Juliet, mit der Hand geschrieben. Darunter ein Globus mit einem roten Faden von Gran Canaria '
+                              'nach Coburg, links unten eine Flaschenpost.'),
 }
 # Die Seiten in der Reihenfolge von FSeite.SEITEN (seite.js); die Startseite steht unter „/“
 SEITEN = ['index.html', 'satoshi.html', 'ursprung.html', 'erzaehlungen.html', 'untertext.html', 'laender.html', 'bibliothek.html',

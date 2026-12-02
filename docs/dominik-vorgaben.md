@@ -1,6 +1,6 @@
 # Dominiks Vorgaben für die Website
 
-Stand: 7. November 2026. Angelegt am 21. Oktober nach Dominiks Auftrag für Version C, seither ergänzt um V73 bis V92.
+Stand: 2. Dezember 2026. Angelegt am 21. Oktober nach Dominiks Auftrag für Version C, seither ergänzt um V73 bis V95.
 
 Diese Liste sammelt alles, was Dominik im Chat zur Website vorgegeben, gewünscht, entschieden oder korrigiert hat und was heute noch gilt. Sie ist für den Bau von Version C verbindlich. Sie steht über den Empfehlungen in `aenderungen-website-b.md`, über den Referenzen und über der Liste der KI-Merkmale.
 
@@ -707,6 +707,27 @@ Später geändert: ja, V90 (6.11.), nur für die Vita und nur in seinem Wortlaut
 
 ---
 
+## 14. Briefe an Juliet (eine private Seite)
+
+**V95. Briefe an Juliet: eine Seite, die nicht öffentlich ist, gebaut wie das digitale Exposé; die Briefe mit der Hand geschrieben, sie verblassen beim Scrollen; auf dem Globus ein roter Faden von Gran Canaria nach Coburg; eine straffe Flaschenpost; unten „Teil I der Briefe folgt … bald.“; ab Teil I mit Passwort.**
+„Ich würde gerne eine neue Subseite machen, die nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet ... Sie soll nicht öffentlich einsehbar sein ... Also kannst gerne den Globus einblenden, wo ein Faden ist ... Und wäre gut, wenn es noch eine Flaschenpost gibt. So eine ganz straffe Zeichnung ... Der erste Brief heißt Briefe an Juliet Teil I und ich werde ihn irgendwann nächste Woche schreiben. ... Die Briefe sollen handgeschrieben sein ... Kannst gerne mal Hermann Hesses Stufen als Vorbild nehmen ... Also entweder die momentanen Schriften oder was Handgeschriebenes. Es soll beim Scrollen halt verblassen. Kriegen wir das hin?“ (2.12.). Kurz darauf: „Es soll ähnlich wie die Satoshi Unterseite sein ... ‚Bitte den Link nur mit Zustimmung des Autors teilen.‘“ (2.12.). Zum zweiten Ort auf dem Globus: Coburg (2.12.). Zur Wahl unter drei Varianten: „Okay bau mir deine empfohlene Fassung B mit roter Linie aus C. Ist sehr schön geworden Claude“ (2.12.). Zum Satz unten: „Unten könnte noch besser stehen Teil I der Briefe folgt ... bald.“ (2.12.). Zu den Briefen ab Teil I: „Okay. Dann können wir es gerne mit Passwort lösen. Repo private ist etwas kompliziert“ (2.12.)
+Für den Bau:
+- **Privat wie das digitale Exposé (V87):** `briefe-an-juliet.html` geht in beiden Ausgaben mit, unter `/briefe-an-juliet`, immer mit `noindex` (im Kopf und als `X-Robots-Tag`), nie in der Sitemap, ohne strukturierte Daten. Keine andere Seite verweist auf sie oder nennt sie; sie selbst verweist nur auf Impressum und Datenschutz, nicht auf Anfragen, nicht nach außen. Den Link gibt er selbst weiter. Das prüft der Bau (`PRIVATE_SEITEN`, `VERWEISE_PLATZHALTER`).
+- **„Ähnlich wie die Satoshi Unterseite“:** oben der Kopf wie im Exposé (Name als Text, Rolle), an der Stelle der Navigation eine Stufe kleiner genau sein Satz „Bitte den Link nur mit Zustimmung des Autors teilen.“; darunter das Globusband (breit links Titel und Brief, rechts die Kugel, angeschnitten, nicht haftend; schmal die Kugel direkt unter dem Titel). Im Fuß Impressum, Datenschutz und das Kolophon mit den Schriften der Seite (V64).
+- **Handgeschrieben:** der Titel „Briefe an Juliet“, der Brief und der Satz unter der Flaschenpost in der Bad Script (Gaslight); der Rahmen (Kopf, Fuß, Namen auf der Kugel) in der Vollkorn. Echte Zeichen, kein Bild. Der Titel schreibt sich beim Laden einmal selbst.
+- **Bis Teil I** steht Hesses „Stufen“ (4. Mai 1941, in der Rechtschreibung von 1941) als Probebrief da, in der Gestalt, die jeder Brief haben wird. Unter der Flaschenpost steht „Teil I der Briefe folgt … bald.“ (vor dem „…“ ein geschütztes Leerzeichen, so beginnt keine Zeile damit), so auch die Beschreibung der Seite und damit der Text unter dem Titel der Linkvorschau. Für das Teilen in WhatsApp und iMessage ein eigenes Vorschaubild (`bilder/vorschau-briefe-an-juliet.jpg`): „Briefe an Juliet“ in der Hand, darunter die Kugel mit dem roten Faden, links unten die Flaschenpost, keine weiteren Wörter; Titel der Vorschau „Briefe an Juliet – Dominik Jäkel“.
+- **Verblassen beim Scrollen:** Zeile für Zeile nach dem tatsächlichen Umbruch, auch für Prosa (Teil I): in der Lesezone voll, darüber blasser wie Tinte, beim Zurückscrollen wieder da. Ohne Skript und bei reduzierter Bewegung verblasst nichts.
+- **Globus:** zwei Orte, Gran Canaria (Mitte der Insel) und Coburg (zuerst stand dort „Deutschland“). Dazwischen ein Faden, der sich beim ersten Sichtbarwerden von Gran Canaria nach Coburg zieht, während die Kugel aus dem ganzen Globus näherkommt (am Telefon nach gut 5 s ganz); drehen und zoomen wie sonst. Er ist rot wie rote Tinte (#9E2F28), die einzige Farbe der Seite neben Papier und Tinte (gewählt: „mit roter Linie aus C“); mit einer Zeile in der Seite (`--faden: var(--tinte);`) stünde er in Tinte.
+- **Flaschenpost:** eine straffe Strichzeichnung in Tinte: die Flasche schwimmt im Wasser, darin der gerollte Brief mit demselben roten Faden, geknotet. Sie zeichnet sich beim ersten Sichtbarwerden und schaukelt leicht.
+- **Drei Varianten** wurden gebaut (A in den jetzigen Schriften, B mit der Hand in der Bad Script, C in der Calligraffitti mit rotem Faden) und von zwei Prüfern beurteilt; beide setzen B vorn. Gewählt und im Repository: B, dazu aus C der rote Faden (auf der Kugel und um den Brief in der Flasche) und aus A die schwimmende Flasche; die Befunde der Prüfungen sind behoben.
+- **Ab Teil I mit Passwort:** Der Teaser mit „Stufen“ geht offen live. Teil I steht verschlüsselt in der Seite und wird erst im Browser mit dem Passwort lesbar; im öffentlichen Repository steht nur der verschlüsselte Text. Klartext und Passwort kommen nie ins Repository (`docs/todo.md`).
+- **Das Repository ist öffentlich:** In Werkzeugen, Doku, Änderungsprotokoll, README und in den Kommentaren der Seite stehen keine privaten Angaben; Zitate nur, wenn sie nichts Privates enthalten.
+Ort in C: `website-c/briefe-an-juliet.html`; `website-c/schrift/bad-script.woff2` mit `OFL-Bad-Script.txt`; `website-c/bilder/vorschau-briefe-an-juliet.jpg` aus `website-c/werkzeuge/vorschaubild-briefe-an-juliet.html` (`bilder.cjs briefe-an-juliet`); `website-c/werkzeuge/veroeffentlichen.py` (`PRIVATE_SEITEN`, `VORSCHAU`, `VERWEISE_PLATZHALTER`), `website-c/werkzeuge/artefakt.py` (`--hauptseite briefe-an-juliet.html`); Änderungsprotokoll, 2. Dezember; `docs/gestaltung-website-c.md` 9.11; `docs/todo.md`.
+Stand: gebaut und geprüft am 2. Dezember, noch nicht live; die Wahl ist getroffen (B mit rotem Faden).
+Später geändert: nein.
+
+---
+
 ## Übersicht 1: Seine Texte und wo sie in A stehen
 
 „Von ihm“ heißt: er hat den Text geschrieben, geschickt oder ausdrücklich gewählt. Diese Stellen ändert C nur bei Tippfehlern. „Gestrichen“ heißt: er hat den Text entfernt, er darf nicht zurückkommen.
@@ -748,6 +769,8 @@ Später geändert: ja, V90 (6.11.), nur für die Vita und nur in seinem Wortlaut
 | Kolophon | von ihm (20.10., 04:10) | alle Seiten, `p.kolophon-fuss` |
 | Leseliste, nur Titel und Autor | von ihm (19.10., 20:12) | `daten/leseliste.js` |
 | „Seite im Aufbau.“, „Digitales Exposé“ | seine Wörter (27.10., V87, V88) | C: `index.html` `#schluss p.aufbau` (nur im Platzhalter); `satoshi.html` `.expose-kopf` |
+| „Bitte den Link nur mit Zustimmung des Autors teilen.“ | seine Wörter (27.10., V87; 2.12., V95) | C: `satoshi.html` `.expose-kopf`; `briefe-an-juliet.html` `.kopf .bitte` |
+| „Briefe an Juliet“, „Teil I der Briefe folgt … bald.“ | seine Wörter (2.12., V95) | C: `briefe-an-juliet.html` `h1#titel`, `p.folgt`, Titel und Beschreibung der Seite |
 
 ## Übersicht 2: Konflikte mit `aenderungen-website-b.md`
 
@@ -797,5 +820,6 @@ Ohne Konflikt, aber durch ihn entschieden: Frage 6 (V17), Frage 9 (V22), Frage 1
 25. ~~**Vita (V90):** welche der drei Fassungen? A „Zwei Spalten, im Gleichgewicht“ (Claudes Empfehlung, im Repository), B „Das Bild zurückgenommen“ oder C „Ein Blatt“; Vergleich „Vita: drei Fassungen“. Live ist bis dahin die Vita vom 29. Oktober.~~ Beantwortet am 6. November: „Nimm A und stell es live.“
 26. ~~**Kurzvita der Startseite (V91):** Direkt unter dem neuen ersten Satz („Dominik Jäkel, Jahrgang 1995, …“) beginnt die Kurzvita mit „Er wurde 1995 in Dortmund geboren …“, 1995 steht damit zweimal kurz hintereinander. Die Jahreszahl in der Kurzvita streichen („Er wurde in Dortmund geboren …“)? Bis dahin bleibt sie.~~ Erledigt mit V92 (6.11. abends): Der neue erste Satz („Dominik Jäkel schreibt seit Jahren unter fremden Namen. …“) hat keine Jahreszahl; 1995 steht auf der Startseite nur noch in der Kurzvita, die er selbst so geschickt hat.
 27. ~~**Stationen (V90):** „2022–2024 Content Writer bei Simon-Kucher (EN/DE)“ und „2025–heute Senior Content Writer (DE/EN)“ – bei beiden (DE/EN), oder ist die umgekehrte Reihenfolge Absicht?~~ Beantwortet am 6. November abends: „(Bitte bei beiden (EN/DE) das hatte ich nicht beantwortet !)“, also bei beiden (EN/DE) (V92).
+28. ~~**Briefe an Juliet (V95):** Welche Variante: A (jetzige Schriften), B (mit der Hand, Bad Script) oder C (Calligraffitti mit rotem Faden)? Darf der Faden rot sein (die einzige Farbe der Website)? Ist ihm recht, dass der Titel „Briefe an Juliet“ mit der Hand geschrieben ist und so vom Seitentitel der übrigen Seiten abweicht?~~ Beantwortet am 2. Dezember: „Okay bau mir deine empfohlene Fassung B mit roter Linie aus C. Ist sehr schön geworden Claude“ (B mit dem roten Faden, der Titel in der Hand).
 
 Beantwortet am 24. Oktober vor dem Livegang (Dominik: „Vercel Hobby … 65 Länder bleiben. Simon-Kucher ja. Impressum und Datenschutz von mir freigegeben“), standen nicht als eigene Nummer in dieser Liste, sondern in `docs/todo.md`: **65 Länder** bleiben (V27); **Tarif bei Vercel:** Hobby (`TARIF = 'hobby'` in `website-c/werkzeuge/veroeffentlichen.py`, im Datenschutz die Fassung ohne Vertrag zur Auftragsverarbeitung); **Impressum und Datenschutz** freigegeben, die beiden Vermerke `[[ZU PRÜFEN: … freigegeben?]]` sind gelöscht. Die Angaben zu Vercel im Datenschutz stammen aus der Zwischenmeldung 2 der Vercel-Sitzung vom 24. Oktober (live gelesen).

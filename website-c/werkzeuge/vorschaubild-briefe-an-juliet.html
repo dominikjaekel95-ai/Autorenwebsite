@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vorschaubild der Briefe</title>
+<!-- Vorlage für bilder/vorschau-briefe-an-juliet.jpg (Open Graph der privaten Seite briefe-an-juliet.html, 1200 × 630), gerechnet
+     von werkzeuge/bilder.cjs (node website-c/werkzeuge/bilder.cjs briefe-an-juliet rechnet nur dieses Bild). Wird nicht
+     veröffentlicht. 2. Dezember 2026. Das Bild ist der erste Eindruck, ehe der Link geöffnet ist: WhatsApp und iMessage zeigen es
+     vor dem Öffnen, klein (rund 300 px breit) und oft aus der Mitte quadratisch beschnitten. Darum steht das Wichtige in der Mitte,
+     im Quadrat von 630 × 630: oben „Briefe an Juliet“ in der Hand der Seite (Bad Script), darunter die Kugel wie am Ende der
+     Annäherung auf der Seite, mit dem roten Faden von Gran Canaria nach Coburg und den beiden Namen in der Vollkorn. Links unten,
+     außerhalb des Quadrats, treibt die Flaschenpost, dieselbe Zeichnung wie auf der Seite, auf der Seite von Gran Canaria. Keine
+     weiteren Wörter. Farben, Schriften und Linien wie auf der Seite und in Abschnitt 4.1 der Regeln, für die kleine Ansicht
+     kräftiger: der Faden 5 px, die Kugel 2 px. Kein Verlauf, kein Schatten.
+     Steht der Faden auf der Seite in Tinte (--faden: var(--tinte)), hier --faden ebenso umstellen, das Bild neu rechnen und im
+     Alt-Text (VORSCHAU in werkzeuge/veroeffentlichen.py) „ein Faden“ schreiben. Pfade relativ zu website-c/werkzeuge/. -->
+<style>
+@font-face { font-family: "Vollkorn"; src: url("../schrift/vollkorn.woff2") format("woff2"); font-weight: 400 600; font-style: normal; }
+@font-face { font-family: "Bad Script"; src: url("../schrift/bad-script.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+:root {
+  --papier: #FFFEFC; --tinte: #1D1E21; --faden: #9E2F28;
+  --karte-land: #F3F3F2; --karte-grenze: #B0B3B8; --karte-kueste: #9C9DA1; --karte-gradnetz: #ECEDEE;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--papier); color: var(--tinte); }
+body { position: relative; -webkit-font-smoothing: antialiased; }
+.kugel { position: absolute; left: 0; top: 0; }
+.titel { position: absolute; left: 0; top: 34px; width: 1200px; text-align: center; font-family: "Bad Script", Georgia, serif; font-size: 104px; line-height: 120px; font-weight: 400; white-space: nowrap; }
+.flasche { position: absolute; left: 34px; top: 478px; width: 246px; height: auto; overflow: visible; }
+.flasche .strich { fill: none; stroke: var(--tinte); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.flasche .fein { stroke-width: 2.4; }
+.flasche .faden { stroke: var(--faden); stroke-width: 2.8; }
+.flasche .papier { fill: var(--papier); stroke: var(--papier); stroke-width: 6; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<svg class="kugel" width="1200" height="630" aria-hidden="true"></svg>
+<p class="titel">Briefe an Juliet</p>
+<!-- Die Flaschenpost wie auf der Seite (briefe-an-juliet.html), ohne die Angaben zum Zeichnen; Striche hier kräftiger -->
+<svg class="flasche" viewBox="12 31 280 94" aria-hidden="true">
+  <path class="strich fein" d="M18 95.6q10 3.2 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/>
+  <path class="strich fein" d="M62 108q10 -2.8 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/>
+  <path class="strich fein" d="M122 119q10 2.4 20 0t20 0t20 0t20 0"/>
+  <g transform="translate(150 62) rotate(-10) translate(-112 0)">
+    <path class="papier" d="M8 -24H132C150 -24 153 -8.5 170 -8.5H204V-10H210V10H204V8.5H170C153 8.5 150 24 132 24H8Q0 24 0 16V-16Q0 -24 8 -24Z"/>
+    <path class="strich" d="M8 -24H132C150 -24 153 -8.5 170 -8.5H204V-10H210V10H204V8.5H170C153 8.5 150 24 132 24H8Q0 24 0 16V-16Q0 -24 8 -24Z"/>
+    <path class="strich" d="M210 -7.5L222 -8.5Q225 -8.5 225 -5.5V5.5Q225 8.5 222 8.5L210 7.5"/>
+    <path class="strich fein" d="M197 -6V6"/>
+    <path class="strich fein" d="M6 -16Q10.5 0 6 16"/>
+    <path class="strich fein" d="M18 -17.5H112M120 -17.5H126"/>
+    <path class="strich fein" d="M34 1H120M34 19H120M120 1A3 9 0 0 1 120 19"/>
+    <path class="strich fein" d="M34 1A3 9 0 1 0 34 19A3 9 0 1 0 34 1M35.4 5.5A1.4 4.5 0 0 0 35.4 14.5"/>
+    <path class="strich faden" d="M73.2 1.3C74.4 6 74.4 14 73.2 18.7"/>
+    <path class="strich faden" d="M77.6 1.3C78.8 6 78.8 14 77.6 18.7"/>
+    <path class="strich faden" d="M77.55 9.2A1.25 1.25 0 1 0 75.05 9.2A1.25 1.25 0 1 0 77.55 9.2"/>
+    <path class="strich faden" d="M75.4 10.3C74.4 12.3 72.4 14.2 69.6 15.4"/>
+    <path class="strich faden" d="M76.6 10.5C76.4 12.8 75.8 15.3 74.6 17.2"/>
+  </g>
+</svg>
+<script src="../lib/d3.min.js"></script>
+<script src="../lib/topojson-client.min.js"></script>
+<script src="../daten/welt-50m.js"></script>
+<script>
+(async function () {
+  'use strict';
+  await document.fonts.load('104px "Bad Script"');
+  await document.fonts.load('30px "Vollkorn"');
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+  /* Die Kugel wie am Ende der Annäherung auf der Seite: eine Scheibe (die Lupe der Website) mit dem Radius LUPE, darin der Globus
+     K-fach vergrößert. K so groß wie möglich (höchstens 2,3 wie auf der Seite), die Mitte dazu so, dass beide Punkte und beide
+     Namen mit RAND px Abstand in der Scheibe stehen, bei gleich großem K mit dem größten Abstand (wie FSeite.blickFuer). Der Faden
+     wie auf der Seite: Großkreis von Gran Canaria nach Coburg, in der Mitte 2,2° Durchhang nach Süden */
+  const GC = { name: 'Gran Canaria', lat: 27.96, lon: -15.59 }, CO = { name: 'Coburg', lat: 50.26, lon: 10.96 };
+  const MX = 600, MY = 412, LUPE = 196, DURCHHANG = 2.2, GRAD = 26, RAND = 10;
+  const messen = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+  messen.setAttribute('font-family', 'Vollkorn'); messen.setAttribute('font-size', GRAD);
+  document.querySelector('.kugel').appendChild(messen);
+  const breite = t => { messen.textContent = t; return messen.getComputedTextLength(); };
+  // Lage der Namen: Gran Canaria unter dem Punkt (mittig), Coburg rechts daneben, wie auf der Kugel der Seite; je [x, y, Kasten]
+  const lage = (o, p) => o === GC
+    ? { x: p[0], y: p[1] + 34, anker: 'middle', kasten: [p[0] - breite(o.name) / 2, p[1] + 15, p[0] + breite(o.name) / 2, p[1] + 41] }
+    : { x: p[0] + 14, y: p[1] + 9, anker: 'start', kasten: [p[0] + 14, p[1] - 10, p[0] + 14 + breite(o.name), p[1] + 16] };
+  // Kleinster Abstand der Ecken aller Namenskästen und der Punkte zum Rand der Scheibe
+  const abstand = pr => Math.min(...[GC, CO].flatMap(o => {
+    const p = pr([o.lon, o.lat]), b = lage(o, p).kasten;
+    return [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]], p].map(([x, y]) => LUPE - Math.hypot(x - MX, y - MY));
+  }));
+  const ortho = (k, m) => d3.geoOrthographic().scale(LUPE * k).translate([MX, MY]).rotate([-m[0], -m[1]]).clipAngle(90).precision(.2);
+  let K = 2.3, proj = null;
+  for (; K >= 1.5 && !proj; K = Math.round((K - .05) * 100) / 100) {
+    let best = null;
+    for (let lon = -12; lon <= 6; lon += .5) for (let lat = 32; lat <= 46; lat += .5) {
+      const a = abstand(ortho(K, [lon, lat]));
+      if (a >= RAND && (!best || a > best.a)) best = { a, m: [lon, lat] };
+    }
+    if (best) proj = ortho(K, best.m);
+  }
+  if (!proj) proj = ortho(1.5, [-2.5, 39.5]);
+  messen.remove();
+  document.body.dataset.k = proj.scale() / LUPE;
+  const pfad = d3.geoPath(proj);
+  const welt = window.WELT_50M;
+  const land = topojson.merge(welt, welt.objects.countries.geometries);
+  const grenzen = topojson.mesh(welt, welt.objects.countries, (a, b) => a !== b);
+  const kueste = topojson.mesh(welt, welt.objects.countries, (a, b) => a === b);
+  const gross = d3.geoInterpolate([GC.lon, GC.lat], [CO.lon, CO.lat]);
+  const faden = { type: 'LineString', coordinates: d3.range(0, 1.0001, 1 / 200).map(u => { const p = gross(u); return [p[0], p[1] - DURCHHANG * Math.sin(Math.PI * u)]; }) };
+
+  const svg = d3.select('.kugel');
+  svg.append('clipPath').attr('id', 'lupe').append('circle').attr('cx', MX).attr('cy', MY).attr('r', LUPE);
+  const g = svg.append('g').attr('clip-path', 'url(#lupe)');
+  g.append('rect').attr('x', MX - LUPE).attr('y', MY - LUPE).attr('width', 2 * LUPE).attr('height', 2 * LUPE).attr('fill', css('--papier'));
+  g.append('path').datum(d3.geoGraticule10()).attr('d', pfad).attr('fill', 'none').attr('stroke', css('--karte-gradnetz')).attr('stroke-width', 1);
+  g.append('path').datum(land).attr('d', pfad).attr('fill', css('--karte-land'));
+  g.append('path').datum(grenzen).attr('d', pfad).attr('fill', 'none').attr('stroke', css('--karte-grenze')).attr('stroke-width', .9);
+  g.append('path').datum(kueste).attr('d', pfad).attr('fill', 'none').attr('stroke', css('--karte-kueste')).attr('stroke-width', 1.1);
+  g.append('path').datum(faden).attr('d', pfad).attr('fill', 'none').attr('stroke', css('--faden')).attr('stroke-width', 5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round');
+  // Die Punkte der Orte in Tinte über den Enden des Fadens, die Namen in der Vollkorn wie auf der Kugel der Seite (Gran Canaria
+  // unter dem Punkt, Coburg rechts daneben), mit Freistellung in Papier
+  [GC, CO].forEach(o => {
+    const p = proj([o.lon, o.lat]), l = lage(o, p);
+    g.append('circle').attr('cx', p[0]).attr('cy', p[1]).attr('r', 7).attr('fill', css('--tinte'));
+    g.append('text').text(o.name).attr('x', l.x).attr('y', l.y).attr('text-anchor', l.anker).attr('font-family', 'Vollkorn').attr('font-size', GRAD)
+      .attr('fill', css('--tinte')).attr('stroke', css('--papier')).attr('stroke-width', 8).attr('stroke-linejoin', 'round').attr('paint-order', 'stroke');
+  });
+  svg.append('circle').attr('cx', MX).attr('cy', MY).attr('r', LUPE).attr('fill', 'none').attr('stroke', css('--tinte')).attr('stroke-width', 2);
+  document.body.dataset.fertig = '1';
+})();
+</script>
+</body>
+</html>

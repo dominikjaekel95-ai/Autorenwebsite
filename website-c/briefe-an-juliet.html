@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefe an Juliet – Dominik Jäkel</title>
+<meta name="description" content="Teil I der Briefe folgt&nbsp;… bald.">
+<meta name="theme-color" content="#FFFEFC">
+<script>document.documentElement.classList.add('js');</script>
+<!-- Einblenden in Folge (FSeite.folge): erst der Titel, der Globus zuletzt. Schon hier gesetzt, damit vor dem ersten Bild nichts
+     aufblitzt; ohne Skript, im verborgenen Tab und bei reduzierter Bewegung wird nichts verborgen. Nach der Zurück- oder Vor-Taste
+     (.zurueck) steht alles sofort, ohne Schreiben des Titels. Beim Neuladen ohne Anker beginnt die Seite oben, nicht an der letzten
+     Stelle (wie auf satoshi.html): scrollRestoration „manual“, bis kurz nach dem Laden wieder nach oben, solange niemand tippt,
+     wischt, klickt, am Rad dreht oder eine Taste drückt. Danach und beim Verlassen gilt wieder „auto“ -->
+<script>(function (h) { var n; try { n = performance.getEntriesByType('navigation')[0]; } catch (e) {} if (n && n.type === 'reload' && !location.hash && 'scrollRestoration' in history) { var a = function () { history.scrollRestoration = 'auto'; }, z = function () { if (window.scrollY) window.scrollTo(0, 0); }, w = function () { window.removeEventListener('scroll', z); }; history.scrollRestoration = 'manual'; window.addEventListener('scroll', z, { passive: true }); ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(function (t) { window.addEventListener(t, w, { capture: true, passive: true }); }); window.addEventListener('load', function () { setTimeout(function () { w(); a(); }, 500); }); window.addEventListener('pagehide', a); } if (n && n.type === 'back_forward') h.classList.add('zurueck'); else if (window.matchMedia && matchMedia('(prefers-reduced-motion: no-preference)').matches && !document.hidden) h.classList.add('folge'); })(document.documentElement);</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="schrift/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="schrift/bad-script.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Vorgeladen werden die beiden Schriften, die diese Seite setzt: die Vollkorn (Kopf, Fuß, Namen auf der Kugel) und die Bad Script
+     (Titel, Brief, „Teil I der Briefe folgt … bald.“). Die IM Fell setzt sie nicht; sie wird weder vorgeladen noch geladen. Auch
+     die kursive Vollkorn setzt sie nicht und lädt sie nicht vor; seite.js lädt sie aber beim Start wie auf jeder Seite (schriften()
+     in der Navigation) -->
+<link rel="stylesheet" href="stil.css">
+<style>
+/* Briefe an Juliet, eine private Seite (2. Dezember 2026). Dominik: „Ich würde gerne eine neue Subseite machen, die nicht öffentlich
+   ist ... Also kannst gerne den Globus einblenden, wo ein Faden ist ... Und wäre gut, wenn es noch eine Flaschenpost gibt. So eine
+   ganz straffe Zeichnung ... Die Briefe sollen handgeschrieben sein ... Es soll beim Scrollen halt verblassen.“ Kurz darauf: „Es soll
+   ähnlich wie die Satoshi Unterseite sein ... ‚Bitte den Link nur mit Zustimmung des Autors teilen.‘“ Auf dem Globus zwei Orte,
+   Gran Canaria und Coburg. Zur Wahl: „Okay bau mir deine empfohlene Fassung B mit roter Linie aus C. Ist sehr schön geworden
+   Claude“; zum Satz unten: „Unten könnte noch besser stehen Teil I der Briefe folgt ... bald.“
+   Endfassung: Variante B (die Handschrift) mit dem roten Faden aus Variante C. Der Rahmen gehört der Website und steht in ihren
+   Schriften: der Kopf wie im digitalen Exposé (Name und Rolle, an der Stelle der Navigation eine Stufe kleiner die Bitte), der Fuß,
+   die Namen auf der Kugel, alles in der Vollkorn. Was zu den Briefen gehört, ist mit der Hand geschrieben, in der Bad Script
+   (Gaslight): der Titel „Briefe an Juliet“, der Brief und der Satz unter der Flasche, „Teil I der Briefe folgt … bald.“. Keine
+   dritte Schrift, die IM Fell steht hier nicht.
+   Eine einzige Farbe neben Papier und Tinte: der rote Faden (--faden), auf der Kugel von Gran Canaria nach Coburg und um den
+   gerollten Brief in der Flasche.
+   Aufbau wie satoshi.html: breit links Kopf, Titel und der Brief, rechts die Kugel, am rechten Fensterrand angeschnitten, nicht
+   haftend, und unter ihr, an ihrer Kante, die Flaschenpost mit dem Satz auf der Linie der Unterschrift; schmal (Telefon, Tablet)
+   die Kugel direkt unter dem Titel, dann der Brief, dann die Flaschenpost. Dann der Fuß.
+   Der Titel schreibt sich beim Laden einmal selbst (statt des Einflugs auf Satoshi), dann blendet die Kugel ein (FSeite.folge),
+   dann kommt sie aus dem ganzen Globus näher, und im selben Zug zieht sich der Faden von Gran Canaria nach Coburg.
+   Beim Scrollen verblasst, was über die Lesezone nach oben wandert, wie Tinte (Skript unten): der Brief Zeile für Zeile nach dem
+   tatsächlichen Umbruch, dazu Kopf und Titel. Kugel, Faden, Flasche und der Satz darunter verblassen nicht. */
+
+@font-face { font-family: "Bad Script"; src: url("schrift/bad-script.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+/* Die Handschrift: Grad des Briefs am Desktop 21 px, schmal mit der Breite (17 bis 20 px), so dass bei 393 px (ein gängiges
+   Telefon) und auch bei 360 px jeder der 22 Verse auf einer Zeile steht; der längste, „Der uns beschützt und der uns hilft, zu
+   leben.“, misst in der Bad Script 17,8 Geviert. Zeilenhöhe 1,25 z: die Schrift hat lange Ober- und Unterlängen und braucht mehr Luft als
+   der Lesetext. Unter der Kugel steht keine Tafel: breit wird sie darum größer (--tafel-h nur 1,5 z statt 6,5 z). Der Kopf ohne
+   Navigation ist 5,25 z hoch (1,5 z oben, Name, Rolle, 1 z, die Bitte in einer Zeile): breit steht der Titel so 1 z unter der Bitte
+   wie auf Satoshi die Navigation unter der Rolle, und die Kugel beginnt weiter ½ z unter dem oberen Rand */
+:root {
+  --hand: "Bad Script", var(--schrift);
+  --g-hand: 1.3125rem;                         /* 21 px */
+  --g-hand-titel: 3rem;                        /* 48 px, „Briefe an Juliet“ */
+  --g-hand-ueber: 1.75rem;                     /* 28 px, „Stufen“ */
+  --zh-hand: calc(var(--z) * 1.25);
+  --tafel-h: calc(var(--z) * 1.5);
+  --kopf-h: calc(var(--z) * 5.25);
+  /* Der Faden, rot wie rote Tinte (aus Variante C): auf der Kugel von Gran Canaria nach Coburg und um den Brief in der Flasche.
+     Das Skript der Kugel liest die Farbe von hier. Soll er wieder in Tinte stehen, genügt diese eine Zeile:
+       --faden: var(--tinte);                                                                                                   */
+  --faden: #9E2F28;
+}
+@media (max-width: 62rem) {
+  :root {
+    --g-hand: clamp(1.0625rem, 4.8vw, 1.25rem);
+    --g-hand-titel: clamp(1.875rem, 9.2vw, 2.625rem);
+    --g-hand-ueber: clamp(1.375rem, 6.2vw, 1.625rem);
+  }
+}
+.hand { font-family: var(--hand); font-weight: 400; font-variant-numeric: lining-nums proportional-nums; hyphens: manual; -webkit-hyphens: manual; }
+
+/* ---------- Kopf ---------- */
+/* An der Stelle der Navigation, 1 z unter der Rolle, eine Stufe kleiner die Bitte (wie .expose-bitte auf satoshi.html) */
+.kopf .bitte { margin-top: var(--z); font-size: var(--g-klein); line-height: var(--zh-klein); text-wrap: balance; hyphens: manual; -webkit-hyphens: manual; }
+
+/* ---------- Globusband ---------- */
+/* Der Titel in der Hand. Breit 48 px, schmal mit der Breite; eine Zeile, die Zeile 1,5 z (eine Stufe der Regel, wie der
+   Seitentitel) */
+.globusseite > .seitentitel { margin: var(--z) 0 0; font-size: var(--g-hand-titel); line-height: var(--zh-gross); }
+/* Wortkästen für das Schreiben: Inline-Blöcke (sonst wirkt weder die Maske noch die leichte Neigung), mit Rand nach allen Seiten,
+   der die Schwünge der Buchstaben einschließt (das J reicht weit nach links und unten), und ebenso großem negativem Rand: die Zeile
+   ändert sich dadurch nicht. Diese Wörter sind für Lesehilfen verborgen; vorgelesen wird der Titel einmal als schlichter Text
+   (.titel-vorlesen, unsichtbar, wie der erste Satz der Startseite), der beim Markieren und Kopieren nicht doppelt mitzählt */
+.seitentitel .w { display: inline-block; padding: .3em .35em .5em .45em; margin: -.3em -.35em -.5em -.45em; }
+.seitentitel .titel-vorlesen { -webkit-user-select: none; user-select: none; }
+/* Höchstens 1200 ms wartet der Titel auf seine Schrift. Läuft das Skript nicht weiter, steht er nach 2 s von selbst da */
+.seitentitel.wartet .w { opacity: 0; animation: titel-notfall 0s linear 2s forwards; }
+@keyframes titel-notfall { to { opacity: 1; } }
+/* Ohne Skript: keine Kugel */
+html:not(.js) .globusseite > .globus { display: none; }
+/* Der Faden auf einer eigenen Leinwand über der Kugel, unter den Namen; sie nimmt keinen Zeiger an, gedreht wird die Kugel */
+.flaeche canvas.faden { position: absolute; left: 0; top: 0; pointer-events: none; cursor: auto; }
+
+/* ---------- Der Brief ---------- */
+/* Breit links neben der Kugel, 2 z unter dem Titel; schmal 2 z unter der Kugel. Jeder Vers eine Zeile; wo die Breite nicht
+   reicht, bricht er mit hängendem Einzug. Strophen 1 z auseinander. Das Skript legt jedes Wort in eine schlichte Spanne, ohne
+   Verschiebung oder Neigung (für das Verblassen nach Zeilen); ohne Skript steht der Brief genau so da. Prosa (Teil I) steht in
+   Absätzen <p class="absatz">, ¾ z auseinander (stil.css) */
+.brief { margin-top: var(--z-zwei); font-size: var(--g-hand); line-height: var(--zh-hand); text-wrap: wrap; }
+.brief-titel { font-size: var(--g-hand-ueber); line-height: var(--zh-gross); margin-bottom: var(--z-halb); }
+.strophe + .strophe { margin-top: var(--z); }
+.vers { display: block; padding-left: 1.2em; text-indent: -1.2em; }
+/* Die Zeilenwechsel stehen im Quelltext auch als <br>: für Leseansichten ohne Stil; hier übernehmen das die Verse */
+.strophe br { display: none; }
+.unterschrift { margin-top: var(--z); }
+
+/* ---------- Flaschenpost und „Teil I der Briefe folgt … bald.“ ----------
+   Schmal unter dem Brief, 3 z darunter. Breit in der Spalte der Kugel an ihrer Kante, immer unter ihr (eigene Zeile im Raster,
+   unten), unten bündig mit dem Brief: der Satz darunter steht auf einer Linie mit „Hermann Hesse, 4. Mai 1941“, die Flasche treibt
+   darüber. Der Satz in einer Zeile, wo sie reicht, sonst ausgeglichen umbrochen; vor dem „…“ ein geschütztes Leerzeichen, so
+   beginnt keine Zeile damit. Ist ein Brief kürzer als die Kugel, steht die Flasche unter der Kugel, nie in ihr. Beim Lesen links
+   bleibt sie stehen, während der Brief verblasst */
+.globusseite > .nachschrift { margin-top: var(--z-drei); }
+@media (min-width: 62.0625rem) {
+  /* Die Kugel reicht über die Zeilen 1 bis 3, der Brief über 2 bis 4; Zeile 3 (1fr) wächst, bis beide passen. Die Flasche steht in
+     Zeile 4 (wie in Variante C), der Zusatz darunter in Zeile 5 */
+  .globusseite { grid-template-rows: auto auto 1fr auto auto; }
+  .globusseite > .globus { grid-row: 1 / 4; }
+  .globusseite > .brief { grid-row: 2 / 5; }
+  .globusseite > .nachschrift { grid-column: 3; grid-row: 4; align-self: end; justify-self: start; max-width: none; margin: var(--z-zwei) 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
+  /* Der Satz unter der Flasche ist 1,2-mal so groß wie die Unterschrift, bei gleicher Zeilenhöhe: seine Grundlinie stünde darum
+     tiefer, um die halbe Differenz von Ober- und Unterlänge der Bad Script (1,324 und 0,648 Geviert) mal dem Unterschied der Grade,
+     dazu rundet der Browser beide Längen auf ganze Pixel; gemessen 2 px bei 21 px, also 0,095 Grad des Briefs. So weit rückt er
+     hinauf, ohne dass sich ein Abstand im Raster ändert (kein Rand, 5.1): beide stehen auf einer Linie */
+  .globusseite > .nachschrift .folgt { position: relative; top: calc(var(--g-hand) * -.095); }
+  .globusseite > .zusatz { grid-column: 3; grid-row: 5; justify-self: start; max-width: none; margin: 0 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
+}
+.flasche { display: block; width: min(100%, 15.5rem); height: auto; overflow: visible; }
+@media (min-width: 62.0625rem) { .flasche { width: 18.5rem; } }
+/* Striche in Tinte, runde Enden, keine Fläche außer Papier. Die Stärke steht in Einheiten der Zeichnung (280 breit): am Telefon
+   (248 px) die Flasche 1,2 px, das Feine 1 px, der Faden 1,1 px; am Desktop (296 px) 1,4, 1,2 und 1,3 px. Der Körper der Flasche
+   ist mit Papier gefüllt (.papier) und hat einen schmalen Rand in Papier: er deckt die vordere Welle ab, die so unter dem Boden
+   hervorläuft, und sie endet mit einer feinen Lücke vor dem Glas statt in einem Fleck, wo zwei Striche flach zusammenliefen. Nicht
+   mit vector-effect: non-scaling-stroke, sonst rechnet Chromium die Strichmuster des Zeichnens nicht mehr genau in Pfadlängen */
+.flasche .strich { fill: none; stroke: var(--tinte); stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; }
+.flasche .fein { stroke-width: 1.15; }
+.flasche .faden { stroke: var(--faden); stroke-width: 1.25; }
+.flasche .papier { fill: var(--papier); stroke: var(--papier); stroke-width: 3.2; stroke-linejoin: round; }
+.folgt { margin-top: var(--z-viertel); font-size: calc(var(--g-hand) * 1.2); line-height: var(--zh-hand); text-wrap: balance; }
+/* Der Zusatz direkt unter dem Satz, wie ein Nachsatz: in der Hand, eine Stufe kleiner (im Grad des Briefs), ohne Punkt, wo nötig
+   ausgeglichen umbrochen; „SK-Workload“ und „Madame Juliet“ trennt kein Zeilenwechsel (.nw). Er verblasst nicht. Breit steht er in
+   einer eigenen Zeile des Rasters unter der Flasche: so bleibt der Satz darüber auf der Linie der Unterschrift */
+.globusseite > .zusatz { font-size: var(--g-hand); line-height: var(--zh-hand); text-wrap: balance; }
+/* Sich selbst zeichnen (Skript): bis dahin ist jeder Strich ein Strich der Länge null, ohne Punkte der runden Enden, und das Papier
+   des Körpers noch durchsichtig */
+.flasche.wartet .strich { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
+.flasche.wartet .papier { opacity: 0; }
+/* Danach schaukelt die Flasche leicht im Wasser, um die Mitte ihres Bodens, rund 7 s je Hin und Her, wie eine Sinuskurve; außer
+   Sicht hält sie an (.ruht, Skript) */
+.flasche .boot { transform-box: fill-box; transform-origin: 45% 92%; }
+.flasche.schaukelt .boot { animation: schaukeln 7.2s linear infinite; }
+.flasche.schaukelt.ruht .boot { animation-play-state: paused; }
+@keyframes schaukeln {
+  0% { transform: rotate(0deg) translateY(0); animation-timing-function: cubic-bezier(.33, .6, .6, 1); }
+  25% { transform: rotate(1deg) translateY(-.5px); animation-timing-function: cubic-bezier(.4, 0, .67, .4); }
+  50% { transform: rotate(0deg) translateY(0); animation-timing-function: cubic-bezier(.33, .6, .6, 1); }
+  75% { transform: rotate(-1deg) translateY(.5px); animation-timing-function: cubic-bezier(.4, 0, .67, .4); }
+  100% { transform: rotate(0deg) translateY(0); }
+}
+</style>
+</head>
+<body class="mit-globus">
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+<!-- Privat wie das digitale Exposé: noindex, nicht in der Sitemap, von keiner anderen Seite verlinkt; das regelt der Bau
+     (PRIVATE_SEITEN in werkzeuge/veroeffentlichen.py). Die Seite verweist nur auf Impressum und Datenschutz. Keine Markierung
+     data-nur: sie sieht in beiden Ausgaben gleich aus -->
+<header class="kopf">
+  <p class="briefkopf"><span class="name">Dominik Jäkel</span> <span class="rolle">Schriftsteller</span></p>
+  <p class="bitte">Bitte den Link nur mit Zustimmung des Autors teilen.</p>
+</header>
+
+<main id="inhalt">
+<section class="globusseite" aria-labelledby="titel">
+  <h1 class="seitentitel hand" id="titel">Briefe an Juliet</h1>
+  <script>
+  /* Der Titel schreibt sich beim Laden einmal selbst, Wort für Wort von links nach rechts, mit einer weichen Kante wie nasse Tinte
+     und einem kurzen Absetzen zwischen den Wörtern (rund 1,1 s). Er wartet höchstens 1200 ms auf die Bad Script; so lange ist er
+     unsichtbar, sein Platz ist reserviert. Ist sie dann nicht da, steht er ohne Schreiben. Bei reduzierter Bewegung, im verborgenen
+     Tab und nach der Zurück-Taste steht er sofort. Die Kugel richtet sich nach ihm (el.flug meldet Beginn und Textmoment wie der
+     Vorspann auf Satoshi; FSeite.folge unten). Jedes Wort bekommt einen Hauch eigener Grundlinie und Neigung, fest aus dem Wort
+     gerechnet. Diese Wörter sind für Lesehilfen verborgen (aria-hidden); vorgelesen wird der Titel einmal als schlichter Text,
+     unsichtbar davor (.titel-vorlesen), wie der erste Satz der Startseite: so liest VoiceOver „Briefe an Juliet“ in einem Zug */
+  (function () {
+    'use strict';
+    var el = document.getElementById('titel');
+    if (!el) return;
+    var html = document.documentElement;
+    var still = function () { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); };
+    var hash = function (s) { var h = 2166136261 >>> 0; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; };
+    var text = el.textContent.trim().replace(/[ \t\r\n]+/g, ' ');
+    var vorlesen = document.createElement('span');
+    vorlesen.className = 'unsichtbar titel-vorlesen';
+    vorlesen.textContent = text;
+    var schrift = document.createElement('span');
+    schrift.className = 'titel-schrift';
+    schrift.setAttribute('aria-hidden', 'true');
+    var woerter = text.split(' ').map(function (t, i) {
+      if (i) schrift.appendChild(document.createTextNode(' '));
+      var w = document.createElement('span');
+      w.className = 'w';
+      w.textContent = t;
+      var h = hash(t + '|' + i), a = (h % 1009) / 1009 - .5, b = ((h >>> 11) % 1013) / 1013 - .5;
+      w.style.transform = 'translateY(' + (.03 * Math.sin(i * .9 + 1.3) + .016 * a).toFixed(4) + 'em) rotate(' + (1.1 * b).toFixed(3) + 'deg)';
+      schrift.appendChild(w);
+      return w;
+    });
+    el.textContent = '';
+    el.appendChild(vorlesen);
+    el.appendChild(schrift);
+    var flugJetzt = function () {};
+    el.flug = new Promise(function (r) { flugJetzt = r; });
+    if (still() || !html.classList.contains('folge') || !woerter[0].animate) { flugJetzt(null); return; }
+
+    var stil = document.body.style;
+    var MASKE = 'maskImage' in stil ? 'mask' : 'webkitMaskImage' in stil ? 'webkitMask' : '';
+    if (!MASKE) { flugJetzt(null); return; }
+    el.classList.add('wartet');
+    var SCHRIFT = '48px "Bad Script"';
+    var laden = document.fonts && document.fonts.load ? document.fonts.load(SCHRIFT).then(function (l) { return !!(l && l.length); }) : Promise.resolve(false);
+    var ab = performance.now();
+    Promise.race([laden, new Promise(function (r) { setTimeout(function () { r(false); }, 1200); })]).catch(function () { return false; })
+      .then(function (da) {
+        // Hat das Notnetz im Stil den Titel schon gezeigt (das Skript stand länger als 2 s), schreibt er sich nicht mehr
+        var schonDa = getComputedStyle(woerter[0]).opacity === '1';
+        el.classList.remove('wartet');
+        if (da && !schonDa && !still() && performance.now() - ab <= 1300) schreiben(); else flugJetzt(null);
+      });
+
+    /* Je Wort eine Maske: links Tinte, rechts nichts, dazwischen eine weiche Kante von einem halben Geviert. Sie wandert in
+       TEMPO px je ms über das Wort (so braucht ein langes Wort länger), dann ABSETZEN ms Pause. Danach fällt die Maske weg */
+    function schreiben() {
+      var em = parseFloat(getComputedStyle(el).fontSize) || 40, KANTE = .5 * em, TEMPO = .36, ABSETZEN = 120;
+      var t = 0, laeufe = [];
+      woerter.forEach(function (w) {
+        var b = w.getBoundingClientRect().width;
+        var dauer = Math.max(240, b / TEMPO);
+        w.style[MASKE + 'Image'] = 'linear-gradient(to right, #000 ' + b.toFixed(1) + 'px, transparent ' + (b + KANTE).toFixed(1) + 'px)';
+        w.style[MASKE + 'Size'] = (2 * b + KANTE).toFixed(1) + 'px 100%';
+        w.style[MASKE + 'Repeat'] = 'no-repeat';
+        var von = {}, bis = {};
+        von[MASKE + 'Position'] = -(b + KANTE).toFixed(1) + 'px 0px';
+        bis[MASKE + 'Position'] = '0px 0px';
+        laeufe.push(w.animate([von, bis], { duration: dauer, delay: t, easing: 'cubic-bezier(.32, .08, .52, 1)', fill: 'both' }));
+        t += dauer + ABSETZEN;
+      });
+      var ganz = t - ABSETZEN, gemeldet = false;
+      var melden = function () {
+        if (gemeldet) return;
+        gemeldet = true;
+        var b = laeufe[0].startTime;
+        if (b == null || !isFinite(b)) b = performance.now();
+        flugJetzt({ beginn: b, tm: b + ganz * .95, ende: b + ganz });
+      };
+      if (laeufe[0].ready) laeufe[0].ready.then(melden, melden); else melden();
+      setTimeout(melden, 1000);
+      var fertig = function () {
+        woerter.forEach(function (w) { w.style[MASKE + 'Image'] = w.style[MASKE + 'Size'] = w.style[MASKE + 'Repeat'] = ''; });
+        laeufe.forEach(function (a) { try { a.cancel(); } catch (e) { /* schon fertig */ } });
+      };
+      Promise.all(laeufe.map(function (a) { return a.finished; })).then(fertig, fertig);
+    }
+  })();
+  </script>
+
+  <figure class="globus" id="globus" data-folge="2">
+    <div class="flaeche" id="flaeche"><canvas id="globus-canvas" tabindex="0" aria-label="Globus mit Gran Canaria und Coburg, dazwischen ein Faden; Pfeiltasten drehen, Plus und Minus zoomen"></canvas><canvas class="faden" id="faden" aria-hidden="true"></canvas></div>
+    <p class="hinweis" hidden></p>
+  </figure>
+
+  <!-- Der Probebrief, bis Teil I da ist: Hermann Hesse, „Stufen“, in der Rechtschreibung von 1941 („muß“), drei Strophen mit 10, 8
+       und 4 Versen wie im Original. Ein Brief steht immer in diesem article; Prosa geht genauso (Absätze als <p class="absatz">,
+       darin auch <i> und <em>), das Verblassen folgt dem tatsächlichen Umbruch jedes Worts im article -->
+  <article class="brief hand" id="brief" aria-labelledby="brief-titel">
+    <h2 class="brief-titel" id="brief-titel">Stufen</h2>
+    <p class="strophe"><span class="vers">Wie jede Blüte welkt und jede Jugend</span><br>
+      <span class="vers">Dem Alter weicht, blüht jede Lebensstufe,</span><br>
+      <span class="vers">Blüht jede Weisheit auch und jede Tugend</span><br>
+      <span class="vers">Zu ihrer Zeit und darf nicht ewig dauern.</span><br>
+      <span class="vers">Es muß das Herz bei jedem Lebensrufe</span><br>
+      <span class="vers">Bereit zum Abschied sein und Neubeginne,</span><br>
+      <span class="vers">Um sich in Tapferkeit und ohne Trauern</span><br>
+      <span class="vers">In andre, neue Bindungen zu geben.</span><br>
+      <span class="vers">Und jedem Anfang wohnt ein Zauber inne,</span><br>
+      <span class="vers">Der uns beschützt und der uns hilft, zu leben.</span></p>
+    <p class="strophe"><span class="vers">Wir sollen heiter Raum um Raum durchschreiten,</span><br>
+      <span class="vers">An keinem wie an einer Heimat hängen,</span><br>
+      <span class="vers">Der Weltgeist will nicht fesseln uns und engen,</span><br>
+      <span class="vers">Er will uns Stuf’ um Stufe heben, weiten.</span><br>
+      <span class="vers">Kaum sind wir heimisch einem Lebenskreise</span><br>
+      <span class="vers">Und traulich eingewohnt, so droht Erschlaffen,</span><br>
+      <span class="vers">Nur wer bereit zu Aufbruch ist und Reise,</span><br>
+      <span class="vers">Mag lähmender Gewöhnung sich entraffen.</span></p>
+    <p class="strophe"><span class="vers">Es wird vielleicht auch noch die Todesstunde</span><br>
+      <span class="vers">Uns neuen Räumen jung entgegen senden,</span><br>
+      <span class="vers">Des Lebens Ruf an uns wird niemals enden…</span><br>
+      <span class="vers">Wohlan denn, Herz, nimm Abschied und gesunde!</span></p>
+    <p class="unterschrift">Hermann Hesse, 4.&nbsp;Mai 1941</p>
+  </article>
+
+  <!-- Die Flaschenpost: eine Strichzeichnung in Tinte. Eine Flasche mit Korken, rund 10° geneigt, der Hals hebt sich; der dicke
+       Glasboden und ein Lichtstreif; darin ein gerollter Brief, zweimal mit dem roten Faden umwickelt, ein Knoten, zwei hängende
+       Enden (derselbe Faden wie auf der Kugel). Sie schwimmt im Wasser wie in Variante A: ihr Körper ist mit Papier gefüllt und
+       deckt die vordere Welle ab, die links hinter ihr verschwindet und auf der fallenden Flanke (rund 28° gegen die Kante) unter
+       ihrem Boden hervorläuft; ihr Boden reicht unter die Wasserlinie. Darunter zwei kürzere Wellen. Jeder Strich hat pathLength 1,
+       Beginn und Dauer seines Zeichnens (data-ab, data-dauer, in ms). Daneben, was sie bringt -->
+  <div class="nachschrift" id="nachschrift">
+    <svg class="flasche" id="flasche" viewBox="12 31 280 94" role="img" aria-label="Flaschenpost">
+      <path class="strich fein" data-ab="0" data-dauer="900" pathLength="1" d="M18 95.6q10 3.2 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/>
+      <path class="strich fein" data-ab="220" data-dauer="760" pathLength="1" d="M62 108q10 -2.8 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0"/>
+      <path class="strich fein" data-ab="420" data-dauer="560" pathLength="1" d="M122 119q10 2.4 20 0t20 0t20 0t20 0"/>
+      <g transform="translate(150 62) rotate(-10) translate(-112 0)">
+        <g class="boot">
+          <path class="papier" data-ab="450" data-dauer="1100" d="M8 -24H132C150 -24 153 -8.5 170 -8.5H204V-10H210V10H204V8.5H170C153 8.5 150 24 132 24H8Q0 24 0 16V-16Q0 -24 8 -24Z"/>
+          <path class="strich" data-ab="450" data-dauer="1100" pathLength="1" d="M8 -24H132C150 -24 153 -8.5 170 -8.5H204V-10H210V10H204V8.5H170C153 8.5 150 24 132 24H8Q0 24 0 16V-16Q0 -24 8 -24Z"/>
+          <path class="strich" data-ab="1350" data-dauer="320" pathLength="1" d="M210 -7.5L222 -8.5Q225 -8.5 225 -5.5V5.5Q225 8.5 222 8.5L210 7.5"/>
+          <path class="strich fein" data-ab="1520" data-dauer="200" pathLength="1" d="M197 -6V6"/>
+          <path class="strich fein" data-ab="1450" data-dauer="260" pathLength="1" d="M6 -16Q10.5 0 6 16"/>
+          <path class="strich fein" data-ab="1560" data-dauer="360" pathLength="1" d="M18 -17.5H112M120 -17.5H126"/>
+          <path class="strich fein" data-ab="1680" data-dauer="420" pathLength="1" d="M34 1H120M34 19H120M120 1A3 9 0 0 1 120 19"/>
+          <path class="strich fein" data-ab="1840" data-dauer="360" pathLength="1" d="M34 1A3 9 0 1 0 34 19A3 9 0 1 0 34 1M35.4 5.5A1.4 4.5 0 0 0 35.4 14.5"/>
+          <path class="strich faden" data-ab="2060" data-dauer="200" pathLength="1" d="M73.2 1.3C74.4 6 74.4 14 73.2 18.7"/>
+          <path class="strich faden" data-ab="2200" data-dauer="200" pathLength="1" d="M77.6 1.3C78.8 6 78.8 14 77.6 18.7"/>
+          <path class="strich faden" data-ab="2360" data-dauer="140" pathLength="1" d="M77.55 9.2A1.25 1.25 0 1 0 75.05 9.2A1.25 1.25 0 1 0 77.55 9.2"/>
+          <path class="strich faden" data-ab="2440" data-dauer="240" pathLength="1" d="M75.4 10.3C74.4 12.3 72.4 14.2 69.6 15.4"/>
+          <path class="strich faden" data-ab="2460" data-dauer="240" pathLength="1" d="M76.6 10.5C76.4 12.8 75.8 15.3 74.6 17.2"/>
+        </g>
+      </g>
+    </svg>
+    <p class="folgt hand">Teil I der Briefe folgt&nbsp;… bald.</p>
+  </div>
+  <p class="zusatz hand">(Abhängig von Stimmung, <span class="nw">SK-Workload</span> und den Launen von <span class="nw">Madame Juliet</span>)</p>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="kontakt">
+    <p class="impressum"><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a></p>
+  </div>
+  <p class="kolophon-fuss">Website gesetzt aus der Vollkorn von Friedrich&nbsp;Althausen, die Briefe aus der Bad&nbsp;Script von Gaslight. Küsten und Grenzen nach Natural&nbsp;Earth.</p>
+</footer>
+
+<script src="lib/d3.min.js"></script>
+<script src="lib/topojson-client.min.js"></script>
+<script src="daten/welt-110m.js"></script>
+<script src="daten/laender-de.js"></script>
+<script src="daten/uk-landesteile.js"></script>
+<script src="globus/kern.js"></script>
+<script src="seite.js"></script>
+<script>
+/* ================= Der Brief: Verblassen =================
+   Unabhängig von seite.js und der Kugel: fehlt eins davon, verblasst der Brief trotzdem.
+   1. Jedes Wort im Brief kommt in eine schlichte Spanne (.w), ohne Verschiebung oder Neigung: ein TreeWalker geht über alle
+      Textknoten in #brief, auch in <i> und <em> und in Absätzen ohne Klasse (Teil I wird vermutlich Prosa). Zwischenräume bleiben
+      Text, getrennt wird nur an gewöhnlichem Leerraum („4. Mai“ bleibt ein Wort); schon Gewickeltes bleibt, wie es ist. Inline-
+      Spannen wie gewöhnlicher Text: Lesehilfen lesen Zeile für Zeile, Markieren und Kopieren bleiben glatt.
+   2. Verblassen beim Scrollen (Dominik: „Es soll beim scorllen halt verblassen.“). Die Lesezone beginnt bei ZONE der Fensterhöhe;
+      was darüber steht, verblasst nach oben über BAND der Fensterhöhe bis auf REST (ein Zehntel) Deckkraft, wie Tinte, die
+      verblasst, aber noch zu ahnen ist; beim Zurückscrollen kommt es wieder. Damit beim Laden nichts blass steht, beginnt die
+      Lesezone oben am Fenster und wandert mit dem ersten Scrollen an ihren Platz (min(ZONE × Höhe, scrollY)): so ist alles, was
+      höher steht, immer mindestens so blass wie das darunter. Es verblassen die Zeilen des Briefs nach dem tatsächlichen Umbruch
+      (die Wortspannen nach ihrer Lage gruppiert, neu gemessen bei jeder Größenänderung, wenn die Schrift geladen ist und wenn sich
+      darüber etwas ändert), dazu Name, Rolle, die Bitte und der Titel. Kugel, Flasche und der Satz darunter verblassen nicht.
+      Flüssig: ein passiver Zuhörer, höchstens ein requestAnimationFrame je Bild, beim Scrollen keine Messung (die Lagen stehen im
+      Speicher), geschrieben wird nur, was sich ändert. Ohne Skript und bei reduzierter Bewegung verblasst nichts. */
+(function () {
+  'use strict';
+  const brief = document.getElementById('brief');
+  if (!brief || !window.requestAnimationFrame || !document.createTreeWalker) return;
+  const ZONE = .27, BAND = .24, REST = .1;
+  const reduziert = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  // 1. Wortspannen über den ganzen Brief
+  const gang = document.createTreeWalker(brief, NodeFilter.SHOW_TEXT), knoten = [];
+  while (gang.nextNode()) {
+    const n = gang.currentNode;
+    if (/\S/.test(n.nodeValue) && !(n.parentNode.closest && n.parentNode.closest('.w'))) knoten.push(n);
+  }
+  knoten.forEach(n => {
+    const frag = document.createDocumentFragment();
+    n.nodeValue.split(/([ \t\r\n\f]+)/).forEach(t => {
+      if (!t) return;
+      if (/^[ \t\r\n\f]+$/.test(t)) { frag.appendChild(document.createTextNode(t)); return; }
+      const w = document.createElement('span');
+      w.className = 'w';
+      w.textContent = t;
+      frag.appendChild(w);
+    });
+    n.parentNode.replaceChild(frag, n);
+  });
+  const woerter = Array.from(brief.querySelectorAll('.w'));
+
+  // 2. Einheiten, die verblassen: { y (Mitte im Dokument), els, jetzt }. Eine neue Zeile beginnt, wo ein Wort um mehr als die halbe
+  // Höhe seiner Zeile tiefer steht als ihr erstes
+  const fest = ['.kopf .name', '.kopf .rolle', '.kopf .bitte', '#titel'].map(s => document.querySelector(s)).filter(Boolean);
+  let einheiten = [], bild = 0, messBild = 0, aus = reduziert.matches;
+  function messen() {
+    messBild = 0;
+    const sy = window.scrollY;
+    const neu = fest.map(el => { const r = el.getBoundingClientRect(); return { y: r.top + sy + r.height / 2, els: [el], jetzt: -1 }; });
+    let zeile = null;
+    woerter.forEach(w => {
+      const r = w.getBoundingClientRect();
+      if (!r.height) return;
+      const oben = r.top + sy;
+      if (!zeile || Math.abs(oben - zeile.oben) > r.height * .5) { zeile = { oben, unten: oben + r.height, els: [], jetzt: -1 }; neu.push(zeile); }
+      zeile.unten = Math.max(zeile.unten, oben + r.height);
+      zeile.els.push(w);
+    });
+    neu.forEach(e => { if (e.oben != null) e.y = (e.oben + e.unten) / 2; });
+    // Jede Einheit wird gleich neu geschrieben (jetzt: -1), im selben Bild: es blitzt nichts
+    einheiten = neu;
+    malen();
+  }
+  const weich = q => q * q * (3 - 2 * q);
+  function malen() {
+    bild = 0;
+    const H = window.innerHeight, sy = Math.max(0, window.scrollY);
+    const front = Math.min(H * ZONE, sy), band = H * BAND;
+    einheiten.forEach(e => {
+      let o = 1;
+      if (!aus) {
+        const y = e.y - sy;
+        if (y < front) { const q = (y - (front - band)) / band; o = q <= 0 ? REST : REST + (1 - REST) * weich(q); }
+      }
+      o = Math.round(o * 200) / 200;
+      if (o === e.jetzt) return;
+      e.jetzt = o;
+      const v = o >= 1 ? '' : String(o);
+      e.els.forEach(el => { el.style.opacity = v; });
+    });
+  }
+  const anstossen = () => { if (!bild) bild = requestAnimationFrame(malen); };
+  const neuMessen = () => { if (!messBild) messBild = requestAnimationFrame(messen); };
+  window.addEventListener('scroll', anstossen, { passive: true });
+  let uhr = 0;
+  window.addEventListener('resize', () => { anstossen(); clearTimeout(uhr); uhr = setTimeout(neuMessen, 120); }, { passive: true });
+  window.addEventListener('pageshow', neuMessen);
+  window.addEventListener('load', neuMessen);
+  if (document.fonts) {
+    if (document.fonts.load) document.fonts.load('21px "Bad Script"').then(neuMessen, () => {});
+    if (document.fonts.ready) document.fonts.ready.then(neuMessen);
+  }
+  // Ändert sich die Höhe von etwas darüber oder die Breite des Briefs (Schrift im Kopf, Fenster), wird neu gemessen
+  if ('ResizeObserver' in window) {
+    let hoehe = -1, breite = -1;
+    new ResizeObserver(() => {
+      const h = document.body.scrollHeight, b = brief.clientWidth;
+      if (h === hoehe && b === breite) return;
+      hoehe = h; breite = b;
+      neuMessen();
+    }).observe(document.body);
+  }
+  const umschalten = () => { aus = reduziert.matches; anstossen(); };
+  if (reduziert.addEventListener) reduziert.addEventListener('change', umschalten); else if (reduziert.addListener) reduziert.addListener(umschalten);
+  messen();
+})();
+
+/* ================= Kugel und Faden =================
+   Die Kugel der Website (FSeite.globus), zwei Orte: Gran Canaria (Mitte der Insel) und Coburg.
+   Keine Länder hervorgehoben, kein Weg des Kerns: dazwischen ein Faden auf einer eigenen Leinwand über der Kugel, in der Farbe
+   --faden (rot, oben im Stil; dort mit einer Zeile auf Tinte umzustellen), 1,5 px, bei einfacher Pixeldichte 1,8 px (eine schräge
+   Linie verteilt sich dort auf mehrere Pixel und würde blass), mit einem leichten Durchhang nach Süden wie ein Faden, der zwischen
+   zwei Nadeln hängt, nicht wie eine Reiseroute auf dem Großkreis. Die Punkte der beiden Orte liegen in Tinte über seinen Enden (der
+   Kern zeichnet sie darunter schon einmal). Er geht mit, wenn man dreht und zoomt: gezeichnet wird er nach jedem Bild der Kugel
+   (beimZeichnen) mit ihrer Projektion (g.projektion). Die Namen setzt FSeite wie auf allen Kugeln; sie meiden den Faden.
+   Ablauf: Die Kugel blendet nach dem Titel ein (FSeite.folge) und zeigt den ganzen Globus. ANLAUF ms, nachdem sie steht
+   (FSeite.globusSteht) und zur Hälfte im Bild ist (FSeite.imBild), kommt sie in FLUG ms näher, und im selben Zug zieht sich der
+   Faden von Gran Canaria nach Coburg; auf die Ruhe davor (FSeite.bewegungFrei) wartet sie nicht. So steht der Faden am Telefon nach
+   gut 5 s. Am Ende stehen beide Orte und der Faden groß im sichtbaren Teil der Kugel. Wer vorher an die Kugel greift, behält
+   seinen Blick, der Faden zieht sich dann dort zu Ende. Bei reduzierter Bewegung und nach der Zurück-Taste steht gleich der nahe
+   Blick mit dem ganzen Faden. */
+(function () {
+  'use strict';
+  const F = window.FSeite;
+  const figur = document.getElementById('globus');
+  if (!figur) return;
+  if (!F || !window.d3) { figur.hidden = true; return; }
+  const d3 = window.d3, $ = F.$;
+  const canvas = $('#globus-canvas'), flaeche = $('#flaeche'), fadenEl = $('#faden');
+  const GC = { name: 'Gran Canaria', lat: 27.96, lon: -15.59 }, CO = { name: 'Coburg', lat: 50.26, lon: 10.96 };
+  const ORTE = [GC, CO];
+  // Der Faden wächst mit dem Weg des Flugs (e) und ist ganz, wenn der Flug FADEN_BIS seines Wegs hinter sich hat (bei 0,97 nach rund
+  // 86 % seiner Zeit): er erreicht Coburg, während die Kugel sanft zur Ruhe kommt
+  const ANLAUF = 250, FLUG = 2200, FADEN_BIS = .97;
+  const FARBE = getComputedStyle(document.documentElement).getPropertyValue('--faden').trim() || F.FARBEN.tinte;
+  // Der Faden: Großkreis von Gran Canaria nach Coburg, in der Mitte DURCHHANG Grad nach Süden
+  const DURCHHANG = 2.2;
+  const gross = d3.geoInterpolate([GC.lon, GC.lat], [CO.lon, CO.lat]);
+  const punkt = u => { const p = gross(u); return [p[0], p[1] - DURCHHANG * Math.sin(Math.PI * u)]; };
+  /* Für die Namen: der Faden als Folge kurzer Stücke, damit kein Name auf ihm sitzt; davor je ein kurzes Stück westlich und
+     östlich von Gran Canaria, unsichtbar, nur für den Namenssetzer. Links und rechts vom Punkt ist dann kein Platz, und über ihm
+     liegt der Faden: so steht „Gran Canaria“ vom ganzen Globus bis zum nahen Blick rechts unter dem Punkt und springt während der
+     Annäherung nicht mehr von einer Seite auf die andere (in B wechselte er von links nach unten, als links der Rand zu nah kam) */
+  const SPUR = [{ lon: GC.lon - 6, lat: GC.lat }, GC, { lon: GC.lon + 5, lat: GC.lat + 1.5 }, GC]
+    .concat(d3.range(.1, 1.0001, .1).map(u => { const p = punkt(u); return { lon: p[0], lat: p[1] }; }));
+  const sanft = t => t * t * t * (t * (t * 6 - 15) + 10);
+  const ruhig = F.ruhig(), zurueck = document.documentElement.classList.contains('zurueck');
+
+  let g = null, fadenT = 0, angefasst = false, gespielt = false;
+  const fctx = fadenEl.getContext('2d');
+  function fadenMalen() {
+    if (!g || !fctx) return;
+    const S = canvas.clientWidth || 0, dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.round(S * dpr);
+    if (fadenEl.width !== W) { fadenEl.width = W; fadenEl.height = W; }
+    fctx.setTransform(1, 0, 0, 1, 0, 0);
+    fctx.clearRect(0, 0, fadenEl.width, fadenEl.height);
+    if (!(fadenT > 0) || !S) return;
+    fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const pr = g.projektion, rot = pr.rotate(), mitte = [-rot[0], -rot[1]];
+    const sichtbar = p => d3.geoDistance(p, mitte) <= Math.PI / 2 - .02;
+    // Genug Stützpunkte, dass der Faden auch stark gezoomt rund bleibt (Kugel bis 24-fach)
+    const N = Math.min(2400, Math.ceil(180 * Math.max(1, g.k() / 2)));
+    fctx.beginPath();
+    let offen = false;
+    for (let i = 0; i <= N; i++) {
+      const p = punkt(fadenT * i / N);
+      if (!sichtbar(p)) { offen = false; continue; }
+      const q = pr(p);
+      if (offen) fctx.lineTo(q[0], q[1]); else { fctx.moveTo(q[0], q[1]); offen = true; }
+    }
+    fctx.lineWidth = dpr >= 1.5 ? 1.5 : 1.8;
+    fctx.lineCap = 'round';
+    fctx.lineJoin = 'round';
+    fctx.strokeStyle = FARBE;
+    fctx.stroke();
+    // Die Punkte der beiden Orte in Tinte über den Enden des Fadens, so groß wie die des Kerns
+    fctx.fillStyle = F.FARBEN.tinte;
+    ORTE.forEach(o => {
+      if (!sichtbar([o.lon, o.lat])) return;
+      const q = pr([o.lon, o.lat]);
+      fctx.beginPath(); fctx.arc(q[0], q[1], 2.6, 0, Math.PI * 2); fctx.fill();
+    });
+  }
+
+  g = F.globus({
+    canvas, flaeche, hinweis: $('.hinweis', figur),
+    beimZeichnen: fadenMalen,
+    beimEingriff: () => { angefasst = true; },
+    namen: { orte: () => ORTE, spur: () => SPUR, aktiv: () => null }
+  });
+  if (!g) { figur.hidden = true; F.folge({}); return; }
+  // Ein Daumen, der zum Rollen schräg ansetzt, dreht die Kugel nicht (wie auf satoshi.html)
+  if (g.fingerRegel) g.fingerRegel({ ab: 10, verhaeltnis: 1.5 });
+
+  /* Die Blicke: nah (2,3-fach, breit 2,15-fach, weil der Fensterrand die Kugel dort anschneidet) und zu Beginn der ganze Globus;
+     die Mitte so, dass beide Orte im sichtbaren Teil der Leinwand gut vom Rand entfernt liegen (FSeite.blickFuer) */
+  const kNah = () => F.breit() ? 2.15 : 2.3;
+  const blick = k => F.blickFuer(canvas, ORTE, { lon: [-30, 25], lat: [12, 55], schritt: k > 1.5 ? .5 : 1, k }) || [-3, 40];
+  const nah = () => ({ mitte: blick(kNah()), k: kNah() });
+
+  function fadenZiehen(dauer) {
+    const von = fadenT, t0 = performance.now();
+    if (von >= 1) { fadenMalen(); return; }
+    (function schritt() {
+      const q = Math.min(1, (performance.now() - t0) / Math.max(1, dauer * (1 - von)));
+      fadenT = Math.max(fadenT, von + (1 - von) * sanft(q));
+      fadenMalen();
+      if (q < 1) requestAnimationFrame(schritt);
+    })();
+  }
+  function einspielen() {
+    if (gespielt) return;
+    gespielt = true;
+    if (angefasst) { fadenZiehen(1800); return; }
+    const z = nah();
+    g.fliegen(z.mitte, z.k, { dauer: FLUG, ease: sanft, delle: false, jeBild: e => { fadenT = Math.max(fadenT, Math.min(1, e / FADEN_BIS)); } })
+      .then(() => { if (fadenT < 1) fadenZiehen(1200); });
+  }
+
+  if (ruhig || zurueck) {
+    const z = nah();
+    g.ebene({ orte: ORTE, laender: false, blick: z }, { fliegen: false });
+    gespielt = true; fadenT = 1; fadenMalen();
+  } else {
+    g.ebene({ orte: ORTE, laender: false, blick: { mitte: blick(1), k: 1 } }, { fliegen: false });
+    // ANLAUF ms, nachdem die Kugel steht und zur Hälfte im Bild ist (beides zuerst erfüllt, gleich in welcher Reihenfolge)
+    let gesehen = () => {};
+    const imBild = new Promise(r => { gesehen = r; });
+    F.imBild(flaeche, { starten: () => gesehen() });
+    Promise.all([F.globusSteht, imBild]).then(() => setTimeout(einspielen, ANLAUF));
+  }
+
+  // Einblenden in Folge: erst der Titel (er schreibt sich), dann die Kugel; ohne Schreiben eine Sekunde nach dem ersten Bild
+  F.folge({ text: F.textmoment(document.getElementById('titel')), lesen: plan => plan.flog ? 3 : 0, kugel: () => g });
+
+  // Neue Breite: der nahe Blick neu, solange niemand die Kugel bewegt hat und nichts fliegt
+  let warte = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(warte);
+    warte = setTimeout(() => {
+      if (!angefasst && !g.bewegt() && (!gespielt || fadenT >= 1)) { const z = gespielt ? nah() : { mitte: blick(1), k: 1 }; g.springen(z.mitte, z.k); }
+      g.namenNeu();
+      fadenMalen();
+    }, 160);
+  });
+  F.schriften(2500).then(() => { g.zeichnen(); g.namenNeu(); });
+})();
+
+/* ================= Die Flaschenpost =================
+   Sie zeichnet sich beim ersten Sichtbarwerden einmal selbst, sobald sie zur Hälfte im Bild ist: erst die Wellen, dann die
+   Flasche in einem Zug (ihr Papier deckt dabei langsam die Welle hinter ihr ab), Korken, Boden und Glanz, der Brief, zuletzt der
+   rote Faden um ihn, zusammen rund 2,7 s (data-ab, data-dauer); dann schaukelt sie leicht, außer Sicht hält sie an (.ruht). Ob sie
+   im Bild ist, steht aus ihrer zwischengespeicherten Lage (gemessen beim Laden, bei einer Größenänderung und wenn die Seite ihre
+   Höhe ändert), beim Scrollen wird nichts gemessen; so hängt es auch nicht davon ab, wann ein IntersectionObserver sich meldet (im
+   kopflosen Chromium nach einem Bildschirmfoto erst Sekunden später). Ohne Skript und bei reduzierter Bewegung steht sie gleich
+   ganz da und ruhig. */
+(function () {
+  'use strict';
+  const svg = document.getElementById('flasche');
+  if (!svg || !svg.getBoundingClientRect) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const teile = Array.from(svg.querySelectorAll('[data-ab]'));
+  if (!teile.length || !teile[0].animate) return;
+  const KURVE = 'cubic-bezier(.45, .05, .35, 1)';
+  svg.classList.add('wartet');
+  let lage = null, bild = 0, gezeichnet = false, schaukelt = false;
+  function zeichnen() {
+    gezeichnet = true;
+    const laeufe = teile.map(t => {
+      const bilder = t.classList.contains('papier') ? [{ opacity: 0 }, { opacity: 1 }] : [{ strokeDashoffset: 1.01 }, { strokeDashoffset: 0 }];
+      return t.animate(bilder, { duration: +t.getAttribute('data-dauer') || 400, delay: +t.getAttribute('data-ab') || 0, easing: KURVE, fill: 'both' });
+    });
+    const fertig = () => {
+      svg.classList.remove('wartet');
+      laeufe.forEach(a => { try { a.cancel(); } catch (x) { /* schon fertig */ } });
+      svg.classList.add('schaukelt');
+      schaukelt = true;
+      pruefen();
+    };
+    Promise.all(laeufe.map(a => a.finished)).then(fertig, fertig);
+  }
+  // Zur Hälfte im Bild: zeichnen; gezeichnet: schaukeln, solange etwas von ihr zu sehen ist
+  function pruefen() {
+    bild = 0;
+    if (!lage || !lage.hoehe) return;
+    const y = window.scrollY, H = window.innerHeight;
+    const zuSehen = Math.min(lage.oben + lage.hoehe, y + H) - Math.max(lage.oben, y);
+    if (!gezeichnet) { if (zuSehen >= lage.hoehe * .5) zeichnen(); return; }
+    if (schaukelt) svg.classList.toggle('ruht', zuSehen <= 0);
+  }
+  function messen() {
+    const r = svg.getBoundingClientRect();
+    lage = { oben: r.top + window.scrollY, hoehe: r.height };
+    pruefen();
+  }
+  const anstossen = () => { if (!bild) bild = requestAnimationFrame(pruefen); };
+  window.addEventListener('scroll', anstossen, { passive: true });
+  let uhr = 0;
+  window.addEventListener('resize', () => { clearTimeout(uhr); uhr = setTimeout(messen, 120); }, { passive: true });
+  window.addEventListener('load', messen);
+  window.addEventListener('pageshow', messen);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(messen);
+  if ('ResizeObserver' in window) {
+    let hoehe = -1;
+    new ResizeObserver(() => { const h = document.body.scrollHeight; if (h !== hoehe) { hoehe = h; requestAnimationFrame(messen); } }).observe(document.body);
+  }
+  messen();
+})();
+</script>
+</body>
+</html>

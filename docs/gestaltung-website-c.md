@@ -1230,6 +1230,16 @@ Solange die Website offline ist, liefert der Bau (`AUSGABE = 'platzhalter'`) fü
 
 **Suchmaschinen:** `/` und seit V90 `/vita` sind indiziert und stehen in der Sitemap, beide mit der Person in den strukturierten Daten; Exposé, Impressum und Datenschutz tragen `noindex` (auch als `X-Robots-Tag`); die übrigen Adressen leiten mit 307 auf `/`.
 
+### 9.11 Briefe an Juliet (`briefe-an-juliet.html`, privat; 2. Dezember 2026, V95)
+
+Eine private Seite in beiden Ausgaben (`noindex`, nicht in der Sitemap, von keiner Seite verlinkt; `website-c/README.md`), gebaut wie das digitale Exposé (9.10): Kopf mit Name und Rolle, an der Stelle der Navigation eine Stufe kleiner „Bitte den Link nur mit Zustimmung des Autors teilen.“; das Globusband (breit links Titel und Brief, rechts die Kugel, angeschnitten, nicht haftend; schmal die Kugel direkt unter dem Titel); die Flaschenpost mit dem Satz „Teil I der Briefe folgt … bald.“; der Fuß mit Impressum, Datenschutz und dem Kolophon mit den Schriften der Seite. Sonst gelten die Regeln. Drei Ausnahmen, alle aus Dominiks Wünschen (Änderungsprotokoll, 2. Dezember):
+
+- **Handschrift** (gegen 3.1, „keine dritte Schrift“): die Bad Script (Gaslight) für alles, was zu den Briefen gehört: den Titel „Briefe an Juliet“ (48 px, schmal 30 bis 42 px, Zeile 1,5 z; er schreibt sich beim Laden einmal selbst, statt einzufliegen), den Brief (21 px, schmal 17 bis 20 px, Zeile 1,25 z, `lining-nums`) und den Satz unter der Flaschenpost (1,2-mal so groß wie der Brief, eine Zeile, vor dem „…“ ein geschütztes Leerzeichen). Der Rahmen bleibt in der Vollkorn, die IM Fell steht hier nicht.
+- **Verblassen** (gegen 4.2, „keine Transparenz für Text“): Die Zeilen des Briefs verblassen nach dem tatsächlichen Umbruch, wenn sie über die Lesezone (ab 27 % der Fensterhöhe) nach oben wandern, über 24 % der Höhe bis auf ein Zehntel; Kopf und Titel ebenso; Kugel, Flasche, der Satz darunter und der Fuß nicht. In der Lesezone steht jede Zeile voll (16,5 : 1), beim Zurückscrollen kommt alles wieder; beim Laden ist nichts blass. Ohne Skript und bei reduzierter Bewegung verblasst nichts (7.4).
+- **Der rote Faden** (gegen 08 und 4.2, „keine weiteren Farben“): `--faden` #9E2F28, ein gedecktes Rot wie rote Tinte, die einzige Farbe; nur als Faden auf der Kugel (1,5 px, bei einfacher Dichte 1,8 px, von Gran Canaria nach Coburg, mit leichtem Durchhang, die Punkte der Orte in Tinte darüber) und um den Brief in der Flasche. Von Dominik gewählt („mit roter Linie aus C“); mit `--faden: var(--tinte);` stünde er in Tinte.
+
+Bewegung: Nach dem Titel blendet die Kugel ein (Folge „Globus zuletzt“), dann kommt sie aus dem ganzen Globus näher, und im selben Zug zieht sich der Faden (am Telefon nach gut 5 s ganz). Die Flaschenpost zeichnet sich beim ersten Sichtbarwerden und schaukelt leicht, außer Sicht hält sie an. Die Flasche ist eine Strichzeichnung in Tinte, 1 bis 1,4 px, runde Enden, keine Fläche außer Papier; sie schwimmt im Wasser. Raster: `--kopf-h` 5,25 z (kein Menü), `--tafel-h` 1,5 z (keine Tafel); breit steht die Flasche in einer eigenen Zeile unter der Kugel an ihrer Kante, der Satz auf der Grundlinie der Unterschrift. Ab Teil I stehen die Briefe verschlüsselt in der Seite und werden mit einem Passwort gelesen (`docs/todo.md`); der Teaser ist offen.
+
 ---
 
 ## 10. Standardentscheidungen, die Dominik morgen prüfen sollte

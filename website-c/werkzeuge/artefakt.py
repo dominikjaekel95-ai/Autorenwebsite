@@ -16,7 +16,8 @@ Was der Bau tut:
   - Aus HTML, CSS und den eigenen Skripten (nicht aus lib/, dort stehen die Lizenzen) entfernt er alle Kommentare, auch die
     in <script> und <style> der Seiten. Ausgeliefert wird nur, was zur Seite gehört. Die übrigen Dateien bleiben Byte für Byte
     gleich.
-  - Die Hauptseite (index.html) bettet claude.ai selbst in ein Gerüst aus <!doctype html>, <head> und <body> mit
+  - Die Hauptseite (index.html; mit --hauptseite die dort genannte Seite, unten) bettet claude.ai selbst in ein Gerüst aus
+    <!doctype html>, <head> und <body> mit
     Zeichensatz und Viewport. Sie verliert deshalb ihr eigenes Gerüst: <!doctype>, <html>, <head>, <meta charset>, </head>,
     <body>, </body> und </html> fallen weg. Oben stehen danach nur Titel, Meta-Angaben, Links und Stil, dann der Inhalt
     und die Skripte, in derselben Reihenfolge wie vorher.
@@ -39,6 +40,8 @@ Zwei Ausgaben (27. Oktober), wie in der Veröffentlichung (werkzeuge/veroeffentl
                                                                         öffentlich, von der Hauptseite und vom Exposé aus
                                                                         verwiesen), Impressum, Datenschutz
   python3 website-c/werkzeuge/artefakt.py --website <zielordner>       die volle Website, gleich, was AUSGABE sagt
+  python3 website-c/werkzeuge/artefakt.py --hauptseite briefe-an-juliet.html <zielordner>
+                                                                        die Briefe an Juliet als Hauptseite (unten)
 Den Zusatz --schluss v1|v2 (die Fassung des Schlusses „Seite im Aufbau.“ am Desktop, nach SCHLUSS in veroeffentlichen.py) gibt es
 seit dem 7. November nicht mehr, mit dem Schluss selbst (Dominik: „Um ehrlich zu sein ist das Seite im Aufbau jetzt blöd und kann
 weg.“); die Fassung mit beiden: Commit a782659.
@@ -52,6 +55,20 @@ in seite.js behalten die Tabellen NACHNAMEN und BERICHTIGT nur, was diese Büche
 Seite dort verweisen darf, steht in VERWEISE_PLATZHALTER in veroeffentlichen.py (die Hauptseite nur auf die Vita, Impressum,
 Datenschutz, Anker, die Adresse für Anfragen und nach außen; auf das Exposé keine Seite, auch die Vita nicht); auch das prüft der
 Bau, die Kandidaten eines srcset eingeschlossen.
+
+Die private Seite (2. Dezember 2026; PRIVATE_SEITEN in veroeffentlichen.py, dort beschrieben). Dominik: „Ich würde gerne ene neue
+Subseite machen, die nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet“ und „Es soll ähnlich wie die Satoshi
+Unterseite sein ... "Bitte den Link nur mit Zustimmung des Autors teilen."“ briefe-an-juliet.html geht in beiden Ausgaben mit, wie
+in der Veröffentlichung; fehlt sie in website-c/, baut er nicht (dieselbe Meldung). Sie verweist in beiden Ausgaben nur auf Anker,
+Impressum und Datenschutz (VERWEISE_PLATZHALTER), und keine andere Datei, die mitgeht, verweist auf sie oder nennt ihren Namen oder
+Titel (geprüft, wie in der Veröffentlichung). Ihr Vorschaubild geht nicht mit (Open Graph schreibt nur die Veröffentlichung).
+Ein Testlink, dessen Hauptseite die Briefe sind:
+  python3 website-c/werkzeuge/artefakt.py --hauptseite briefe-an-juliet.html <zielordner>
+Die Briefe verlieren dann ihr Gerüst wie sonst index.html und stehen im Zielordner als index.html, denn auf claude.ai heißt die
+Hauptseite immer so: veröffentlicht wird wie bisher index.html als Seite und alles andere als Dateien. Mit ihr gehen Impressum und
+Datenschutz als Dateien mit, wie im Platzhalter (ohne Navigation; ihr Name im Kopf führt auf index.html, hier also zu den Briefen),
+dazu Stil, Skripte, Kern, Bibliotheken, Schriften und Icons und aus daten/ und bilder/, worauf eine dieser Dateien verweist; keine
+andere Seite. Dieser Bau folgt immer den Regeln des Platzhalters, auch wenn AUSGABE 'website' sagt (mit --website bricht er ab).
 
 Zum Schluss prüft der Bau, dass jede unveränderte Kopie der Quelle gleicht, dass in keiner ausgelieferten Text-Datei ein
 Kommentar übrig ist, und nennt Zahl und Größe der Dateien.
@@ -564,15 +581,15 @@ def ausgabe_kennzeichnen(text, seite=HAUPTSEITE):
     return text.replace('<html lang="de">', '<html lang="de" data-ausgabe="platzhalter">', 1)
 
 
-def hauptseite_umbauen(text):
+def hauptseite_umbauen(text, seite=HAUPTSEITE):
     m = re.match(r'﻿?<!doctype html>[ \t]*\n?', text, re.I)
     if not m:
-        fehler(f'{HAUPTSEITE} beginnt nicht mit <!doctype html>')
+        fehler(f'{seite} beginnt nicht mit <!doctype html>')
     text = text[m.end():]
 
     m = re.match(r'<html((?:\s+[\w-]+="[^"]*")*)\s*>[ \t]*\n?', text)
     if not m:
-        fehler(f'{HAUPTSEITE}: kein <html> nach dem Doctype')
+        fehler(f'{seite}: kein <html> nach dem Doctype')
     html_attr = attribute(m.group(1), 'html')
     if set(html_attr) - {'lang', 'data-ausgabe'}:
         fehler(f'<html> trägt mehr als lang und data-ausgabe: {html_attr}')
@@ -580,29 +597,29 @@ def hauptseite_umbauen(text):
 
     m = re.match(r'<head>[ \t]*\n?', text)
     if not m:
-        fehler(f'{HAUPTSEITE}: kein <head> nach <html>')
+        fehler(f'{seite}: kein <head> nach <html>')
     text = text[m.end():]
 
     if text.count('</head>') != 1:
-        fehler(f'{HAUPTSEITE}: </head> steht nicht genau einmal da')
+        fehler(f'{seite}: </head> steht nicht genau einmal da')
     kopf, rumpf = text.split('</head>')
 
     # Den Zeichensatz setzt das Gerüst von claude.ai; im <body> wäre er ohne Wirkung.
     kopf, n = re.subn(r'^[ \t]*<meta charset="[^"]*">[ \t]*\n', '', kopf, count=1, flags=re.M)
     if n != 1:
-        fehler(f'{HAUPTSEITE}: <meta charset> nicht gefunden')
+        fehler(f'{seite}: <meta charset> nicht gefunden')
 
     # Im Kopf dürfen nur Titel, Meta-Angaben, Links, Stil und Skripte stehen; alles andere gehörte nicht nach oben.
     ohne_bloecke = re.sub(r'<(style|script)\b[^>]*>.*?</\1>', '', kopf, flags=re.S | re.I)
     fremd = set(t.lower() for t in re.findall(r'<([a-zA-Z][\w-]*)', ohne_bloecke)) - {'title', 'meta', 'link'}
     if fremd:
-        fehler(f'{HAUPTSEITE}: unerwartete Elemente im Kopf: {sorted(fremd)}')
+        fehler(f'{seite}: unerwartete Elemente im Kopf: {sorted(fremd)}')
     if '<title>' not in kopf:
-        fehler(f'{HAUPTSEITE}: kein <title> im Kopf')
+        fehler(f'{seite}: kein <title> im Kopf')
 
     m = re.match(r'\s*<body((?:\s+[\w-]+="[^"]*")*)\s*>[ \t]*\n?', rumpf)
     if not m:
-        fehler(f'{HAUPTSEITE}: kein <body> nach </head>')
+        fehler(f'{seite}: kein <body> nach </head>')
     body_attr = attribute(m.group(1), 'body')
     if set(body_attr) - {'class'}:
         fehler(f'<body> trägt mehr als class: {body_attr}')
@@ -610,7 +627,7 @@ def hauptseite_umbauen(text):
 
     m = re.search(r'\s*</body>\s*</html>\s*$', rumpf)
     if not m:
-        fehler(f'{HAUPTSEITE} endet nicht mit </body></html>')
+        fehler(f'{seite} endet nicht mit </body></html>')
     rumpf = rumpf[:m.start()]
 
     oben = []
@@ -631,7 +648,7 @@ def hauptseite_umbauen(text):
     neu = ''.join(oben) + kopf + koerper + rumpf + '\n'
     rest = re.findall(r'<(!doctype|/?html|/?head|/?body)\b', neu, re.I)
     if rest:
-        fehler(f'{HAUPTSEITE}: nach dem Umbau stehen noch Gerüst-Tags da: {rest}')
+        fehler(f'{seite}: nach dem Umbau stehen noch Gerüst-Tags da: {rest}')
     return neu
 
 
@@ -654,11 +671,9 @@ def dateien_sammeln(v, ausgabe='website'):
             if name.startswith('.') or str(p) in AUSLASSEN:
                 continue
             alle.append(p)
-    # Nur die elf Seiten (404.html gehört zur Veröffentlichung); eine weitere Seite (etwa ein alter platzhalter.html) bricht ab
-    seiten = {p.name for p in alle if p.suffix == '.html' and len(p.parts) == 1}
-    if seiten != set(v.SEITEN):
-        fehler(f'Die Seiten in website-c/ sind nicht die elf aus SEITEN: zu viel {sorted(seiten - set(v.SEITEN))}, '
-               f'es fehlt {sorted(set(v.SEITEN) - seiten)}')
+    # Nur die elf Seiten und die privaten (404.html gehört zur Veröffentlichung); eine weitere Seite (etwa ein alter platzhalter.html)
+    # bricht ab, ebenso eine fehlende private Seite (dieselbe Meldung wie in der Veröffentlichung)
+    v.seiten_pruefen({p.name for p in alle if p.suffix == '.html' and len(p.parts) == 1})
     if ausgabe == 'platzhalter':
         weg_seiten = {Path(s) for s in v.SEITEN if s not in v.SEITEN_PLATZHALTER}
         return [p for p in alle if p not in weg_seiten], []
@@ -667,12 +682,14 @@ def dateien_sammeln(v, ausgabe='website'):
     return [p for p in alle if p not in weg], weg
 
 
-def verweise_pruefen(texte, dateien, regeln):
+def verweise_pruefen(texte, dateien, regeln, wo='im Platzhalter', auch=()):
     """Platzhalter: jeder lokale Verweis einer Seite (href, src, jeder Kandidat eines srcset) zeigt auf eine Datei, die mitgeht;
     nach außen nur https. Dazu führen die Verweise jeder Seite (<a href>, <area href>, <form action>) nur dorthin, wohin regeln
     (VERWEISE_PLATZHALTER in veroeffentlichen.py) es erlauben: eigene Seiten und, wenn erlaubt, mailto: und nach außen. Ein Anker
-    allein (#globus) bleibt auf der Seite selbst und ist immer erlaubt, wenn es sein Ziel gibt."""
-    namen = {p.as_posix() for p in dateien}
+    allein (#globus) bleibt auf der Seite selbst und ist immer erlaubt, wenn es sein Ziel gibt. In der vollen Website prüft der Bau
+    so die privaten Seiten (wo: für die Meldung). auch: Namen, die es auf claude.ai gibt, ohne dass die Datei so mitgeht (mit
+    --hauptseite steht dort unter index.html die gewählte Seite)."""
+    namen = {p.as_posix() for p in dateien} | set(auch)
     probleme = []
     for p, text in texte.items():
         if p.suffix != '.html':
@@ -704,7 +721,7 @@ def verweise_pruefen(texte, dateien, regeln):
                 if z not in namen:
                     probleme.append(f'{p}: Verweis auf {ref}, die Datei geht nicht mit')
                 elif verweis and z not in erlaubt:
-                    probleme.append(f'{p}: Verweis auf {ref} (im Platzhalter verweist diese Seite nur auf {", ".join(sorted(erlaubt))}'
+                    probleme.append(f'{p}: Verweis auf {ref} ({wo} verweist diese Seite nur auf {", ".join(sorted(erlaubt))}'
                                     f'{", mailto: und nach außen" if auch_aussen else ""})')
     if probleme:
         fehler('Verweise ins Leere oder nicht erlaubt:\n  ' + '\n  '.join(probleme))
@@ -727,12 +744,28 @@ def ziel_pruefen(ziel):
 def main():
     argumente = sys.argv[1:]
     v = veroeffentlichen_laden()
+    aufruf = 'Aufruf: python3 website-c/werkzeuge/artefakt.py [--platzhalter | --website | --hauptseite <seite>] <zielordner>'
     if '--platzhalter' in argumente and '--website' in argumente:
         fehler('--platzhalter und --website schließen einander aus')
-    ausgabe = 'platzhalter' if '--platzhalter' in argumente else 'website' if '--website' in argumente else v.AUSGABE
+    # --hauptseite: eine private Seite als Hauptseite statt index.html (2. Dezember 2026, ein Testlink für die Briefe an Juliet);
+    # dieser Bau folgt immer den Regeln des Platzhalters (Impressum und Datenschutz ohne Navigation zu Seiten, die nicht mitgehen)
+    hauptseite = HAUPTSEITE
+    if '--hauptseite' in argumente:
+        i = argumente.index('--hauptseite')
+        if i + 1 >= len(argumente) or argumente[i + 1].startswith('-'):
+            fehler(aufruf)
+        hauptseite = argumente[i + 1]
+        del argumente[i:i + 2]
+        if hauptseite not in [HAUPTSEITE] + v.PRIVATE_SEITEN:
+            fehler(f'--hauptseite {hauptseite}: erlaubt sind {HAUPTSEITE} und die privaten Seiten ({", ".join(v.PRIVATE_SEITEN)})')
+    eigene = hauptseite != HAUPTSEITE
+    if eigene and '--website' in argumente:
+        fehler(f'--hauptseite {hauptseite} baut nach den Regeln des Platzhalters (Impressum und Datenschutz ohne Navigation zu '
+               f'Seiten, die nicht mitgehen); --website geht damit nicht')
+    ausgabe = 'platzhalter' if '--platzhalter' in argumente or eigene else 'website' if '--website' in argumente else v.AUSGABE
     argumente = [a for a in argumente if a not in ('--platzhalter', '--website')]
     if len(argumente) != 1 or argumente[0].startswith('-'):
-        fehler('Aufruf: python3 website-c/werkzeuge/artefakt.py [--platzhalter | --website] <zielordner>')
+        fehler(aufruf)
     if ausgabe not in AUSGABEN:
         fehler(f'AUSGABE in veroeffentlichen.py ist {ausgabe!r}; erlaubt sind {", ".join(AUSGABEN)}')
     platz = ausgabe == 'platzhalter'
@@ -743,68 +776,93 @@ def main():
     if Path(HAUPTSEITE) not in dateien:
         fehler(f'{HAUPTSEITE} fehlt in {QUELLE}')
 
-    # Texte ohne Kommentare, die Seiten mit umgesetzten Markierungen der Ausgabe; im Platzhalter trägt die Hauptseite die Schalter
+    # Texte ohne Kommentare, die Seiten mit umgesetzten Markierungen der Ausgabe; im Platzhalter trägt die Startseite die Schalter.
+    # Die Hauptseite verliert ihr Gerüst (mit --hauptseite die gewählte Seite; die Startseite geht dann nicht mit, aus ihr lesen
+    # nur buecher_platzhalter und die Prüfung, was Zeitband und Regal zeigen)
     texte = {}
     for p in dateien:
         neu = bereinigen(p, (QUELLE / p).read_text(encoding='utf-8')) if p.suffix in TEXTDATEIEN else None
         if neu is not None and p.suffix == '.html':
             neu = ausgabe_umsetzen(neu, ausgabe, p.as_posix())
-        if p == Path(HAUPTSEITE):
-            if platz:
-                neu = ausgabe_kennzeichnen(neu)
-                # Dieselbe Prüfung der Startseite als Platzhalter wie in der Veröffentlichung (ohne den Text der Skripte)
-                probleme = []
-                v.platzhalter_seite_pruefen(re.sub(r'(<script\b[^>]*>).*?(</script>)', r'\1\2', neu, flags=re.S | re.I), probleme)
-                if probleme:
-                    fehler('Prüfung der Hauptseite fehlgeschlagen:\n  ' + '\n  '.join(probleme))
-            neu = hauptseite_umbauen(neu)
+        if p == Path(HAUPTSEITE) and platz:
+            neu = ausgabe_kennzeichnen(neu)
+            # Dieselbe Prüfung der Startseite als Platzhalter wie in der Veröffentlichung (ohne den Text der Skripte)
+            probleme = []
+            v.platzhalter_seite_pruefen(re.sub(r'(<script\b[^>]*>).*?(</script>)', r'\1\2', neu, flags=re.S | re.I), probleme)
+            if probleme:
+                fehler('Prüfung der Hauptseite fehlgeschlagen:\n  ' + '\n  '.join(probleme))
+        if p == Path(hauptseite):
+            neu = hauptseite_umbauen(neu, hauptseite)
         if p == Path('datenschutz.html'):
             neu = tarif_waehlen(neu)
         if neu is not None:
             texte[p] = neu
+    seiten_weg = sorted(s for s in v.SEITEN if s not in v.SEITEN_PLATZHALTER) if platz else []
     if platz:
         buecher_vorher = {p: buecher_zahl(texte[Path(p)]) for p in ('daten/buecher.js', 'daten/leseliste.js')}
         texte[Path('daten/buecher.js')], texte[Path('daten/leseliste.js')] = buecher_platzhalter(texte)
         texte[Path('seite.js')] = buch_tabellen_platzhalter(texte)
+        if eigene:
+            # Mit --hauptseite gehen von den Seiten nur sie selbst, Impressum und Datenschutz mit
+            mit = {hauptseite, 'impressum.html', 'datenschutz.html'}
+            andere = {p for p in dateien if p.suffix == '.html' and len(p.parts) == 1 and p.name not in mit}
+            seiten_weg = sorted(set(seiten_weg) | {p.name + (' (die Startseite)' if p.name == HAUPTSEITE else '') for p in andere})
+            dateien = [p for p in dateien if p not in andere]
+            texte = {p: t for p, t in texte.items() if p not in andere}
         # Aus daten/ und bilder/ nur, worauf eine ausgelieferte Datei verweist; kein Verweis ins Leere
         drin = v.verwiesen(dateien, texte, [])
         weg = sorted(p for p in dateien if p not in drin)
         dateien = [p for p in dateien if p in drin]
         texte = {p: t for p, t in texte.items() if p in drin}
-        verweise_pruefen(texte, dateien, v.VERWEISE_PLATZHALTER)
+        verweise_pruefen(texte, dateien, v.VERWEISE_PLATZHALTER, auch=[HAUPTSEITE] if eigene else [])
+    else:
+        # Volle Website: die privaten Seiten verweisen auch hier nur, wohin VERWEISE_PLATZHALTER es ihnen erlaubt
+        verweise_pruefen({Path(s): texte[Path(s)] for s in v.PRIVATE_SEITEN}, dateien, v.VERWEISE_PLATZHALTER, 'auch in der vollen Website')
+    # In beiden Ausgaben: keine andere Datei, die mitgeht, verweist auf eine private Seite oder nennt sie (wie in der Veröffentlichung)
+    probleme = []
+    v.privat_pruefen(dateien, lambda p: texte[p].encode('utf-8') if p in texte else (QUELLE / p).read_bytes(), probleme,
+                     [s for s in v.PRIVATE_SEITEN if Path(s) in dateien])
+    if probleme:
+        fehler('Prüfung der privaten Seiten fehlgeschlagen:\n  ' + '\n  '.join(probleme))
 
+    # Die Hauptseite steht im Zielordner als index.html (mit --hauptseite die gewählte Seite: auf claude.ai heißt die Hauptseite so)
+    ablage = lambda p: ziel / (HAUPTSEITE if p == Path(hauptseite) else p)  # noqa: E731
     bereinigt = set()
     for p in dateien:
-        (ziel / p).parent.mkdir(parents=True, exist_ok=True)
+        ablage(p).parent.mkdir(parents=True, exist_ok=True)
         if p in texte:
-            (ziel / p).write_text(texte[p], encoding='utf-8', newline='\n')
+            ablage(p).write_text(texte[p], encoding='utf-8', newline='\n')
             bereinigt.add(p)
         else:
-            shutil.copy2(QUELLE / p, ziel / p)
+            shutil.copy2(QUELLE / p, ablage(p))
 
     for p in dateien:
-        if p not in bereinigt and not filecmp.cmp(QUELLE / p, ziel / p, shallow=False):
+        if p not in bereinigt and not filecmp.cmp(QUELLE / p, ablage(p), shallow=False):
             fehler(f'{p} weicht von der Quelle ab')
     for p in bereinigt:
-        rest = (ziel / p).read_text(encoding='utf-8')
+        rest = ablage(p).read_text(encoding='utf-8')
         if '<!--' in rest or (p.suffix == '.css' and '/*' in rest):
             fehler(f'{p}: nach dem Bereinigen steht noch ein Kommentar da')
         if p.suffix == '.html' and MARKIERUNG.search(re.sub(r'(<script\b[^>]*>).*?(</script>)', r'\1\2', rest, flags=re.S | re.I)):
             fehler(f'{p}: Markierung data-nur oder data-verweis übrig')
 
-    groesse = sum((ziel / p).stat().st_size for p in dateien)
+    groesse = sum(ablage(p).stat().st_size for p in dateien)
     print(f'Bau in {ziel}')
-    print(f'Ausgabe: {ausgabe}' + (f' (Hauptseite: die Startseite als Platzhalter; dazu {", ".join(v.SEITEN_PLATZHALTER[1:])})'
-                                   if platz else ' (die volle Website)'))
+    if eigene:
+        print(f'Ausgabe: {ausgabe}, Hauptseite {hauptseite} (dazu impressum.html und datenschutz.html wie im Platzhalter, keine andere Seite)')
+    else:
+        print(f'Ausgabe: {ausgabe}' + (f' (Hauptseite: die Startseite als Platzhalter; dazu {", ".join(v.SEITEN_PLATZHALTER[1:])})'
+                                       if platz else ' (die volle Website)')
+              + f'; privat: {", ".join(v.PRIVATE_SEITEN)} (nur Anker, Impressum und Datenschutz; keine andere Datei nennt sie)')
     print(f'{len(dateien)} Dateien, {groesse / 1024:.1f} KB')
-    print(f'Hauptseite: {ziel / HAUPTSEITE} (ohne eigenes Gerüst)')
+    print(f'Hauptseite: {ziel / HAUPTSEITE} (' + (f'{hauptseite} ' if eigene else '') + 'ohne eigenes Gerüst'
+          + ('; auf claude.ai heißt die Hauptseite immer index.html, der Name im Kopf von Impressum und Datenschutz führt dort zu ihr'
+             if eigene else '') + ')')
     print(f'Ohne Kommentare: {len(bereinigt)} Dateien')
-    seiten_weg = sorted(s for s in v.SEITEN if s not in v.SEITEN_PLATZHALTER) if platz else []
     print('Ausgelassen: ' + ', '.join(sorted(AUSLASSEN) + seiten_weg + [str(p) + ' (nirgends verwiesen)' for p in weg]))
-    if platz:
+    if platz and all(Path(p) in texte for p in buecher_vorher):
         print('Bücher für Zeitband und Regal: ' + ', '.join(f'{p} {buecher_zahl(texte[Path(p)])} von {n} Einträgen'
                                                              for p, n in buecher_vorher.items()))
-
 
 if __name__ == '__main__':
     main()

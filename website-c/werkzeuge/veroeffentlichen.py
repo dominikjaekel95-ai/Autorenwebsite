@@ -26,7 +26,7 @@ Zwei Ausgaben aus derselben Quelle (27. Oktober). Dominik: „Können wir sie wi
 Platzhalter auf der Startseite. […] Einfach eine einzelne indizierte Seite ohne Verlinkungen.“, „Dann brauche ich getrennt davon
 eine Seite für Satoshi. Das bleibt. Das ist das sogenannte digitale Exposé.“ und zum Platzhalter: „Halte von der Startseite die drei
 Elemente. Vita. Globus. Das Regal mit den Projekten und dem Schreibtisch“.
-  - 'website': die volle Website mit den elf Seiten, wie unten beschrieben.
+  - 'website': die volle Website mit den elf Seiten, wie unten beschrieben (dazu in beiden Ausgaben die private Seite, unten).
   - 'platzhalter': nur sechs Seiten. Unter / steht die Startseite selbst (index.html) ohne Menü, Werkverzeichnis und „Die ganze
     Bibliothek“, seit dem 6. November mit dem Bücherregal, dem Zeitband (Dominik: „Und ich würde die gelesenen bücher auf der
     Startseite wieder reinnehmen. NUR AUF DER STARTSEITE(!) Nicht die Bibliothek. Nicht die Länder ... Also von der Startseite kann
@@ -60,19 +60,49 @@ Elemente. Vita. Globus. Das Regal mit den Projekten und dem Schreibtisch“.
     data-verweis="website" ein Verweis, der im Platzhalter reiner Text wird. Danach steht keine Markierung mehr da (geprüft), und
     jedes aria-labelledby, aria-describedby und aria-controls zeigt auf eine vorhandene id (geprüft).
 
+Eine private Seite in beiden Ausgaben (2. Dezember 2026, PRIVATE_SEITEN). Dominik: „Ich würde gerne ene neue Subseite machen, die
+nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet (Ich würde da gerne Briefe/romantische Briefe an meinen
+derzeitigen Crush schrieben.) Sie soll nicht öffentlich einsehbar sein ...“ und kurz darauf: „Es soll ähnlich wie die Satoshi
+Unterseite sein ... "Bitte den Link nur mit Zustimmung des Autors teilen."“ Die Seite briefe-an-juliet.html geht mit, gleich, was
+AUSGABE sagt, und sieht in beiden Ausgaben gleich aus (sie trägt keine Markierung data-nur oder data-verweis; geprüft):
+  - Unter /briefe-an-juliet (cleanUrls; /briefe-an-juliet.html leitet Vercel mit 308 dorthin), immer mit noindex: im Kopf
+    <meta name="robots" content="noindex"> wie auf den übrigen Seiten mit noindex, in vercel.json dazu X-Robots-Tag noindex für
+    /briefe-an-juliet, auch in der vollen Website, die sonst keinen X-Robots-Tag kennt (dort als letzte Regel unter headers, im
+    Stil der Datei). Nie in der Sitemap, keine strukturierten Daten, keine Weiterleitung.
+  - Canonical und Open Graph wie auf den übrigen Seiten, aber mit eigenem Vorschaubild (VORSCHAU, eine Tabelle je Seite mit Bild
+    und Alt-Text; ohne Eintrag bilder/vorschau.jpg mit VORSCHAU_ALT). Dominik: „Ich will ihr jetzt nur einen Teaser schicken der
+    Seite ... Um sie neugierig zu machen.“ Für die Briefe bilder/vorschau-briefe-an-juliet.jpg, 1200 × 630 wie jedes
+    Vorschaubild (geprüft). Das Bild entsteht später: fehlt es, baut er nicht, mit einer Meldung, die es nennt; solange der Alt-Text
+    in VORSCHAU noch [[ZU PRÜFEN …]] ist, baut er nur als Entwurf (die Meldung nennt die Zeile hier im Werkzeug).
+  - Verweise: die Seite nur auf sich selbst (Anker), Impressum und Datenschutz, keine Adresse für Anfragen, nichts nach außen
+    (VERWEISE_PLATZHALTER; dieselbe Regel prüft der Bau in der vollen Website). Auf sie verweist keine andere ausgelieferte Datei,
+    und keine nennt sie, weder ihren Namen („briefe-an-juliet“, in jeder Schreibung) noch ihren Titel („Briefe an Juliet“): keine
+    Seite, kein Stil, kein Skript, keine Daten, nicht sitemap.xml und nicht robots.txt (Bilder und Schriften als Bytes gelesen),
+    außer vercel.json mit ihrer Regel. Im Dateinamen trägt ihren Namen nur sie selbst und ihr Vorschaubild. Den Link gibt Dominik
+    selbst weiter. Das prüft der Bau in beiden Ausgaben.
+  - In der Seite steht „Bitte den Link nur mit Zustimmung des Autors teilen.“ (geprüft), kein Wort vom Testsystem (wie überall)
+    und nie Alexa, Amazon oder Echo (geprüft).
+  - Ohne die Seite baut er nicht: fehlt website-c/briefe-an-juliet.html, bricht er mit einer Meldung ab, die sie nennt, ehe
+    etwas geschrieben ist. Ihre Schrift liegt in schrift/ wie die übrigen und geht wie sie in beiden Ausgaben ganz mit; jede
+    Schrift dort braucht ihre Lizenz (OFL-<Name>.txt oder LICENSE-<Name>.txt, deren Name der Anfang des Dateinamens ist), sonst
+    baut er nicht.
+  - Der Bau für claude.ai (artefakt.py) nimmt die Seite in beiden Ausgaben mit; mit --hauptseite briefe-an-juliet.html baut er
+    einen Testlink, dessen Hauptseite die Briefe sind (dort beschrieben).
+
 Was der Bau tut:
   - Er kopiert website-c/ ohne werkzeuge/, README.md, versteckte Dateien und ohne Bilder aus bilder/, auf die nichts verweist.
     Alle Seiten behalten ihr Gerüst (<!doctype>, <html>, <head>, <body>), auch index.html.
   - Aus HTML, CSS und den eigenen Skripten (nicht aus lib/) entfernt er alle Kommentare, wie werkzeuge/artefakt.py.
   - Adressen ohne .html (Runde 6, S6): vercel.json hat "cleanUrls": true, Vercel liefert vita.html unter /vita aus und leitet
     /vita.html (auch /vita.html/) mit 308 dorthin weiter, ebenso /index.html auf /. Der Bau schreibt darum jeden internen
-    Verweis auf eine der elf Seiten um, „vita.html“ und „/vita.html“ auf „/vita“, „index.html“ auf „/“, Anker bleiben
+    Verweis auf eine der elf Seiten (und die private) um, „vita.html“ und „/vita.html“ auf „/vita“, „index.html“ auf „/“, Anker bleiben
     („bibliothek.html#zeit-1“ wird „/bibliothek#zeit-1“): in href der Seiten und in den Zeichenketten der eigenen Skripte
     (FSeite.SEITEN in seite.js). In website-c/ bleiben die .html-Verweise, der Testlink auf claude.ai braucht sie.
   - Im Datenschutz lässt er nach TARIF eine der beiden Fassungen des Absatzes zur Auftragsverarbeitung stehen
     (data-tarif="pro" oder "hobby") und löscht die andere und die Markierung davor; mit TARIF = None bleiben alle drei.
   - In den Kopf jeder Seite außer 404.html schreibt er Canonical, og:title (der <title>), og:description (die vorhandene
-    Meta-Beschreibung), og:url, og:image (bilder/vorschau.jpg), og:locale de_DE und twitter:card summary_large_image.
+    Meta-Beschreibung), og:url, og:image (bilder/vorschau.jpg, für eine Seite mit eigenem Eintrag in VORSCHAU ihr Bild) mit
+    og:image:alt, og:locale de_DE und twitter:card summary_large_image.
   - Strukturierte Daten (Runde 6, S5) als <script type="application/ld+json"> im Kopf, nicht ausführbar, darum ohne Hash in
     der CSP: Person auf der Startseite und der Vita, Book auf Satoshi, BookSeries mit den drei Bänden auf Ursprünge. Alles
     kommt aus den Seiten selbst (Kurzvita, Überschriften, Meta-Beschreibungen) oder aus den festen Angaben unten (PERSON_*),
@@ -82,11 +112,12 @@ Was der Bau tut:
     So erlaubt die CSP genau diese Skripte und kein anderes, ohne 'unsafe-inline'.
   - Er schreibt sitemap.xml mit den elf Seiten und robots.txt (alles erlaubt, Verweis auf die Sitemap). lastmod ist das Datum
     des Baus, außer eine Seite (mit ihren Skripten und Stilen) ist gleich geblieben: dann bleibt das lastmod des letzten Baus.
+    Die private Seite steht nie darin, auch robots.txt nennt sie nicht (ein Disallow verriete die Adresse).
     Seiten mit noindex fehlen in der Sitemap: im Entwurf die mit offenen Stellen, und lesen.html, solange daten/texte.js keinen
     Text hat (Runde 6, S3). Dann trägt lesen.html auch noindex. Ebenso erzaehlungen.html und untertext.html, solange es keinen
     Text ihrer Art gibt (Dominik, 24. Oktober: „Erzählungen und Untertext bis zum ersten Text rausnehmen“). Das prüft der Bau
     jedes Mal selbst; mit dem ersten Text stehen die Seiten wieder in der Sitemap, ohne noindex.
-  - vercel.json, 404.html, die Icons und das Vorschaubild gehen mit.
+  - vercel.json, 404.html, die Icons und die Vorschaubilder gehen mit.
   - Steht in einer ausgelieferten Datei noch „[[ZU PRÜFEN“, baut er nicht, außer mit --entwurf. Dann nennt er jede Stelle, und
     die Seiten mit offenen Stellen bekommen <meta name="robots" content="noindex">, damit kein Entwurf in Suchmaschinen landet.
   - Ist in seite.js NEWSLETTER = true, aber der Abschnitt „Newsletter“ fehlt im Datenschutz oder der Dank nach dem Eintragen
@@ -96,8 +127,9 @@ Er baut zuerst in einen versteckten Ordner neben dem Ziel und prüft dort: keine
 seinen Hash in der CSP (die strukturierten Daten sind gültiges JSON mit Adressen ohne .html), keine Ereignis-Attribute (onclick=) und keine javascript:-Verweise, keine Ressource von fremden
 Servern, Verweise nach außen nur aus AUSSEN_ERLAUBT (mit rel="noopener", ohne target), jeder lokale Verweis zeigt auf eine
 ausgelieferte Datei und kein interner Verweis endet noch auf .html, jede Seite hat Icons und Vorschau-Angaben, kein Wort vom
-Testsystem (auch nicht von claude.ai oder Anthropic) in den Seiten, Stilen und eigenen Skripten, vercel.json hat alle Header. Erst wenn alles stimmt, ersetzt er das Ziel. Ein abgebrochener Bau lässt
-den alten Stand stehen.
+Testsystem (auch nicht von claude.ai oder Anthropic) in den Seiten, Stilen und eigenen Skripten, vercel.json hat alle Header, die
+private Seite hat noindex, X-Robots-Tag, Dominiks Bitte und nur ihre Verweise, und keine andere Datei nennt sie (oben). Erst wenn
+alles stimmt, ersetzt er das Ziel. Ein abgebrochener Bau lässt den alten Stand stehen.
 """
 import base64
 import datetime
@@ -156,7 +188,24 @@ VERWEISE_PLATZHALTER = {
     'impressum.html': ({'index.html', 'impressum.html', 'datenschutz.html'}, True),
     'datenschutz.html': ({'index.html', 'impressum.html', 'datenschutz.html'}, True),
     '404.html': ({'index.html', 'impressum.html', 'datenschutz.html'}, True),
+    # Die Briefe an Juliet (2. Dezember 2026; Dominik: „die nicht öffentlich ist“): nur Anker auf der Seite selbst, Impressum und
+    # Datenschutz (§ 5 DDG, DSGVO); keine Adresse für Anfragen, nichts nach außen, keine andere eigene Seite. Dieselbe Regel gilt
+    # in der vollen Website (pruefen)
+    'briefe-an-juliet.html': ({'impressum.html', 'datenschutz.html'}, False),
 }
+
+# ---------- Private Seiten (2. Dezember 2026) ----------
+# Dominik: „Ich würde gerne ene neue Subseite machen, die nicht öffentlich ist ... https://dominikjaekel.de/briefe-an-juliet (Ich
+# würde da gerne Briefe/romantische Briefe an meinen derzeitigen Crush schrieben.) Sie soll nicht öffentlich einsehbar sein ...“,
+# kurz darauf: „Es soll ähnlich wie die Satoshi Unterseite sein ... "Bitte den Link nur mit Zustimmung des Autors teilen."“
+# Eine private Seite geht in beiden Ausgaben mit, gleich, was AUSGABE sagt (oben im Kopf des Werkzeugs beschrieben): immer noindex
+# (im Kopf und als X-Robots-Tag), nie in der Sitemap, keine strukturierten Daten, keine Weiterleitung; sie verweist nur auf sich
+# selbst (Anker), Impressum und Datenschutz (VERWEISE_PLATZHALTER), und keine andere ausgelieferte Datei verweist auf sie oder nennt
+# sie (außer vercel.json). Den Link gibt Dominik selbst weiter. Sie steht nicht in FSeite.SEITEN (seite.js) und nicht in SEITEN
+PRIVATE_SEITEN = ['briefe-an-juliet.html']
+# Was in jeder privaten Seite stehen muss, in Dominiks Wortlaut, und was nie (dazu wie überall kein Wort vom Testsystem)
+PRIVAT_BITTE = 'Bitte den Link nur mit Zustimmung des Autors teilen.'
+PRIVAT_NIE = re.compile(r'\b(?:Alexa|Amazon|Echo)\b', re.I)
 
 # ---------- Der Schalter für den Schluss des Platzhalters ist weg (7. November) ----------
 # SCHLUSS wählte vom 27. Oktober an, wie am Desktop nach dem Rollen „Seite im Aufbau.“ kam: 'v1' „Alles verblasst“ (die Vorgabe) oder
@@ -177,6 +226,14 @@ VORSCHAUBILD = 'bilder/vorschau.jpg'
 # schreibt tagsüber unter fremden Namen und abends unter seinem eigenen.“)
 VORSCHAU_ALT = ('Dominik Jäkel, Schriftsteller. Dominik Jäkel schreibt seit Jahren unter fremden Namen. Sein Debütroman trägt den '
                 'berühmtesten. Rechts ein Globus mit Europa und Afrika.')
+# Das Vorschaubild für geteilte Links je Seite: (Bild, Alt-Text), ein JPEG mit 1200 × 630 (so steht es in og:image:width und
+# :height; geprüft). Eine Seite ohne eigenen Eintrag zeigt VORSCHAUBILD mit VORSCHAU_ALT. Die Briefe an Juliet bekommen ein eigenes
+# (2. Dezember 2026; Dominik: „Ich will ihr jetzt nur einen Teaser schicken der Seite ... Um sie neugierig zu machen.“). Das Bild
+# entsteht später: fehlt es in website-c/, baut er nicht; den Alt-Text hier eintragen, sobald es da ist (bis dahin offen, also nur
+# als Entwurf)
+VORSCHAU = {
+    'briefe-an-juliet.html': ('bilder/vorschau-briefe-an-juliet.jpg', '[[ZU PRÜFEN: Alt-Text des Vorschaubilds der Briefe]]'),
+}
 # Die Seiten in der Reihenfolge von FSeite.SEITEN (seite.js); die Startseite steht unter „/“
 SEITEN = ['index.html', 'satoshi.html', 'ursprung.html', 'erzaehlungen.html', 'untertext.html', 'laender.html', 'bibliothek.html',
           'vita.html', 'lesen.html', 'impressum.html', 'datenschutz.html']
@@ -247,13 +304,41 @@ def url_fuer(seite):
     return BASIS_URL + adresse(seite)
 
 
+def vorschau(seite):
+    """Bild und Alt-Text der Vorschau für geteilte Links (og:image) einer Seite: aus VORSCHAU, sonst VORSCHAUBILD und VORSCHAU_ALT."""
+    return VORSCHAU.get(seite, (VORSCHAUBILD, VORSCHAU_ALT))
+
+
+def jpeg_groesse(datei):
+    """(Breite, Höhe) eines JPEG aus seinem ersten SOF-Block; None, wenn die Datei kein JPEG ist oder keinen hat."""
+    d = Path(datei).read_bytes()
+    if d[:2] != b'\xff\xd8':
+        return None
+    i = 2
+    while i + 9 <= len(d):
+        if d[i] != 0xff:
+            return None
+        marke = d[i + 1]
+        if marke == 0xff:                                   # Füllbyte
+            i += 1
+            continue
+        if marke == 0x01 or 0xd0 <= marke <= 0xd8:          # Marken ohne Länge
+            i += 2
+            continue
+        if 0xc0 <= marke <= 0xcf and marke not in (0xc4, 0xc8, 0xcc):
+            return int.from_bytes(d[i + 7:i + 9], 'big'), int.from_bytes(d[i + 5:i + 7], 'big')
+        i += 2 + int.from_bytes(d[i + 2:i + 4], 'big')
+    return None
+
+
 SEITENVERWEIS = re.compile(r'(?:\./|/)?([a-z0-9-]+\.html)(#[^"\'\s]*)?')
 
 
 def sauberer_verweis(ref):
-    """„vita.html“, „./vita.html“ oder „/vita.html“ (mit Anker) als „/vita“ (mit Anker); None, wenn ref keine der elf Seiten ist."""
+    """„vita.html“, „./vita.html“ oder „/vita.html“ (mit Anker) als „/vita“ (mit Anker); None, wenn ref keine der elf Seiten und keine
+    private Seite ist."""
     m = SEITENVERWEIS.fullmatch(ref)
-    if not m or m.group(1) not in SEITEN:
+    if not m or m.group(1) not in SEITEN + PRIVATE_SEITEN:
         return None
     return adresse(m.group(1)) + (m.group(2) or '')
 
@@ -292,6 +377,18 @@ def dateien_sammeln():
     return alle
 
 
+def seiten_pruefen(seiten):
+    """Die Seiten in website-c/ (ohne 404.html) sind die elf aus SEITEN und die privaten aus PRIVATE_SEITEN. Fehlt eine private
+    Seite, bricht der Bau mit einer Meldung ab, die sie nennt (auch artefakt.py prüft so)."""
+    for s in PRIVATE_SEITEN:
+        if s not in seiten:
+            fehler(f'website-c/{s} fehlt: die private Seite (PRIVATE_SEITEN in werkzeuge/veroeffentlichen.py) gehört zu jedem Bau, '
+                   f'in beiden Ausgaben. Ohne sie baut das Werkzeug nicht; erst die Seite nach website-c/ legen, dann bauen')
+    if seiten != set(SEITEN) | set(PRIVATE_SEITEN):
+        fehler(f'Die Seiten in website-c/ sind nicht die elf aus SEITEN und die privaten aus PRIVATE_SEITEN: zu viel '
+               f'{sorted(seiten - set(SEITEN) - set(PRIVATE_SEITEN))}, es fehlt {sorted(set(SEITEN) - seiten)}')
+
+
 def vorher_pruefen(dateien, ausgabe='website'):
     namen = {p.as_posix() for p in dateien}
     for p in PFLICHT:
@@ -302,10 +399,34 @@ def vorher_pruefen(dateien, ausgabe='website'):
             fehler(f'website-c/{p} gibt es; beide schreibt nur der Bau (aus BASIS_URL). Bitte die Datei entfernen')
     if ausgabe not in artefakt.AUSGABEN:
         fehler(f'AUSGABE ist {ausgabe!r}; erlaubt sind {", ".join(artefakt.AUSGABEN)}')
-    seiten = {p.name for p in dateien if p.suffix == '.html' and len(p.parts) == 1} - {FEHLERSEITE}
-    if seiten != set(SEITEN):
-        fehler(f'Die Seiten in website-c/ sind nicht die elf aus SEITEN: zu viel {sorted(seiten - set(SEITEN))}, '
-               f'es fehlt {sorted(set(SEITEN) - seiten)}')
+    seiten_pruefen({p.name for p in dateien if p.suffix == '.html' and len(p.parts) == 1} - {FEHLERSEITE})
+    # Jedes Vorschaubild (VORSCHAU, sonst VORSCHAUBILD) liegt in website-c/, als JPEG mit 1200 × 630 wie in og:image:width und :height
+    for seite in SEITEN + PRIVATE_SEITEN:
+        bild, alt = vorschau(seite)
+        if bild not in namen:
+            fehler(f'{bild} fehlt in website-c/: das Vorschaubild von {seite} für geteilte Links (og:image, JPEG mit 1200 × 630; '
+                   f'VORSCHAU in werkzeuge/veroeffentlichen.py). Ohne das Bild baut das Werkzeug nicht')
+        if jpeg_groesse(QUELLE / bild) != (1200, 630):
+            fehler(f'website-c/{bild} (Vorschaubild von {seite}) ist kein JPEG mit 1200 × 630, sondern '
+                   f'{" × ".join(map(str, jpeg_groesse(QUELLE / bild) or ())) or "kein lesbares JPEG"}')
+        if not alt.strip():
+            fehler(f'VORSCHAU: das Vorschaubild von {seite} hat keinen Alt-Text')
+    # Eine private Seite sieht in beiden Ausgaben gleich aus: keine Markierung data-nur oder data-verweis (ohne Kommentare und
+    # ohne den Text ihrer Skripte gelesen)
+    for s in PRIVATE_SEITEN:
+        text = artefakt.html_ohne_kommentare((QUELLE / s).read_text(encoding='utf-8'))
+        if artefakt.MARKIERUNG.search(re.sub(r'(<script\b[^>]*>).*?(</script>)', r'\1\2', text, flags=re.S | re.I)):
+            fehler(f'{s}: Markierung data-nur oder data-verweis; die private Seite zeigt in beiden Ausgaben dasselbe')
+    # Jede Schrift in schrift/ mit ihrer Lizenz (2. Dezember 2026, für die Schrift der Briefe an Juliet): OFL-<Name>.txt oder
+    # LICENSE-<Name>.txt, deren Name, klein geschrieben, der Dateiname der Schrift ist oder sein Anfang vor einem Bindestrich
+    # (OFL-Vollkorn.txt für vollkorn.woff2 und vollkorn-kursiv.woff2, OFL-IM-Fell-French-Canon.txt für im-fell-french-canon.woff2)
+    lizenzen = [re.fullmatch(r'(?:OFL|LICENSE)-(.+)\.txt', p.name).group(1).lower() for p in dateien
+                if p.parts[0] == 'schrift' and re.fullmatch(r'(?:OFL|LICENSE)-.+\.txt', p.name)]
+    for p in dateien:
+        if p.parts[0] == 'schrift' and p.suffix in ('.woff2', '.woff', '.ttf', '.otf') \
+                and not any(p.stem == n or p.stem.startswith(n + '-') for n in lizenzen):
+            fehler(f'website-c/{p.as_posix()}: keine Lizenz in schrift/ (OFL-<Name>.txt oder LICENSE-<Name>.txt, etwa '
+                   f'OFL-Vollkorn.txt für vollkorn.woff2); jede Schrift geht mit ihrer Lizenz')
     js = (QUELLE / 'seite.js').read_text(encoding='utf-8')
     m = re.search(r'^\s*const NEWSLETTER = (true|false);', js, re.M)
     if not m:
@@ -484,7 +605,8 @@ def verwiesen(dateien, texte, immer):
 
 def vercel_platzhalter(roh, umleiten, noindex):
     """vercel.json des Platzhalters: dazu die Weiterleitungen der übrigen Seiten auf / (307, permanent false; jede mit und ohne
-    .html) und X-Robots-Tag noindex für die Seiten mit noindex. Gebaut als JSON, nicht als Text; sonst bleibt alles, wie es ist.
+    .html) und X-Robots-Tag noindex für die Seiten mit noindex, zuletzt die privaten (PRIVATE_SEITEN). Gebaut als JSON, nicht als
+    Text; sonst bleibt alles, wie es ist.
     Die Einträge mit .html erreicht Vercel nicht: cleanUrls leitet /vita.html vorher mit 308 auf /vita, dann führt /vita mit 307
     auf / (Reihenfolge laut vercel build 48.12.1). Sie stehen da, falls cleanUrls einmal fällt."""
     konfig = json.loads(roh)
@@ -495,9 +617,29 @@ def vercel_platzhalter(roh, umleiten, noindex):
         if k == 'headers':
             neu['redirects'] = ([{'source': adresse(s), 'destination': '/', 'permanent': False} for s in umleiten]
                                 + [{'source': '/' + s, 'destination': '/', 'permanent': False} for s in umleiten])
-            v = v + [{'source': adresse(s), 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex'}]} for s in SEITEN if s in noindex]
+            v = v + [{'source': adresse(s), 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex'}]}
+                     for s in SEITEN + PRIVATE_SEITEN if s in noindex]
         neu[k] = v
     return json.dumps(neu, ensure_ascii=False, indent=2) + '\n'
+
+
+def vercel_privat(roh):
+    """vercel.json der vollen Website (mit den Hashes): dazu je private Seite X-Robots-Tag noindex für ihre Adresse, als letzte Regel
+    unter headers. Angehängt im Stil der Datei, die sonst Zeichen für Zeichen bleibt, wie sie ist; geht das nicht (headers steht
+    nicht am Ende), wird sie als JSON neu geschrieben. Geprüft wird das Ergebnis als JSON."""
+    konfig = json.loads(roh)
+    regeln = [{'source': adresse(s), 'headers': [{'key': 'X-Robots-Tag', 'value': 'noindex'}]} for s in PRIVATE_SEITEN]
+    soll = dict(konfig, headers=konfig.get('headers', []) + regeln)
+    zusatz = ''.join(',\n    {\n      "source": ' + json.dumps(r['source']) + ',\n      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]\n    }'
+                     for r in regeln)
+    m = re.search(r'\n    \}\n  \]\n\}\n?\Z', roh)
+    neu = roh[:m.start()] + '\n    }' + zusatz + roh[m.start() + len('\n    }'):] if m else None
+    try:
+        if neu is not None and json.loads(neu) == soll:
+            return neu
+    except ValueError:
+        pass
+    return json.dumps(soll, ensure_ascii=False, indent=2) + '\n'
 
 
 def ld_skript(objekt):
@@ -609,7 +751,8 @@ def kopf_ergaenzen(seite, text, noindex, ld=None):
     titel = attribut(text, r'<title>(.*?)</title>', '<title>', seite)
     beschreibung = attribut(text, r'<meta name="description" content="([^"]*)">', 'Meta-Beschreibung', seite)
     url = url_fuer(seite)
-    bild = BASIS_URL + '/' + VORSCHAUBILD
+    bild_pfad, bild_alt = vorschau(seite)
+    bild = BASIS_URL + '/' + bild_pfad
     zeilen = [
         f'<link rel="canonical" href="{url}">',
         '<meta property="og:type" content="website">',
@@ -622,7 +765,7 @@ def kopf_ergaenzen(seite, text, noindex, ld=None):
         '<meta property="og:image:type" content="image/jpeg">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
-        f'<meta property="og:image:alt" content="{html.escape(VORSCHAU_ALT, quote=True)}">',
+        f'<meta property="og:image:alt" content="{html.escape(bild_alt, quote=True)}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if noindex:
@@ -682,8 +825,10 @@ def sitemap(neu, ziel, heute, ohne, seiten=SEITEN):
 
 # ---------- Prüfen ----------
 def marker_suchen(ordner, dateien):
-    """Jede offene Stelle in den ausgelieferten Dateien, mit Zeile in der Quelle (website-c/), wo man sie behebt."""
+    """Jede offene Stelle in den ausgelieferten Dateien, mit Zeile in der Quelle (website-c/), wo man sie behebt. Steht sie nicht in
+    der Quelle, sondern kommt aus diesem Werkzeug (etwa ein offener Alt-Text in VORSCHAU), die Zeile hier."""
     funde = []
+    werkzeug = Path(__file__).resolve().read_text(encoding='utf-8').split('\n')
     for p in dateien:
         if p.suffix not in TEXTDATEIEN + ('.txt', '.xml', '.json', '.svg'):
             continue
@@ -694,7 +839,10 @@ def marker_suchen(ordner, dateien):
             for m in MARKER.finditer(zeile):
                 n = gesehen[m.group(0)] = gesehen.get(m.group(0), 0) + 1
                 treffer = [i for i, z in enumerate(quellzeilen, 1) for _ in range(z.count(m.group(0)))]
-                ort = f'website-c/{p.as_posix()}:{treffer[n - 1]}' if len(treffer) >= n else f'{p.as_posix()} (im Bau), Zeile {nr}'
+                eigen = [i for i, z in enumerate(werkzeug, 1) if m.group(0) in z]
+                ort = (f'website-c/{p.as_posix()}:{treffer[n - 1]}' if len(treffer) >= n
+                       else f'website-c/werkzeuge/{Path(__file__).name}:{eigen[0]} (eingesetzt in {p.as_posix()})' if eigen
+                       else f'{p.as_posix()} (im Bau), Zeile {nr}')
                 funde.append((ort, m.group(0)))
     return funde
 
@@ -728,10 +876,10 @@ def umleitungen_pruefen(konfig, umleiten, noindex, namen, probleme):
         probleme.append(f'vercel.json: X-Robots-Tag noindex für {robots}, soll {sorted(adresse(s) for s in noindex if s in namen)}')
 
 
-def verweise_platzhalter(seite, text, probleme):
+def verweise_platzhalter(seite, text, probleme, wo='im Platzhalter'):
     """Platzhalter: wohin die Verweise einer Seite führen (<a href>, <area href>, <form action>), nach VERWEISE_PLATZHALTER. text ist
     das HTML der Seite ohne den Text ihrer Skripte. Ein Anker allein (#globus) bleibt auf der Seite selbst und ist erlaubt, wenn
-    es sein Ziel gibt."""
+    es sein Ziel gibt. In der vollen Website prüft der Bau so die privaten Seiten (wo: für die Meldung)."""
     erlaubt, auch_aussen = VERWEISE_PLATZHALTER.get(seite, (set(), False))
     if seite not in VERWEISE_PLATZHALTER:
         probleme.append(f'{seite}: keine Regel in VERWEISE_PLATZHALTER')
@@ -752,7 +900,7 @@ def verweise_platzhalter(seite, text, probleme):
                 continue
             ziel = z.as_posix()
             if ziel not in erlaubt:
-                probleme.append(f'{seite}: Verweis auf {ref} (im Platzhalter verweist diese Seite nur auf '
+                probleme.append(f'{seite}: Verweis auf {ref} ({wo} verweist diese Seite nur auf '
                                 f'{", ".join(sorted(adresse(s) for s in erlaubt))}{", mailto: und nach außen" if auch_aussen else ""})')
 
 
@@ -780,6 +928,54 @@ def platzhalter_seite_pruefen(text, probleme):
                         ('der Regler „was noch wartet“', r'id="regler-warte"'), ('daten/leseliste.js', r'<script src="daten/leseliste\.js"></script>')):
         if not re.search(muster, text):
             probleme.append(f'index.html: im Platzhalter fehlt {was}')
+
+
+def privat_seite_pruefen(seite, text, probleme):
+    """Eine private Seite (text ohne den Text ihrer Skripte): Dominiks Bitte steht im sichtbaren Text („Es soll ähnlich wie die Satoshi
+    Unterseite sein ... "Bitte den Link nur mit Zustimmung des Autors teilen."“), nirgends Alexa, Amazon oder Echo."""
+    ohne = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', '', text, flags=re.S | re.I)
+    if PRIVAT_BITTE not in nur_text(ohne.split('</head>', 1)[-1]):
+        probleme.append(f'{seite}: „{PRIVAT_BITTE}“ steht nicht im Text der Seite (Dominiks Wortlaut)')
+    funde = [m.group(0) for m in PRIVAT_NIE.finditer(ohne)]
+    for wort in sorted({f.lower() for f in funde}):
+        gleich = [f for f in funde if f.lower() == wort]
+        probleme.append(f'{seite}: „{gleich[0]}“ in der privaten Seite ({len(gleich)}-mal)')
+
+
+def privat_pruefen(dateien, lesen, probleme, seiten=None):
+    """Auf eine private Seite verweist keine andere ausgelieferte Datei, und keine nennt sie (2. Dezember 2026; Dominik: „Sie soll
+    nicht öffentlich einsehbar sein“): weder ihren Namen (die Adresse ohne .html in jeder Schreibung, so auch in briefe-an-juliet.html
+    und /briefe-an-juliet) noch ihren Titel (aus <title> vor „ – “, mit jeder Art Leerzeichen dazwischen). Ausgenommen sind nur sie
+    selbst und vercel.json (ihre Regel X-Robots-Tag). Textdateien werden als Text gelesen, Bilder und Schriften als Bytes (dort nur
+    der Name). Im Dateinamen trägt den Namen nur die Seite selbst und ihr Vorschaubild. lesen(p) gibt die Bytes einer Datei, wie
+    sie ausgeliefert wird; seiten: die privaten Seiten, die mitgehen müssen (ohne Angabe alle aus PRIVATE_SEITEN)."""
+    namen = {p.as_posix() for p in dateien}
+    for seite in PRIVATE_SEITEN if seiten is None else seiten:
+        if seite not in namen:
+            probleme.append(f'{seite}: die private Seite geht nicht mit')
+            continue
+        name = seite.removesuffix('.html')
+        titel = nur_text(stueck(lesen(Path(seite)).decode('utf-8'), r'<title>(.*?)</title>', '<title>', seite)).split(' – ')[0]
+        nennt = [re.compile(re.escape(name), re.I)]
+        if titel:
+            nennt.append(re.compile(r'(?:\s|&nbsp;|&#160;|&#xa0;|\\u00a0)+'.join(map(re.escape, titel.split())), re.I))
+        eigene = {seite, vorschau(seite)[0]}
+        for p in dateien:
+            pfad = p.as_posix()
+            if name in pfad.lower() and pfad not in eigene:
+                probleme.append(f'{pfad}: der Dateiname trägt „{name}“; so heißen nur die private Seite selbst und ihr Vorschaubild')
+            if pfad in (seite, 'vercel.json'):
+                continue
+            daten = lesen(p)
+            if p.suffix in TEXTDATEIEN + ('.txt', '.xml', '.json', '.svg', '.webmanifest'):
+                text = daten.decode('utf-8', errors='replace')
+                for muster in nennt:
+                    m = muster.search(text)
+                    if m:
+                        probleme.append(f'{pfad}: nennt die private Seite („{m.group(0)}“); auf {adresse(seite)} verweist keine '
+                                        f'andere Datei, und keine nennt sie (außer vercel.json)')
+            elif re.search(re.escape(name).encode(), daten, re.I):
+                probleme.append(f'{pfad}: enthält „{name}“; auf {adresse(seite)} verweist keine andere Datei')
 
 
 def vercel_pruefen(konfig, hashes, probleme):
@@ -862,6 +1058,11 @@ def pruefen(neu, dateien, seiten, noindex, ld_seiten=LD_SEITEN, umleiten=None):
             verweise_platzhalter(seite, text, probleme)
             if seite == 'index.html':
                 platzhalter_seite_pruefen(text, probleme)
+        elif seite in PRIVATE_SEITEN:
+            # Die private Seite verweist auch in der vollen Website nur, wohin VERWEISE_PLATZHALTER es ihr erlaubt
+            verweise_platzhalter(seite, text, probleme, 'auch in der vollen Website')
+        if seite in PRIVATE_SEITEN:
+            privat_seite_pruefen(seite, text, probleme)
         sichtbar = re.sub(r'<(script|style)\b.*?</\1>', '', text, flags=re.S | re.I)
         if TESTSYSTEM.search(sichtbar):
             probleme.append(f'{seite}: „{TESTSYSTEM.search(sichtbar).group(0)}“ in der Seite')
@@ -913,8 +1114,28 @@ def pruefen(neu, dateien, seiten, noindex, ld_seiten=LD_SEITEN, umleiten=None):
     if umleiten is None:
         if 'redirects' in konfig:
             probleme.append('vercel.json: Weiterleitungen in der vollen Website')
+        # In der vollen Website trägt nur die private Seite X-Robots-Tag (im Platzhalter prüft das umleitungen_pruefen)
+        robots = sorted(r['source'] for r in konfig.get('headers', []) for h in r['headers'] if h['key'] == 'X-Robots-Tag')
+        if robots != sorted(adresse(s) for s in PRIVATE_SEITEN):
+            probleme.append(f'vercel.json: X-Robots-Tag für {robots}, soll nur {sorted(adresse(s) for s in PRIVATE_SEITEN)}')
     else:
         umleitungen_pruefen(konfig, umleiten, noindex, namen, probleme)
+    # Die privaten Seiten in beiden Ausgaben: noindex im Kopf (oben), X-Robots-Tag noindex für ihre Adresse, keine Weiterleitung von
+    # oder zu ihr, nicht in der Sitemap, keine strukturierten Daten (oben); keine andere Datei verweist auf sie oder nennt sie
+    for s in PRIVATE_SEITEN:
+        if s not in noindex:
+            probleme.append(f'{s}: die private Seite ohne noindex')
+        if s in ld_seiten:
+            probleme.append(f'{s}: die private Seite mit strukturierten Daten')
+        regeln = [h for r in konfig.get('headers', []) if r.get('source') == adresse(s) for h in r['headers']]
+        if regeln != [{'key': 'X-Robots-Tag', 'value': 'noindex'}]:
+            probleme.append(f'vercel.json: für {adresse(s)} {regeln} statt genau X-Robots-Tag noindex')
+        for r in konfig.get('redirects', []):
+            if adresse(s) in (r.get('source'), r.get('destination')) or s in (r.get('source', '') + r.get('destination', '')):
+                probleme.append(f'vercel.json: Weiterleitung {r} betrifft die private Seite')
+        if adresse(s) in re.findall(r'<loc>' + re.escape(BASIS_URL) + r'([^<]*)</loc>', (neu / 'sitemap.xml').read_text(encoding='utf-8')):
+            probleme.append(f'sitemap.xml: {adresse(s)} steht in der Sitemap')
+    privat_pruefen(dateien, lambda p: (neu / p).read_bytes(), probleme)
     if probleme:
         fehler('Prüfung fehlgeschlagen:\n  ' + '\n  '.join(probleme))
     return hashes
@@ -979,9 +1200,9 @@ def main():
     seiten = [p.as_posix() for p in dateien if p.suffix == '.html']
     offen = {s for s in seiten if MARKER.search(texte[Path(s)])}
     if platz:
-        # Im Platzhalter sind / und die Vita indiziert: Exposé, Impressum und Datenschutz tragen noindex; die übrigen Seiten leitet
-        # vercel.json auf / weiter. Strukturierte Daten auf / und der Vita: die Person wie in der vollen Website
-        noindex = (offen if entwurf else set()) | NOINDEX_PLATZHALTER
+        # Im Platzhalter sind / und die Vita indiziert: Exposé, Impressum und Datenschutz tragen noindex, die private Seite immer; die
+        # übrigen Seiten leitet vercel.json auf / weiter. Strukturierte Daten auf / und der Vita: die Person wie in der vollen Website
+        noindex = (offen if entwurf else set()) | NOINDEX_PLATZHALTER | set(PRIVATE_SEITEN)
         person = person_daten(texte)
         ld_seiten, ld = LD_PLATZHALTER, {s: person for s, typ in LD_PLATZHALTER.items() if typ == 'Person'}
         if set(ld) != set(LD_PLATZHALTER):
@@ -989,24 +1210,27 @@ def main():
         umleiten = [s for s in SEITEN if s not in seiten_liste]
     else:
         # noindex und nicht in der Sitemap: im Entwurf die Seiten mit offenen Stellen; lesen.html, solange es keinen Text gibt;
-        # erzaehlungen.html und untertext.html, solange es keinen Text ihrer Art gibt
+        # erzaehlungen.html und untertext.html, solange es keinen Text ihrer Art gibt; die private Seite immer
         noindex = ((offen if entwurf else set()) | (set() if zahl_texte else {LESESEITE})
-                   | {s for s, art in LISTENSEITEN.items() if art not in arten})
+                   | {s for s, art in LISTENSEITEN.items() if art not in arten} | set(PRIVATE_SEITEN))
         ld_seiten, ld = LD_SEITEN, strukturierte_daten(texte)
         umleiten = None
     for s in seiten:
         if s != FEHLERSEITE:
             texte[Path(s)] = kopf_ergaenzen(s, texte[Path(s)], s in noindex, ld.get(s))
 
-    # vercel.json mit den Hashes der Skripte in den Seiten; im Platzhalter dazu die Weiterleitungen und X-Robots-Tag
+    # vercel.json mit den Hashes der Skripte in den Seiten; im Platzhalter dazu die Weiterleitungen und X-Robots-Tag, in der vollen
+    # Website X-Robots-Tag für die private Seite
     hashes = sorted({h for s in seiten for h in skripte_in_seite(s, texte[Path(s)])})
     texte[Path('vercel.json')] = vercel_mit_hashes((QUELLE / 'vercel.json').read_text(encoding='utf-8'), hashes)
     if platz:
         texte[Path('vercel.json')] = vercel_platzhalter(texte[Path('vercel.json')], umleiten, noindex)
+    else:
+        texte[Path('vercel.json')] = vercel_privat(texte[Path('vercel.json')])
 
     if platz:
-        # Aus daten/ und bilder/ nur, worauf eine ausgelieferte Datei verweist
-        drin = verwiesen(dateien, texte, PFLICHT)
+        # Aus daten/ und bilder/ nur, worauf eine ausgelieferte Datei verweist; die Vorschaubilder der Seiten immer
+        drin = verwiesen(dateien, texte, PFLICHT + sorted({vorschau(s)[0] for s in seiten if s != FEHLERSEITE}))
         weg = sorted(p for p in dateien if p not in drin)
     else:
         # Bilder, auf die nichts verweist, bleiben weg (das Vorschaubild steht nun im Kopf jeder Seite)
@@ -1061,6 +1285,8 @@ def main():
         print(f'Adressen ohne .html (cleanUrls); noindex: {", ".join(sorted(noindex)) or "keine"}; '
               f'Texte in daten/texte.js: {zahl_texte} ({LESESEITE} {"in der Sitemap" if zahl_texte else "mit noindex, nicht in der Sitemap"}'
               + ''.join(f'; {s} {"in der Sitemap" if art in arten else "ohne Text ihrer Art: noindex"}' for s, art in LISTENSEITEN.items()) + ')')
+    print('Privat, in beiden Ausgaben (noindex und X-Robots-Tag, nicht in der Sitemap, von keiner anderen Datei genannt): '
+          + ', '.join(f'{s} unter {adresse(s)} (Vorschaubild {vorschau(s)[0]})' for s in PRIVATE_SEITEN))
     print('Strukturierte Daten: ' + ', '.join(f'{s} {t}' for s, t in ld_seiten.items())
           + f'; Tarif bei Vercel: {TARIF or "offen (beide Fassungen und die Markierung stehen im Datenschutz)"}')
     print('Ausgelassen: ' + ', '.join(sorted(AUSLASSEN) + [p.as_posix() for p in weg_seiten]

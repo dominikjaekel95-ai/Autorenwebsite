@@ -157,13 +157,6 @@ html.js .tor.ohne-schluessel .tor-ohne { display: block; }
 .faden-linie { fill: none; stroke: var(--faden); stroke-width: 1.2px; stroke-linecap: round; stroke-linejoin: round; }
 .faden-linie.leer { visibility: hidden; }
 .faden-ebene { transition: opacity .45s ease; }
-.faden-ebene.aus { opacity: 0; }
-/* Der Knopf neben dem Ende des Fadens im Brief („Animation ausblenden“, Skript): klein in der Vollkorn, wie ein Bedienwort
-   unterstrichen, 44 px hoch treffbar, ohne dass die Zeile wächst; schmal in einer eigenen Zeile unter der Zeichnung auf ihrer
-   Seite, breit am Rand unter ihr (das Skript setzt ihn dorthin) */
-.faden-schalter { margin: var(--z-viertel) 0 0; font-family: var(--schrift); font-size: var(--g-klein); line-height: var(--zh-klein); font-variant-numeric: normal; }
-.faden-schalter .wort { padding: max(0px, calc((2.75rem - 1lh) / 2)) .2em; margin: min(0px, calc((1lh - 2.75rem) / 2)) -.2em; }
-@media (min-width: 62.0625rem) { .faden-schalter.am-rand { position: absolute; margin: 0; white-space: nowrap; } }
 /* Ist der Faden ganz da, leuchtet an der Kugel der Anfang ihres Fadens kurz auf: ein Ring in --faden, zweimal */
 .faden-puls { position: absolute; width: 1.25rem; height: 1.25rem; margin: -.625rem 0 0 -.625rem; border: 1.5px solid var(--faden); border-radius: 50%; pointer-events: none; animation: faden-puls 1.5s cubic-bezier(.2, .6, .3, 1) 2 both; }
 @keyframes faden-puls { from { transform: scale(.35); opacity: .95; } to { transform: scale(2.1); opacity: 0; } }
@@ -374,7 +367,7 @@ html.js .tor.ohne-schluessel .tor-ohne { display: block; }
    Wie auf briefe-an-juliet.html (dort beschrieben), aber für einen Brief, der erst nach dem Laden kommt: brief.verblassen() wickelt,
    was neu im Brief steht, legt die Randzeichnungen und misst neu. Das Skript „Das Passwort“ ruft es nach dem Einsetzen auf.
    1. Jedes Wort im Brief kommt in eine schlichte Spanne (.w), über alle Textknoten in #brief; nicht im Tor (.tor), nicht in den
-      Zeichnungen (.rand, dort ist Schrift in SVG) und nicht im Knopf des Fadens (.faden-schalter).
+      Zeichnungen (.rand, dort ist Schrift in SVG).
    2. Randzeichnungen, breit (ab 62,0625 rem): jede steht am Rand rechts neben der Zeile ihres Ankers (die erste Zeile von
       [data-anker] mit dem Namen aus data-zu), mittig zu ihr, wenn dort frei ist: nicht in der Kugel (als Kreis gerechnet), nicht in
       der Flasche, nicht über dem Ende des Briefs, LUFT px von allem und von der Zeichnung davor. Sonst die nächste freie Höhe,
@@ -402,7 +395,7 @@ html.js .tor.ohne-schluessel .tor-ohne { display: block; }
     const gang = document.createTreeWalker(brief, NodeFilter.SHOW_TEXT), knoten = [];
     while (gang.nextNode()) {
       const n = gang.currentNode;
-      if (/\S/.test(n.nodeValue) && n.parentNode && n.parentNode.closest && !n.parentNode.closest('.w, .tor, .rand, .faden-schalter')) knoten.push(n);
+      if (/\S/.test(n.nodeValue) && n.parentNode && n.parentNode.closest && !n.parentNode.closest('.w, .tor, .rand')) knoten.push(n);
     }
     knoten.forEach(n => {
       const frag = document.createDocumentFragment();
@@ -730,8 +723,8 @@ html.js .tor.ohne-schluessel .tor-ohne { display: block; }
    Ist sie ganz da, leuchtet an der Kugel der Anfang ihres Fadens kurz auf (.faden-puls), und sie bleibt stehen. Eine Tabelle
    Länge zu Höhe entsteht beim Legen; beim Scrollen wird nur nachgeschlagen, nichts gemessen; die Linie folgt über
    stroke-dashoffset. Bei reduzierter Bewegung: vor dem Öffnen steht sie ganz; im Brief erscheint sie am Ende ganz, ohne Wachsen
-   und ohne Aufleuchten (sie gehört zur Seite wie die Zeichnungen, nur ihre Bewegung fällt weg). Neben dem Ende ein Knopf
-   „Animation ausblenden“ / „Animation einblenden“ (.faden-schalter): blendet die Linie aus und wieder ein; gespeichert wird nichts.
+   und ohne Aufleuchten (sie gehört zur Seite wie die Zeichnungen, nur ihre Bewegung fällt weg). Den Knopf „Animation ausblenden“
+   neben der Tür gibt es nicht mehr (Dominik: „Ich glaube der Animation einblenden Knopf ist so wie es jetzt ist gar nicht notwendig“).
    Neu gelegt wird, wenn die Randzeichnungen neu liegen (das Verblassen ruft nach randLegen brief.fadenLegen, auch nach dem
    Einsetzen des Briefs), nach dem Laden der Schrift, bei Größenänderung und wenn sich die Höhe ändert. */
 (function () {
@@ -1121,34 +1114,6 @@ html.js .tor.ohne-schluessel .tor-ohne { display: block; }
     return { kurven: kurven(V), flicken, offen: true, erster };
   }
 
-  // ---- Der Knopf neben dem Ende im Brief: „Animation ausblenden“ ----
-  let schalter = null, aus = false;
-  function schalterLegen(g) {
-    const el = g.ende.el;
-    if (!g.brief || !el) return;
-    if (!schalter) {
-      schalter = document.createElement('p');
-      schalter.className = 'faden-schalter';
-      const knopf = document.createElement('button');
-      knopf.type = 'button';
-      knopf.className = 'wort';
-      knopf.textContent = 'Animation ausblenden';
-      knopf.addEventListener('click', () => {
-        aus = !aus;
-        knopf.textContent = aus ? 'Animation einblenden' : 'Animation ausblenden';
-        ebene.classList.toggle('aus', aus);
-      });
-      schalter.appendChild(knopf);
-      el.after(schalter);
-    }
-    // Am Rand (breit): unter der Zeichnung, bündig mit ihr; im Text: in einer eigenen Zeile auf ihrer Seite
-    const amRand = g.ende.rand;
-    schalter.classList.toggle('am-rand', amRand);
-    schalter.style.left = amRand ? el.offsetLeft + 'px' : '';
-    schalter.style.top = amRand ? (el.offsetTop + el.offsetHeight + 10) + 'px' : '';
-    schalter.style.textAlign = !amRand && (g.ende.box.l + g.ende.box.r) / 2 > (g.spalte.l + g.spalte.r) / 2 ? 'right' : '';
-  }
-
   // ---- Legen: Pfad, Tabellen Länge zu Höhe ----
   // Nach der Zurück-Taste steht alles sofort (.zurueck), auch der Faden zum Umschlag
   let lage = null, jetzt = 0, ziel = 0, bild = 0, zuletzt = 0, plan = 0, frei = !!figur.fadenDa, phase = 'warten';
@@ -1157,7 +1122,6 @@ html.js .tor.ohne-schluessel .tor-ohne { display: block; }
     plan = 0;
     const t0 = performance.now(), g = messen();
     if (!g) { lage = null; linie.classList.add('leer'); return; }
-    if (g.brief) schalterLegen(g);
     const w = weg(g), art = g.brief ? 'brief' : 'tor';
     let d = '', s = 0, ymax = -Infinity;
     const ls = [0], ys = [], yy = [];
@@ -1287,7 +1251,7 @@ html.js .tor.ohne-schluessel .tor-ohne { display: block; }
   if (reduziert.addEventListener) reduziert.addEventListener('change', umschalten); else if (reduziert.addListener) reduziert.addListener(umschalten);
   if (breit.addEventListener) breit.addEventListener('change', legenBald); else if (breit.addListener) breit.addListener(legenBald);
   // Zum Prüfen: der Stand des Fadens (Art, Länge, Phase, Flicken)
-  ebene.stand = () => lage && { art: lage.art, laenge: lage.laenge, jetzt, ziel, phase, flicken: lage.flicken, offen: lage.offen, erster: lage.erster, ms: lage.ms, aus };
+  ebene.stand = () => lage && { art: lage.art, laenge: lage.laenge, jetzt, ziel, phase, flicken: lage.flicken, offen: lage.offen, erster: lage.erster, ms: lage.ms };
   legenBald();
 })();
 

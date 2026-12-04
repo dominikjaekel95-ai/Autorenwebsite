@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Briefe an Juliet – Dominik Jäkel</title>
-<meta name="description" content="Teil I der Briefe folgt&nbsp;… bald.">
+<meta name="description" content="Teil I ist angekommen.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://dominikjaekel.de/briefe-an-juliet">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dominik Jäkel">
 <meta property="og:locale" content="de_DE">
 <meta property="og:title" content="Briefe an Juliet – Dominik Jäkel">
-<meta property="og:description" content="Teil I der Briefe folgt … bald.">
+<meta property="og:description" content="Teil I ist angekommen.">
 <meta property="og:url" content="https://dominikjaekel.de/briefe-an-juliet">
 <meta property="og:image" content="https://dominikjaekel.de/bilder/vorschau-briefe-an-juliet.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -71,12 +71,13 @@ html:not(.js) .globusseite > .globus { display: none; }
 .unterschrift { margin-top: var(--z); }
 .globusseite > .nachschrift { margin-top: var(--z-drei); }
 @media (min-width: 62.0625rem) {
-  .globusseite { grid-template-rows: auto auto 1fr auto auto; }
+  .globusseite { grid-template-rows: auto auto 1fr auto auto auto; }
   .globusseite > .globus { grid-row: 1 / 4; }
   .globusseite > .brief { grid-row: 2 / 5; }
   .globusseite > .nachschrift { grid-column: 3; grid-row: 4; align-self: end; justify-self: start; max-width: none; margin: var(--z-zwei) 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
   .globusseite > .nachschrift .folgt { position: relative; top: calc(var(--g-hand) * -.095); }
-  .globusseite > .zusatz { grid-column: 3; grid-row: 5; justify-self: start; max-width: none; margin: 0 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
+  .globusseite > .naechster { grid-column: 3; grid-row: 5; justify-self: start; max-width: none; margin: 0 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); position: relative; top: calc(var(--g-hand) * -.095); }
+  .globusseite > .zusatz { grid-column: 3; grid-row: 6; justify-self: start; max-width: none; margin: 0 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
 }
 .flasche { display: block; width: min(100%, 15.5rem); height: auto; overflow: visible; }
 @media (min-width: 62.0625rem) { .flasche { width: 18.5rem; } }
@@ -85,6 +86,8 @@ html:not(.js) .globusseite > .globus { display: none; }
 .flasche .faden { stroke: var(--faden); stroke-width: 1.25; }
 .flasche .papier { fill: var(--papier); stroke: var(--papier); stroke-width: 3.2; stroke-linejoin: round; }
 .folgt { margin-top: var(--z-viertel); font-size: calc(var(--g-hand) * 1.2); line-height: var(--zh-hand); text-wrap: balance; }
+.globusseite > .naechster { margin-top: 0; }
+@media (pointer: coarse) { .folgt a { padding-block: 8px; padding-block: max(0px, calc((2.75rem - 1lh) / 2)); } }
 .globusseite > .zusatz { font-size: var(--g-hand); line-height: var(--zh-hand); text-wrap: balance; }
 .flasche.wartet .strich { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
 .flasche.wartet .papier { opacity: 0; }
@@ -246,8 +249,9 @@ html:not(.js) .globusseite > .globus { display: none; }
         </g>
       </g>
     </svg>
-    <p class="folgt hand">Teil I der Briefe folgt&nbsp;… bald.</p>
+    <p class="folgt hand"><a href="/briefe-an-juliet-teil-1">Teil I</a> ist angekommen.</p>
   </div>
+  <p class="folgt naechster hand">Teil II folgt&nbsp;… bald.</p>
   <p class="zusatz hand">(Abhängig von Stimmung, <span class="nw">SK-Workload</span> und den Launen von <span class="nw">Madame Juliet</span>)</p>
 </section>
 

@@ -20,6 +20,8 @@ python3 website-c/werkzeuge/artefakt.py --website <zielordner>       die volle W
 python3 website-c/werkzeuge/artefakt.py --platzhalter <zielordner>   der Platzhalter mit dem digitalen Exposé
 python3 website-c/werkzeuge/artefakt.py --hauptseite briefe-an-juliet.html <zielordner>
                                                                       ein Testlink, dessen Hauptseite die Briefe an Juliet sind
+python3 website-c/werkzeuge/artefakt.py --hauptseite briefe-an-juliet-teil-1.html <zielordner>
+                                                                      ebenso mit Teil I als Hauptseite
 ```
 
 Der Bau kopiert `website-c/` ohne `werkzeuge/`, ohne diese Datei und ohne Bilder, auf die nichts verweist. Er entfernt alle Kommentare aus HTML, CSS und den eigenen Skripten (nicht aus `lib/`) und nimmt der Hauptseite ihr Gerüst, weil claude.ai sie selbst in eines bettet. Die Klassen ihres `<body>` setzt dann ein kleines Skript. Liest man den Bau ohne das Gerüst von claude.ai, landen sie auf `<html>`. Stile fragen darum nur nach Vorfahren (`.mit-globus .kopf`), nie nach `body.mit-globus`.
@@ -53,13 +55,29 @@ Vercel liefert den Ordner `../veroeffentlichung/` aus (Root Directory `veroeffen
 
 ## Die private Seite: Briefe an Juliet
 
-`briefe-an-juliet.html` (2. Dezember 2026; `../docs/dominik-vorgaben.md`, V95) ist eine Seite, die nicht öffentlich ist: die Briefe an Juliet, bis zu Teil I mit Hesses „Stufen“ als Probebrief und dem Satz „Teil I der Briefe folgt … bald.“ unter der Flaschenpost. Sie geht in beiden Ausgaben mit, gleich, was `AUSGABE` sagt, und sieht in beiden gleich aus (keine Markierung `data-nur`). Unter `/briefe-an-juliet`, immer mit `noindex` (im Kopf und als `X-Robots-Tag` in `vercel.json`), nie in der Sitemap und nicht in `robots.txt` (ein Disallow verriete die Adresse), ohne strukturierte Daten. Keine andere ausgelieferte Datei verweist auf sie oder nennt ihren Namen oder Titel; sie selbst verweist nur auf Impressum und Datenschutz. Den Link gibt Dominik selbst weiter; auf der Seite steht „Bitte den Link nur mit Zustimmung des Autors teilen.“ Das alles prüft der Bau (`PRIVATE_SEITEN`, `VERWEISE_PLATZHALTER` und `VORSCHAU` in `werkzeuge/veroeffentlichen.py`); fehlt die Seite, baut er nicht.
+`briefe-an-juliet.html` (2. Dezember 2026; `../docs/dominik-vorgaben.md`, V95) ist eine Seite, die nicht öffentlich ist: die Briefe an Juliet, mit Hesses „Stufen“ als Probebrief und unter der Flaschenpost seit dem 4. Dezember „Teil I ist angekommen.“ (vorher „Teil I der Briefe folgt … bald.“). Sie geht in beiden Ausgaben mit, gleich, was `AUSGABE` sagt, und sieht in beiden gleich aus (keine Markierung `data-nur`). Unter `/briefe-an-juliet`, immer mit `noindex` (im Kopf und als `X-Robots-Tag` in `vercel.json`), nie in der Sitemap und nicht in `robots.txt` (ein Disallow verriete die Adresse), ohne strukturierte Daten. Keine andere ausgelieferte Datei verweist auf sie oder nennt ihren Namen oder Titel; sie selbst verweist nur auf Impressum und Datenschutz. Den Link gibt Dominik selbst weiter; auf der Seite steht „Bitte den Link nur mit Zustimmung des Autors teilen.“ Das alles prüft der Bau (`PRIVATE_SEITEN`, `VERWEISE_PLATZHALTER` und `VORSCHAU` in `werkzeuge/veroeffentlichen.py`); fehlt die Seite, baut er nicht.
 
 - **Eigene Schrift:** die Bad Script (`schrift/bad-script.woff2` mit `schrift/OFL-Bad-Script.txt`) für Titel, Brief und den Satz unter der Flaschenpost; sie geht wie jede Schrift ganz mit. Jede Schrift in `schrift/` braucht ihre Lizenz (`OFL-<Name>.txt` oder `LICENSE-<Name>.txt`), sonst baut das Werkzeug nicht.
 - **Eigenes Vorschaubild** für WhatsApp und iMessage: `bilder/vorschau-briefe-an-juliet.jpg` (1200 × 630, aus `werkzeuge/vorschaubild-briefe-an-juliet.html`), mit eigenem Alt-Text in `VORSCHAU`; die übrigen Seiten zeigen `bilder/vorschau.jpg`. Fehlt das Bild, baut das Werkzeug nicht.
 - **Der rote Faden** steht in `--faden` oben im Stil der Seite; mit der einen Zeile `--faden: var(--tinte);` ist er in Tinte (dann auch in der Vorlage des Vorschaubilds, das Bild neu rechnen und im Alt-Text „ein Faden“).
 - **Testlink:** `python3 website-c/werkzeuge/artefakt.py --hauptseite briefe-an-juliet.html <zielordner>` baut einen claude.ai-Bau, dessen Hauptseite die Briefe sind: sie verlieren ihr Gerüst wie sonst `index.html` und stehen im Ziel als `index.html` (auf claude.ai heißt die Hauptseite immer so); mit ihnen gehen Impressum und Datenschutz (ihr Name im Kopf führt dann zu den Briefen), Stil, Skripte, Kern, Bibliotheken, Schriften, Icons und aus `daten/` und `bilder/`, worauf diese Dateien verweisen; keine andere Seite. Dieser Bau folgt immer den Regeln des Platzhalters (mit `--website` bricht er ab). In den beiden anderen claude.ai-Bauten geht die Seite als gewöhnliche Datei mit.
-- **Teil I** kommt verschlüsselt mit Passwort (Dominik: „Dann können wir es gerne mit Passwort lösen“): Klartext und Passwort nie ins Repository, das öffentlich ist; der Teaser bleibt offen. Wie der Brief eingesetzt wird (`article#brief`: `h2.brief-titel`, `p.absatz`, `p.unterschrift`) und was das Verblassen dann braucht, steht in `../docs/todo.md`.
+- **Teil I** steht seit dem 4. Dezember 2026 auf einer eigenen privaten Seite (unten); unter der Flaschenpost heißt es hier jetzt „Teil I ist angekommen.“ (mit dem Verweis auf Teil I), darunter „Teil II folgt … bald.“ und der Zusatz.
+
+## Die zweite private Seite: Teil I, mit Passwort
+
+`briefe-an-juliet-teil-1.html` (4. Dezember 2026; Dominik: „Kannst du mir eine neue Unterseite für den ersten Brief bauen. Den man über Briefe an Juliet öffnen kann. Die Seite soll Passwortgeschützt sein“) folgt allen Regeln der privaten Seite oben: unter `/briefe-an-juliet-teil-1`, `noindex` im Kopf und als `X-Robots-Tag`, nicht in Sitemap und `robots.txt`, dieselbe Bitte, dasselbe Vorschaubild. Die beiden privaten Seiten verweisen aufeinander (die Briefe an Juliet mit „Teil I“, Teil I mit dem Titel „Briefe an Juliet“ zurück); sonst verweist Teil I nur auf Impressum und Datenschutz, und keine andere Datei nennt eine der beiden.
+
+- **Der Brief steht nur verschlüsselt in der Seite**, als JSON in `<script type="application/json" id="brief-geheim">` (PBKDF2-SHA256 mit 600 000 Durchläufen, AES-256-GCM). Wer das Passwort eingibt, entschlüsselt ihn im Browser (WebCrypto, keine fremde Bibliothek); nichts wird gespeichert oder gesendet. Klartext und Passwort kommen nie ins Repository, das öffentlich ist; auch nicht in Kommentare, Doku oder Tests. Ohne JavaScript steht dort nur „Diesen Brief kann man nur mit JavaScript öffnen.“
+- **Neu verschlüsseln** (eine neue Fassung des Briefs oder ein neues Passwort) mit `werkzeuge/brief-verschluesseln.cjs`; das Bruchstück (der Brief als HTML ohne Gerüst) liegt außerhalb des Repositorys, das Passwort kommt nur aus der Umgebungsvariable `BRIEF_PASSWORT`:
+  ```
+  read -rs BRIEF_PASSWORT && export BRIEF_PASSWORT
+  node website-c/werkzeuge/brief-verschluesseln.cjs <bruchstueck.html außerhalb des Repos> website-c/briefe-an-juliet-teil-1.html
+  node website-c/werkzeuge/brief-verschluesseln.cjs --pruefen <bruchstueck.html> website-c/briefe-an-juliet-teil-1.html
+  unset BRIEF_PASSWORT
+  ```
+  Der Kopf des Werkzeugs beschreibt das Bruchstück und das Verfahren. Danach bauen und prüfen wie immer.
+- **Der Bau prüft** zusätzlich, dass der verschlüsselte Block genau einmal und in seiner Form dasteht (kein Hash in der CSP, er läuft nicht), dass es in keiner anderen Seite einen JSON-Block gibt und dass vom Brief nichts offen in der Seite steht (`VERSCHLUESSELT`, `geheim_pruefen` in `werkzeuge/veroeffentlichen.py`).
+- **Gestaltung:** wie die Briefe an Juliet (Handschrift, Kugel mit rotem Faden, Verblassen beim Scrollen, Flaschenpost). An der Stelle des Briefs zuerst ein verschnürter Brief mit dem Feld für das Passwort; nach dem Öffnen kommen mit dem Brief Randzeichnungen in Tinte, breit am Rand neben ihrer Zeile, schmal zwischen den Absätzen. Sie gehören zum Brief und stehen darum nur verschlüsselt in der Seite.
 
 ## Aufbau
 
@@ -70,7 +88,8 @@ Vercel liefert den Ordner `../veroeffentlichung/` aus (Root Directory `veroeffen
 | `erzaehlungen.html`, `untertext.html`, `lesen.html` | Texte aus `daten/texte.js` (noch leer) |
 | `laender.html` | Länderregister und Globus |
 | `bibliothek.html`, `vita.html`, `impressum.html`, `datenschutz.html` | die übrigen Seiten |
-| `briefe-an-juliet.html` | die private Seite (oben): Kopf wie im digitalen Exposé mit der Bitte, Titel und Brief mit der Hand, Globus mit dem roten Faden von Gran Canaria nach Coburg, Flaschenpost, „Teil I der Briefe folgt … bald.“ |
+| `briefe-an-juliet.html` | die private Seite (oben): Kopf wie im digitalen Exposé mit der Bitte, Titel und Brief mit der Hand, Globus mit dem roten Faden von Gran Canaria nach Coburg, Flaschenpost, „Teil I ist angekommen.“ mit dem Verweis auf Teil I, „Teil II folgt … bald.“ |
+| `briefe-an-juliet-teil-1.html` | die zweite private Seite (oben): Teil I, verschlüsselt, mit dem Feld für das Passwort |
 | `404.html` | Fehlerseite für Vercel: Kopf, „Diese Seite gibt es nicht.“, „Zur Startseite“, Fuß. Verweise vom Wurzelordner aus (`/stil.css`), weil Vercel sie unter jeder unbekannten Adresse zeigt |
 | `vercel.json` | Header, Zwischenspeicher und Adressen bei Vercel |
 | `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Zeichen der Website: „DJ“ aus der Vollkorn als Pfade, Tinte auf Papier |
@@ -81,6 +100,6 @@ Vercel liefert den Ordner `../veroeffentlichung/` aus (Root Directory `veroeffen
 | `globus/kern.js` | der Globus auf der Leinwand (d3) |
 | `daten/` | Inhalte, Bücher, Karten. `inhalt.js` und `buecher.js` sind in C von Hand geändert und werden nicht neu erzeugt |
 | `schrift/`, `lib/` | Vollkorn und IM Fell French Canon, für die Briefe an Juliet die Bad Script, je mit Lizenz; d3 und topojson-client mit Lizenzen |
-| `werkzeuge/` | Bau für claude.ai (`artefakt.py`), Veröffentlichung (`veroeffentlichen.py`), Icons und Vorschaubilder (`favicon.py`, `bilder.cjs`, `vorschaubild.html`, `vorschaubild-briefe-an-juliet.html`), Erzeugen der Daten (`daten.cjs`, für C nicht mehr verwenden), Änderungsprotokoll |
+| `werkzeuge/` | Bau für claude.ai (`artefakt.py`), Veröffentlichung (`veroeffentlichen.py`), Verschlüsseln eines Briefs (`brief-verschluesseln.cjs`), Icons und Vorschaubilder (`favicon.py`, `bilder.cjs`, `vorschaubild.html`, `vorschaubild-briefe-an-juliet.html`), Erzeugen der Daten (`daten.cjs`, für C nicht mehr verwenden), Änderungsprotokoll |
 
-Jede Seite lädt `stil.css` und am Ende `seite.js`, Seiten mit Globus davor `lib/d3.min.js`, `lib/topojson-client.min.js`, die Karten und `globus/kern.js`. Kopf und Fuß stehen in jeder Seite als HTML und sind überall gleich. Wer sie ändert, ändert alle elf Seiten und `404.html` (die private Seite hat wie das Exposé einen Kopf ohne Navigation und im Fuß nur Impressum, Datenschutz und das Kolophon mit ihren Schriften). Die Newsletter-Zeile steht in keinem Fuß; mit `NEWSLETTER = true` setzt `seite.js` sie ein. Die Anschrift steht seit Runde 6 in keinem Fuß, nur im Impressum (und als Verantwortlicher im Datenschutz); mit `ANSCHRIFT_IM_FUSS` in `seite.js` setzt `seite.js` sie wieder hinter „Impressum“.
+Jede Seite lädt `stil.css` und am Ende `seite.js`, Seiten mit Globus davor `lib/d3.min.js`, `lib/topojson-client.min.js`, die Karten und `globus/kern.js`. Kopf und Fuß stehen in jeder Seite als HTML und sind überall gleich. Wer sie ändert, ändert alle elf Seiten und `404.html` (die privaten Seiten haben wie das Exposé einen Kopf ohne Navigation und im Fuß nur Impressum, Datenschutz und das Kolophon mit ihren Schriften). Die Newsletter-Zeile steht in keinem Fuß; mit `NEWSLETTER = true` setzt `seite.js` sie ein. Die Anschrift steht seit Runde 6 in keinem Fuß, nur im Impressum (und als Verantwortlicher im Datenschutz); mit `ANSCHRIFT_IM_FUSS` in `seite.js` setzt `seite.js` sie wieder hinter „Impressum“.

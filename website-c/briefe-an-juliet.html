@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Briefe an Juliet – Dominik Jäkel</title>
-<meta name="description" content="Teil I der Briefe folgt&nbsp;… bald.">
+<meta name="description" content="Teil I ist angekommen.">
 <meta name="theme-color" content="#FFFEFC">
 <script>document.documentElement.classList.add('js');</script>
 <!-- Einblenden in Folge (FSeite.folge): erst der Titel, der Globus zuletzt. Schon hier gesetzt, damit vor dem ersten Bild nichts
@@ -20,7 +20,7 @@
 <link rel="preload" href="schrift/vollkorn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="schrift/bad-script.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Vorgeladen werden die beiden Schriften, die diese Seite setzt: die Vollkorn (Kopf, Fuß, Namen auf der Kugel) und die Bad Script
-     (Titel, Brief, „Teil I der Briefe folgt … bald.“). Die IM Fell setzt sie nicht; sie wird weder vorgeladen noch geladen. Auch
+     (Titel, Brief, die Sätze unter der Flasche). Die IM Fell setzt sie nicht; sie wird weder vorgeladen noch geladen. Auch
      die kursive Vollkorn setzt sie nicht und lädt sie nicht vor; seite.js lädt sie aber beim Start wie auf jeder Seite (schriften()
      in der Navigation) -->
 <link rel="stylesheet" href="stil.css">
@@ -34,7 +34,9 @@
    Endfassung: Variante B (die Handschrift) mit dem roten Faden aus Variante C. Der Rahmen gehört der Website und steht in ihren
    Schriften: der Kopf wie im digitalen Exposé (Name und Rolle, an der Stelle der Navigation eine Stufe kleiner die Bitte), der Fuß,
    die Namen auf der Kugel, alles in der Vollkorn. Was zu den Briefen gehört, ist mit der Hand geschrieben, in der Bad Script
-   (Gaslight): der Titel „Briefe an Juliet“, der Brief und der Satz unter der Flasche, „Teil I der Briefe folgt … bald.“. Keine
+   (Gaslight): der Titel „Briefe an Juliet“, der Brief und die Sätze unter der Flasche (seit dem 4. Dezember „Teil I ist
+   angekommen.“ mit dem Verweis auf briefe-an-juliet-teil-1.html, darunter „Teil II folgt … bald.“, vorher „Teil I der Briefe
+   folgt … bald.“). Keine
    dritte Schrift, die IM Fell steht hier nicht.
    Eine einzige Farbe neben Papier und Tinte: der rote Faden (--faden), auf der Kugel von Gran Canaria nach Coburg und um den
    gerollten Brief in der Flasche.
@@ -111,7 +113,12 @@ html:not(.js) .globusseite > .globus { display: none; }
 .strophe br { display: none; }
 .unterschrift { margin-top: var(--z); }
 
-/* ---------- Flaschenpost und „Teil I der Briefe folgt … bald.“ ----------
+/* ---------- Flaschenpost, „Teil I ist angekommen.“ und „Teil II folgt … bald.“ ----------
+   Seit dem 4. Dezember 2026 (Teil I ist da): unter der Flasche „Teil I ist angekommen.“, „Teil I“ ein Verweis auf den Brief, in
+   der Hand und unterstrichen wie jeder Verweis der Website (am Telefon 44 px hoch treffbar, ohne dass die Zeile wächst); darunter
+   „Teil II folgt … bald.“ (.naechster, gleich groß) und der Zusatz. Breit steht „Teil I ist angekommen.“ auf der Linie der
+   Unterschrift wie vorher „Teil I der Briefe folgt … bald.“, die Zeile darunter in einer eigenen Zeile des Rasters, der Zusatz in
+   der nächsten. Was folgt, beschreibt den Stand davor:
    Schmal unter dem Brief, 3 z darunter. Breit in der Spalte der Kugel an ihrer Kante, immer unter ihr (eigene Zeile im Raster,
    unten), unten bündig mit dem Brief: der Satz darunter steht auf einer Linie mit „Hermann Hesse, 4. Mai 1941“, die Flasche treibt
    darüber. Der Satz in einer Zeile, wo sie reicht, sonst ausgeglichen umbrochen; vor dem „…“ ein geschütztes Leerzeichen, so
@@ -120,8 +127,8 @@ html:not(.js) .globusseite > .globus { display: none; }
 .globusseite > .nachschrift { margin-top: var(--z-drei); }
 @media (min-width: 62.0625rem) {
   /* Die Kugel reicht über die Zeilen 1 bis 3, der Brief über 2 bis 4; Zeile 3 (1fr) wächst, bis beide passen. Die Flasche steht in
-     Zeile 4 (wie in Variante C), der Zusatz darunter in Zeile 5 */
-  .globusseite { grid-template-rows: auto auto 1fr auto auto; }
+     Zeile 4 (wie in Variante C), „Teil II folgt … bald.“ darunter in Zeile 5, der Zusatz in Zeile 6 */
+  .globusseite { grid-template-rows: auto auto 1fr auto auto auto; }
   .globusseite > .globus { grid-row: 1 / 4; }
   .globusseite > .brief { grid-row: 2 / 5; }
   .globusseite > .nachschrift { grid-column: 3; grid-row: 4; align-self: end; justify-self: start; max-width: none; margin: var(--z-zwei) 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
@@ -130,7 +137,8 @@ html:not(.js) .globusseite > .globus { display: none; }
      dazu rundet der Browser beide Längen auf ganze Pixel; gemessen 2 px bei 21 px, also 0,095 Grad des Briefs. So weit rückt er
      hinauf, ohne dass sich ein Abstand im Raster ändert (kein Rand, 5.1): beide stehen auf einer Linie */
   .globusseite > .nachschrift .folgt { position: relative; top: calc(var(--g-hand) * -.095); }
-  .globusseite > .zusatz { grid-column: 3; grid-row: 5; justify-self: start; max-width: none; margin: 0 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
+  .globusseite > .naechster { grid-column: 3; grid-row: 5; justify-self: start; max-width: none; margin: 0 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); position: relative; top: calc(var(--g-hand) * -.095); }
+  .globusseite > .zusatz { grid-column: 3; grid-row: 6; justify-self: start; max-width: none; margin: 0 0 0 max(0px, calc(var(--globuskante) - var(--rand-l) - var(--spalte))); }
 }
 .flasche { display: block; width: min(100%, 15.5rem); height: auto; overflow: visible; }
 @media (min-width: 62.0625rem) { .flasche { width: 18.5rem; } }
@@ -144,6 +152,8 @@ html:not(.js) .globusseite > .globus { display: none; }
 .flasche .faden { stroke: var(--faden); stroke-width: 1.25; }
 .flasche .papier { fill: var(--papier); stroke: var(--papier); stroke-width: 3.2; stroke-linejoin: round; }
 .folgt { margin-top: var(--z-viertel); font-size: calc(var(--g-hand) * 1.2); line-height: var(--zh-hand); text-wrap: balance; }
+.globusseite > .naechster { margin-top: 0; }
+@media (pointer: coarse) { .folgt a { padding-block: 8px; padding-block: max(0px, calc((2.75rem - 1lh) / 2)); } }
 /* Der Zusatz direkt unter dem Satz, wie ein Nachsatz: in der Hand, eine Stufe kleiner (im Grad des Briefs), ohne Punkt, wo nötig
    ausgeglichen umbrochen; „SK-Workload“ und „Madame Juliet“ trennt kein Zeilenwechsel (.nw). Er verblasst nicht. Breit steht er in
    einer eigenen Zeile des Rasters unter der Flasche: so bleibt der Satz darüber auf der Linie der Unterschrift */
@@ -169,7 +179,8 @@ html:not(.js) .globusseite > .globus { display: none; }
 <body class="mit-globus">
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <!-- Privat wie das digitale Exposé: noindex, nicht in der Sitemap, von keiner anderen Seite verlinkt; das regelt der Bau
-     (PRIVATE_SEITEN in werkzeuge/veroeffentlichen.py). Die Seite verweist nur auf Impressum und Datenschutz. Keine Markierung
+     (PRIVATE_SEITEN in werkzeuge/veroeffentlichen.py). Die Seite verweist nur auf Teil I (briefe-an-juliet-teil-1.html, ebenso
+     privat), Impressum und Datenschutz. Keine Markierung
      data-nur: sie sieht in beiden Ausgaben gleich aus -->
 <header class="kopf">
   <p class="briefkopf"><span class="name">Dominik Jäkel</span> <span class="rolle">Schriftsteller</span></p>
@@ -333,8 +344,9 @@ html:not(.js) .globusseite > .globus { display: none; }
         </g>
       </g>
     </svg>
-    <p class="folgt hand">Teil I der Briefe folgt&nbsp;… bald.</p>
+    <p class="folgt hand"><a href="briefe-an-juliet-teil-1.html">Teil I</a> ist angekommen.</p>
   </div>
+  <p class="folgt naechster hand">Teil II folgt&nbsp;… bald.</p>
   <p class="zusatz hand">(Abhängig von Stimmung, <span class="nw">SK-Workload</span> und den Launen von <span class="nw">Madame Juliet</span>)</p>
 </section>
 

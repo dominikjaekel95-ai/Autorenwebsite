@@ -92,6 +92,19 @@ data-nur oder data-verweis; geprüft):
   - Der Bau für claude.ai (artefakt.py) nimmt die Seite in beiden Ausgaben mit; mit --hauptseite briefe-an-juliet.html baut er
     einen Testlink, dessen Hauptseite die Briefe sind (dort beschrieben).
 
+Teil I, die zweite private Seite (4. Dezember 2026). Dominik: „Kannst du mir eine neue Unterseite für den ersten Brief bauen. Den
+man über Briefe an Juliet öffnen kann. Die Seite soll Passwortgeschützt sein“. briefe-an-juliet-teil-1.html, unter
+/briefe-an-juliet-teil-1, folgt allen Regeln der privaten Seite oben, mit diesen Unterschieden:
+  - Die privaten Seiten dürfen aufeinander verweisen und einander nennen (die Briefe an Juliet mit „Teil I ist angekommen.“ auf
+    Teil I, Teil I mit dem Titel zurück); jede andere ausgelieferte Datei nennt keine von ihnen (außer vercel.json mit je einer
+    Regel X-Robots-Tag). Teil I zeigt dasselbe Vorschaubild wie die Briefe an Juliet (VORSCHAU).
+  - Der Brief steht in Teil I nur verschlüsselt, als JSON in <script type="application/json" id="brief-geheim"> (geschrieben von
+    werkzeuge/brief-verschluesseln.cjs, dort beschrieben; Klartext und Passwort nie im Repository). Ein solcher Block wird nicht
+    ausgeführt: er bekommt keinen Hash in der CSP. Der Bau prüft seine Form (VERSCHLUESSELT: genau ein gültiger Block mit v 1,
+    PBKDF2-SHA256, mindestens 600000 Durchläufen, 16 Byte Salz, 12 Byte IV und Daten in Base64), dass sonst kein
+    <script type="application/json"> in einer Seite steht und dass im HTML der Seite (ohne Skripte) nichts vom Brief offen steht
+    (keine Anrede, kein Absatz, keine Randzeichnung des Briefs: class="anrede", "absatz", "gruss", "rand", data-anker).
+
 Was der Bau tut:
   - Er kopiert website-c/ ohne werkzeuge/, README.md, versteckte Dateien und ohne Bilder aus bilder/, auf die nichts verweist.
     Alle Seiten behalten ihr Gerüst (<!doctype>, <html>, <head>, <body>), auch index.html.
@@ -132,7 +145,8 @@ Servern, Verweise nach außen nur aus AUSSEN_ERLAUBT (mit rel="noopener", ohne t
 ausgelieferte Datei und kein interner Verweis endet noch auf .html, jede Seite hat Icons und Vorschau-Angaben, kein Wort vom
 Testsystem (auch nicht von claude.ai oder Anthropic) in den Seiten, Stilen und eigenen Skripten, vercel.json hat alle Header, die
 private Seite hat noindex, X-Robots-Tag, Dominiks Bitte und nur ihre Verweise, und keine andere Datei nennt sie (oben). Erst wenn
-alles stimmt, ersetzt er das Ziel. Ein abgebrochener Bau lässt den alten Stand stehen.
+alles stimmt, ersetzt er das Ziel. Ein abgebrochener Bau lässt den alten Stand stehen. Dazu für Teil I: der verschlüsselte Brief
+hat seine Form, und nichts vom Brief steht offen in der Seite (oben).
 """
 import base64
 import datetime
@@ -193,8 +207,10 @@ VERWEISE_PLATZHALTER = {
     '404.html': ({'index.html', 'impressum.html', 'datenschutz.html'}, True),
     # Die Briefe an Juliet (2. Dezember 2026; Dominik: „die nicht öffentlich ist“): nur Anker auf der Seite selbst, Impressum und
     # Datenschutz (§ 5 DDG, DSGVO); keine Adresse für Anfragen, nichts nach außen, keine andere eigene Seite. Dieselbe Regel gilt
-    # in der vollen Website (pruefen)
-    'briefe-an-juliet.html': ({'impressum.html', 'datenschutz.html'}, False),
+    # in der vollen Website (pruefen). Seit dem 4. Dezember verweisen die beiden privaten Seiten aufeinander: die Briefe an Juliet
+    # auf Teil I („Teil I ist angekommen.“), Teil I mit dem Titel zurück
+    'briefe-an-juliet.html': ({'briefe-an-juliet-teil-1.html', 'impressum.html', 'datenschutz.html'}, False),
+    'briefe-an-juliet-teil-1.html': ({'briefe-an-juliet.html', 'impressum.html', 'datenschutz.html'}, False),
 }
 
 # ---------- Private Seiten (2. Dezember 2026) ----------
@@ -204,8 +220,17 @@ VERWEISE_PLATZHALTER = {
 # Eine private Seite geht in beiden Ausgaben mit, gleich, was AUSGABE sagt (oben im Kopf des Werkzeugs beschrieben): immer noindex
 # (im Kopf und als X-Robots-Tag), nie in der Sitemap, keine strukturierten Daten, keine Weiterleitung; sie verweist nur auf sich
 # selbst (Anker), Impressum und Datenschutz (VERWEISE_PLATZHALTER), und keine andere ausgelieferte Datei verweist auf sie oder nennt
-# sie (außer vercel.json). Den Link gibt Dominik selbst weiter. Sie steht nicht in FSeite.SEITEN (seite.js) und nicht in SEITEN
-PRIVATE_SEITEN = ['briefe-an-juliet.html']
+# sie (außer vercel.json). Den Link gibt Dominik selbst weiter. Sie steht nicht in FSeite.SEITEN (seite.js) und nicht in SEITEN.
+# Seit dem 4. Dezember zwei: die Briefe an Juliet und Teil I (Dominik: „Kannst du mir eine neue Unterseite für den ersten Brief bauen.
+# Den man über Briefe an Juliet öffnen kann. Die Seite soll Passwortgeschützt sein“). Die privaten Seiten dürfen aufeinander verweisen
+# und einander nennen; alle übrigen Regeln gelten für jede
+PRIVATE_SEITEN = ['briefe-an-juliet.html', 'briefe-an-juliet-teil-1.html']
+# Seiten, in denen ein Brief verschlüsselt steht (werkzeuge/brief-verschluesseln.cjs): genau ein JSON-Block mit der id GEHEIM_ID in
+# der Form von GEHEIM_FORM; im HTML ohne Skripte nichts vom Brief (BRIEF_OFFEN). Sonst steht in keiner Seite ein JSON-Block
+VERSCHLUESSELT = {'briefe-an-juliet-teil-1.html'}
+GEHEIM_ID = 'brief-geheim'
+GEHEIM_ITER = 600000
+BRIEF_OFFEN = re.compile(r'class="(?:[^"]*\s)?(?:anrede|absatz|gruss|rand)(?:\s[^"]*)?"|\sdata-anker=|\sdata-zu=')
 # Was in jeder privaten Seite stehen muss, in Dominiks Wortlaut, und was nie (dazu wie überall kein Wort vom Testsystem)
 PRIVAT_BITTE = 'Bitte den Link nur mit Zustimmung des Autors teilen.'
 PRIVAT_NIE = re.compile(r'\b(?:Alexa|Amazon|Echo)\b', re.I)
@@ -235,10 +260,13 @@ VORSCHAU_ALT = ('Dominik Jäkel, Schriftsteller. Dominik Jäkel schreibt seit Ja
 # aus werkzeuge/vorschaubild-briefe-an-juliet.html (node website-c/werkzeuge/bilder.cjs briefe-an-juliet); fehlt es in website-c/,
 # baut er nicht. Der Alt-Text beschreibt nur, was zu sehen ist. Steht der Faden auf der Seite in Tinte (--faden: var(--tinte) in
 # briefe-an-juliet.html, ebenso in der Vorlage, dann das Bild neu rechnen), heißt es hier „ein Faden“ statt „ein roter Faden“
+VORSCHAU_BRIEFE = ('bilder/vorschau-briefe-an-juliet.jpg',
+                   'Briefe an Juliet, mit der Hand geschrieben. Darunter ein Globus mit einem roten Faden von Gran Canaria '
+                   'nach Coburg, links unten eine Flaschenpost.')
+# Teil I zeigt dasselbe Bild wie die Briefe an Juliet (4. Dezember 2026)
 VORSCHAU = {
-    'briefe-an-juliet.html': ('bilder/vorschau-briefe-an-juliet.jpg',
-                              'Briefe an Juliet, mit der Hand geschrieben. Darunter ein Globus mit einem roten Faden von Gran Canaria '
-                              'nach Coburg, links unten eine Flaschenpost.'),
+    'briefe-an-juliet.html': VORSCHAU_BRIEFE,
+    'briefe-an-juliet-teil-1.html': VORSCHAU_BRIEFE,
 }
 # Die Seiten in der Reihenfolge von FSeite.SEITEN (seite.js); die Startseite steht unter „/“
 SEITEN = ['index.html', 'satoshi.html', 'ursprung.html', 'erzaehlungen.html', 'untertext.html', 'laender.html', 'bibliothek.html',
@@ -693,6 +721,8 @@ def ld_pruefen(seite, roh, probleme, namen, ld_seiten=LD_SEITEN):
 # ---------- Seiten ----------
 SKRIPT_IN_SEITE = re.compile(r'<script\b([^>]*)>(.*?)</script>', re.S | re.I)
 LD_TYP = ' type="application/ld+json"'
+# Ein JSON-Block mit Daten für ein Skript der Seite (der verschlüsselte Brief in Teil I): wird nicht ausgeführt, kein Hash in der CSP
+JSON_TYP = re.compile(r'\s+type="application/json"\s+id="([a-z0-9-]+)"')
 
 
 def skript_hash(inhalt):
@@ -709,8 +739,8 @@ def skripte_in_seite(seite, text):
             if inhalt.strip():
                 fehler(f'{seite}: <script src> mit Inhalt')
             continue
-        if attr == LD_TYP:
-            continue   # strukturierte Daten: kein Skript, das läuft, darum kein Hash in der CSP
+        if attr == LD_TYP or JSON_TYP.fullmatch(attr):
+            continue   # strukturierte Daten und JSON-Blöcke: kein Skript, das läuft, darum kein Hash in der CSP
         if attr.strip():
             fehler(f'{seite}: <script{attr}> ohne src, aber mit Attributen; der Bau kennt nur schlichte Skripte')
         hashes.append(skript_hash(inhalt))
@@ -948,14 +978,56 @@ def privat_seite_pruefen(seite, text, probleme):
         probleme.append(f'{seite}: „{gleich[0]}“ in der privaten Seite ({len(gleich)}-mal)')
 
 
+def geheim_pruefen(seite, text, probleme):
+    """Die JSON-Blöcke einer Seite (4. Dezember 2026, der verschlüsselte Brief in Teil I): nur in den Seiten aus VERSCHLUESSELT, dort
+    genau einer mit der id GEHEIM_ID, gültiges JSON in der Form, die werkzeuge/brief-verschluesseln.cjs schreibt ({"v":1,"kdf":
+    "PBKDF2-SHA256","iter":≥GEHEIM_ITER,"salz":16 Byte,"iv":12 Byte,"daten"}, Base64), und im HTML der Seite ohne Skripte, Stile und
+    Kommentare nichts vom Brief (BRIEF_OFFEN). text: die Seite, wie sie ausgeliefert wird."""
+    bloecke = [(JSON_TYP.fullmatch(m.group(1)).group(1), m.group(2)) for m in SKRIPT_IN_SEITE.finditer(text)
+               if JSON_TYP.fullmatch(m.group(1))]
+    if seite not in VERSCHLUESSELT:
+        if bloecke:
+            probleme.append(f'{seite}: JSON-Block {", ".join(i for i, _ in bloecke)}; den gibt es nur in {", ".join(sorted(VERSCHLUESSELT))}')
+        return
+    if [i for i, _ in bloecke] != [GEHEIM_ID]:
+        probleme.append(f'{seite}: JSON-Blöcke {[i for i, _ in bloecke]}, soll genau einer mit der id {GEHEIM_ID} sein (der Brief)')
+        return
+    try:
+        g = json.loads(bloecke[0][1])
+    except ValueError as e:
+        probleme.append(f'{seite}: {GEHEIM_ID} ist kein gültiges JSON: {e}')
+        return
+
+    def b64(s, laenge=None):
+        if not isinstance(s, str) or not re.fullmatch(r'[A-Za-z0-9+/]+=*', s):
+            return False
+        try:
+            roh = base64.b64decode(s, validate=True)
+        except ValueError:
+            return False
+        return laenge is None or len(roh) == laenge
+    if not (isinstance(g, dict) and g.get('v') == 1 and g.get('kdf') == 'PBKDF2-SHA256' and isinstance(g.get('iter'), int)
+            and g['iter'] >= GEHEIM_ITER and b64(g.get('salz'), 16) and b64(g.get('iv'), 12) and b64(g.get('daten'))
+            and len(base64.b64decode(g['daten'])) > 16):
+        probleme.append(f'{seite}: {GEHEIM_ID} hat nicht die Form {{"v":1,"kdf":"PBKDF2-SHA256","iter":≥{GEHEIM_ITER},"salz","iv","daten"}} '
+                        f'(werkzeuge/brief-verschluesseln.cjs); ist der Brief verschlüsselt?')
+    offen = re.sub(r'<(script|style)\b[^>]*>.*?</\1>', '', re.sub(r'<!--.*?-->', '', text, flags=re.S), flags=re.S | re.I)
+    m = BRIEF_OFFEN.search(offen)
+    if m:
+        probleme.append(f'{seite}: „{m.group(0).strip()}“ steht offen in der Seite; der Brief steht nur verschlüsselt darin')
+
+
 def privat_pruefen(dateien, lesen, probleme, seiten=None):
     """Auf eine private Seite verweist keine andere ausgelieferte Datei, und keine nennt sie (2. Dezember 2026; Dominik: „Sie soll
     nicht öffentlich einsehbar sein“): weder ihren Namen (die Adresse ohne .html in jeder Schreibung, so auch in briefe-an-juliet.html
     und /briefe-an-juliet) noch ihren Titel (aus <title> vor „ – “, mit jeder Art Leerzeichen dazwischen). Ausgenommen sind nur sie
-    selbst und vercel.json (ihre Regel X-Robots-Tag). Textdateien werden als Text gelesen, Bilder und Schriften als Bytes (dort nur
-    der Name). Im Dateinamen trägt den Namen nur die Seite selbst und ihr Vorschaubild. lesen(p) gibt die Bytes einer Datei, wie
-    sie ausgeliefert wird; seiten: die privaten Seiten, die mitgehen müssen (ohne Angabe alle aus PRIVATE_SEITEN)."""
+    selbst und vercel.json (ihre Regel X-Robots-Tag), und seit dem 4. Dezember die übrigen privaten Seiten (sie dürfen aufeinander
+    verweisen: die Briefe an Juliet und Teil I). Textdateien werden als Text gelesen, Bilder und Schriften als Bytes (dort nur
+    der Name). Im Dateinamen trägt den Namen nur eine private Seite und ein Vorschaubild einer privaten Seite (der Name von Teil I
+    beginnt mit dem der Briefe an Juliet). lesen(p) gibt die Bytes einer Datei, wie sie ausgeliefert wird; seiten: die privaten
+    Seiten, die mitgehen müssen (ohne Angabe alle aus PRIVATE_SEITEN)."""
     namen = {p.as_posix() for p in dateien}
+    eigene = set(PRIVATE_SEITEN) | {vorschau(s)[0] for s in PRIVATE_SEITEN}
     for seite in PRIVATE_SEITEN if seiten is None else seiten:
         if seite not in namen:
             probleme.append(f'{seite}: die private Seite geht nicht mit')
@@ -965,12 +1037,11 @@ def privat_pruefen(dateien, lesen, probleme, seiten=None):
         nennt = [re.compile(re.escape(name), re.I)]
         if titel:
             nennt.append(re.compile(r'(?:\s|&nbsp;|&#160;|&#xa0;|\\u00a0)+'.join(map(re.escape, titel.split())), re.I))
-        eigene = {seite, vorschau(seite)[0]}
         for p in dateien:
             pfad = p.as_posix()
             if name in pfad.lower() and pfad not in eigene:
-                probleme.append(f'{pfad}: der Dateiname trägt „{name}“; so heißen nur die private Seite selbst und ihr Vorschaubild')
-            if pfad in (seite, 'vercel.json'):
+                probleme.append(f'{pfad}: der Dateiname trägt „{name}“; so heißen nur die privaten Seiten und ihre Vorschaubilder')
+            if pfad in PRIVATE_SEITEN or pfad == 'vercel.json':
                 continue
             daten = lesen(p)
             if p.suffix in TEXTDATEIEN + ('.txt', '.xml', '.json', '.svg', '.webmanifest'):
@@ -1043,6 +1114,7 @@ def pruefen(neu, dateien, seiten, noindex, ld_seiten=LD_SEITEN, umleiten=None):
             probleme.append(f'{seite}: {len(ld)} Blöcke strukturierter Daten statt {1 if seite in ld_seiten else 0}')
         for roh in ld:
             ld_pruefen(seite, roh, probleme, namen, ld_seiten)
+        geheim_pruefen(seite, text, probleme)
         robots = re.findall(r'<meta name="robots" content="([^"]*)">', text.split('</head>')[0])
         if (robots == ['noindex']) != (seite in noindex or seite == FEHLERSEITE) or len(robots) > 1:
             probleme.append(f'{seite}: robots {robots}, soll {"noindex" if seite in noindex else "keins"}')
@@ -1292,7 +1364,9 @@ def main():
               f'Texte in daten/texte.js: {zahl_texte} ({LESESEITE} {"in der Sitemap" if zahl_texte else "mit noindex, nicht in der Sitemap"}'
               + ''.join(f'; {s} {"in der Sitemap" if art in arten else "ohne Text ihrer Art: noindex"}' for s, art in LISTENSEITEN.items()) + ')')
     print('Privat, in beiden Ausgaben (noindex und X-Robots-Tag, nicht in der Sitemap, von keiner anderen Datei genannt): '
-          + ', '.join(f'{s} unter {adresse(s)} (Vorschaubild {vorschau(s)[0]})' for s in PRIVATE_SEITEN))
+          + ', '.join(f'{s} unter {adresse(s)} (Vorschaubild {vorschau(s)[0]}'
+                      + ('; der Brief verschlüsselt' if s in VERSCHLUESSELT else '') + ')' for s in PRIVATE_SEITEN)
+          + '; sie verweisen aufeinander')
     print('Strukturierte Daten: ' + ', '.join(f'{s} {t}' for s, t in ld_seiten.items())
           + f'; Tarif bei Vercel: {TARIF or "offen (beide Fassungen und die Markierung stehen im Datenschutz)"}')
     print('Ausgelassen: ' + ', '.join(sorted(AUSLASSEN) + [p.as_posix() for p in weg_seiten]

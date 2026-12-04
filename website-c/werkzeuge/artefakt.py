@@ -70,6 +70,12 @@ Datenschutz als Dateien mit, wie im Platzhalter (ohne Navigation; ihr Name im Ko
 dazu Stil, Skripte, Kern, Bibliotheken, Schriften und Icons und aus daten/ und bilder/, worauf eine dieser Dateien verweist; keine
 andere Seite. Dieser Bau folgt immer den Regeln des Platzhalters, auch wenn AUSGABE 'website' sagt (mit --website bricht er ab).
 
+Teil I (4. Dezember 2026; briefe-an-juliet-teil-1.html, der erste Brief, verschlüsselt mit Passwort; in veroeffentlichen.py
+beschrieben) ist die zweite private Seite. Die privaten Seiten verweisen aufeinander und gehen darum immer zusammen mit: mit
+--hauptseite eine von ihnen als Hauptseite (index.html), die übrigen als Dateien; ihr Verweis auf die Hauptseite wird dort
+„index.html“ (wie der Name im Kopf von Impressum und Datenschutz). Auch Teil I kann Hauptseite sein:
+  python3 website-c/werkzeuge/artefakt.py --hauptseite briefe-an-juliet-teil-1.html <zielordner>
+
 Zum Schluss prüft der Bau, dass jede unveränderte Kopie der Quelle gleicht, dass in keiner ausgelieferten Text-Datei ein
 Kommentar übrig ist, und nennt Zahl und Größe der Dateien.
 """
@@ -803,8 +809,9 @@ def main():
         texte[Path('daten/buecher.js')], texte[Path('daten/leseliste.js')] = buecher_platzhalter(texte)
         texte[Path('seite.js')] = buch_tabellen_platzhalter(texte)
         if eigene:
-            # Mit --hauptseite gehen von den Seiten nur sie selbst, Impressum und Datenschutz mit
-            mit = {hauptseite, 'impressum.html', 'datenschutz.html'}
+            # Mit --hauptseite gehen von den Seiten nur sie selbst, die übrigen privaten Seiten (sie verweisen aufeinander), Impressum
+            # und Datenschutz mit
+            mit = {hauptseite, 'impressum.html', 'datenschutz.html'} | set(v.PRIVATE_SEITEN)
             andere = {p for p in dateien if p.suffix == '.html' and len(p.parts) == 1 and p.name not in mit}
             seiten_weg = sorted(set(seiten_weg) | {p.name + (' (die Startseite)' if p.name == HAUPTSEITE else '') for p in andere})
             dateien = [p for p in dateien if p not in andere]
@@ -815,6 +822,11 @@ def main():
         dateien = [p for p in dateien if p in drin]
         texte = {p: t for p, t in texte.items() if p in drin}
         verweise_pruefen(texte, dateien, v.VERWEISE_PLATZHALTER, auch=[HAUPTSEITE] if eigene else [])
+        if eigene:
+            # Die Hauptseite heißt auf claude.ai index.html: Verweise der übrigen Seiten auf sie zeigen dorthin
+            for p in texte:
+                if p.suffix == '.html' and p != Path(hauptseite):
+                    texte[p] = re.sub(r'(\bhref=")' + re.escape(hauptseite) + r'(?=["#])', r'\1index.html', texte[p])
     else:
         # Volle Website: die privaten Seiten verweisen auch hier nur, wohin VERWEISE_PLATZHALTER es ihnen erlaubt
         verweise_pruefen({Path(s): texte[Path(s)] for s in v.PRIVATE_SEITEN}, dateien, v.VERWEISE_PLATZHALTER, 'auch in der vollen Website')
@@ -849,11 +861,14 @@ def main():
     groesse = sum(ablage(p).stat().st_size for p in dateien)
     print(f'Bau in {ziel}')
     if eigene:
-        print(f'Ausgabe: {ausgabe}, Hauptseite {hauptseite} (dazu impressum.html und datenschutz.html wie im Platzhalter, keine andere Seite)')
+        andere = [s for s in v.PRIVATE_SEITEN if s != hauptseite]
+        print(f'Ausgabe: {ausgabe}, Hauptseite {hauptseite} (dazu {", ".join(andere + ["impressum.html", "datenschutz.html"])} wie im '
+              f'Platzhalter, keine andere Seite)')
     else:
         print(f'Ausgabe: {ausgabe}' + (f' (Hauptseite: die Startseite als Platzhalter; dazu {", ".join(v.SEITEN_PLATZHALTER[1:])})'
                                        if platz else ' (die volle Website)')
-              + f'; privat: {", ".join(v.PRIVATE_SEITEN)} (nur Anker, Impressum und Datenschutz; keine andere Datei nennt sie)')
+              + f'; privat: {", ".join(v.PRIVATE_SEITEN)} (verweisen aufeinander, sonst nur auf Anker, Impressum und Datenschutz; keine '
+                f'andere Datei nennt sie)')
     print(f'{len(dateien)} Dateien, {groesse / 1024:.1f} KB')
     print(f'Hauptseite: {ziel / HAUPTSEITE} (' + (f'{hauptseite} ' if eigene else '') + 'ohne eigenes Gerüst'
           + ('; auf claude.ai heißt die Hauptseite immer index.html, der Name im Kopf von Impressum und Datenschutz führt dort zu ihr'

@@ -44,7 +44,7 @@ window.INHALT = {
       { ort: 'Penang', jahr: '2013', text: 'Der Epilog, 2013.' }
     ],
     hook: 'Am 31. Oktober 2008 erschienen neun Seiten, die das Geld neu erfinden sollten. Ihr Verfasser hat nie existiert. Verschwinden musste er trotzdem.',
-    eckdaten: { zeit: 'Prolog 2001, Kernhandlung 2007 bis 2010, Epilog 2013', stand: 'Das Manuskript liegt vollständig vor, gerade entsteht die Endfassung.' },
+    eckdaten: { zeit: 'Prolog 2001, Kernhandlung 2007 bis 2010, Epilog 2013', stand: 'Das Manuskript liegt vollständig vor.' },
     figuren: [
       { name: 'Satoshi Nakamoto', rolle: 'Das Pseudonym' }
     ]

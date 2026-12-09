@@ -848,3 +848,16 @@ Abweichungen von den Regeln, je mit Grund:
 3. **Der Titel als Verweis ohne Strich in Ruhe** (6.20: Verweis im Text mit Strich 1 px). Wie der Name im Kopf der übrigen Seiten, der zur Startseite führt: beim Zeigen und mit dem Fokus unterstrichen.
 
 Geprüft (Arbeitsordner außerhalb des Repositorys): beide Ausgaben gebaut; der Vergleich mit `veroeffentlichung/` zeigt nur das Erwartete (`briefe-an-juliet.html` geändert, die neue Seite, in `vercel.json` zwei Hashes und die Regel `X-Robots-Tag` für `/briefe-an-juliet-teil-1`, das Datum der Sitemap); Gegenproben für die neuen Prüfungen des Baus (leerer oder schwacher Block, Brief oder Zeichnung offen, JSON in einer anderen Seite, eine andere Datei nennt Teil I, falscher Verweis, fehlende Bitte, fehlende Seite) brechen ab; im Browser hinter der Nachbildung von Vercel mit CSP am Telefon (393 × 852) und am Desktop (1440 × 900): falsches und richtiges Passwort, Brief, Zeichnungen, Verblassen, Fokus, nichts gespeichert, keine Konsolenfehler, keine CSP-Verletzung, keine fremden Anfragen; reduzierte Bewegung und ohne JavaScript; der Weg von den Briefen an Juliet zu Teil I und zurück; die Briefe an Juliet mit ihrem Prüfprogramm. Nur in Chromium; Safari ist ungeprüft.
+
+## 9. Dezember 2026: Manuskript-Status, Exposé wie das PDF, Autorennamen eingedeutscht
+
+Nach Geminis Durchsicht, mit Dominiks Entscheidungen (Kommentar „Bitte Vorschlag wie lösen“, „Ja / Gutes Feedback (!)“, zur Trilogie:
+„über die Ursprünge der Zivilisation und der Literatur“; das PDF-Exposé, Fassung 9, als Vorlage):
+- Startseite, Kurzvita: „Sein Roman *Satoshi* liegt vollständig vor; daneben schreibt er an einer Trilogie über die Ursprünge der
+  Zivilisation und der Literatur.“ (vorher „Gerade schließt er seinen Roman *Satoshi* ab; …“).
+- Digitales Exposé: Unterzeile ohne „gerade entsteht die Endfassung“; der Absatz „Deutschland ist dabei ein Sonderfall …“ wie im
+  PDF (Inflationsromane der Moderne, *Der schwarze Obelisk*, ohne „und Narrative“); „Die Fiktion wohnt in den Leerstellen der Akten.“
+  ohne „und widerspricht ihnen nirgends“; Hernan Diaz ohne Akzente (auch in daten/buecher.js). daten/inhalt.js: Stand wie die
+  Unterzeile.
+- daten/buecher.js: Autorennamen in deutscher Form (wie in der Leseliste): Fjodor Dostojewski, Aristoteles, Lew Tolstoi, Michail
+  Bulgakow, Alexander Solschenizyn, Mark Aurel; die Titel bleiben die der gelesenen Ausgaben.

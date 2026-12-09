@@ -861,3 +861,11 @@ Nach Geminis Durchsicht, mit Dominiks Entscheidungen (Kommentar „Bitte Vorschl
   Unterzeile.
 - daten/buecher.js: Autorennamen in deutscher Form (wie in der Leseliste): Fjodor Dostojewski, Aristoteles, Lew Tolstoi, Michail
   Bulgakow, Alexander Solschenizyn, Mark Aurel; die Titel bleiben die der gelesenen Ausgaben.
+
+## 9. Dezember 2026, später: PDF-Exposé Fassung 11, Taiwan, Vita
+
+- Digitales Exposé: der Absatz „Deutschland ist dabei ein Sonderfall …“ wie in der PDF-Fassung 11 (institutionalisiert,
+  „in den Spuren der Weltfinanzkrise und der Internetrevolution“, Vertrauensbruch, „keine eigenen Geschichten mehr“).
+- Startseite: „lebte vier Jahre in Taiwan“ (vorher „auf Taiwan“), wie auf der Vita.
+- Vita: „über siebzig Länder“ statt „über 70 Länder“; in den Stationen Kaohsiung als Zeitraum „2018 bis 2022“ wie die übrigen
+  mehrjährigen Stationen, Text „Kaohsiung, Taiwan, Lektor und freier Autor“.

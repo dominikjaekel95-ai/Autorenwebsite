@@ -18,7 +18,7 @@ Live geht erst etwas, wenn Dominik zugestimmt hat.
 - Bilder: `bilder/buecherregal-*.png`, `bilder/satoshi-weiss-vorher-nachher.png`.
 
 ## 3. Variante „Satoshi am Ende schwarz wie die übrigen Rücken“
-- Gebaut und unabhängig geprüft; die Nachbesserung lief noch, als abgebrochen wurde.
+- Gebaut, unabhängig geprüft und nachgebessert: Kommt das Regal spät (langsames Netz), zeichnet sich Satoshi schneller und steht trotzdem vor dem Ende des Globus; ein Klick mitten im Zeichnen beendet es sofort; im Kontrastmodus steht er gleich da. Der Prüfer empfiehlt Schwarz vor Weiß (am Ende pixelgleich wie live, keine Dauer-Ausnahme im Regal).
 - `satoshi-schwarz/schwarz.patch` gilt gegen die weiße Fassung, `gegen-repo.patch` gegen das Repo, `doku.patch` für die Gestaltungsdoku.
 - `satoshi-schwarz/index.html` ist die Seite mit der schwarzen Fassung, ohne Zeitband.
 - Bild: `bilder/satoshi-live-weiss-schwarz.png` (Live / weiß / schwarz am Ende).

@@ -5,14 +5,16 @@ die Live-Seite ist unverändert (Vercel baut nur neu, wenn sich `veroeffentlichu
 Live geht erst etwas, wenn Dominik zugestimmt hat.
 
 ## 1. Bitcoin-Münze auf der Satoshi-Seite (Entwurf C, „Genesis-Münze“)
-- `muenze/satoshi.html`: fertig gebaut und geprüft (Stand vor der Designprüfung). Patch gegen das Repo: `muenze/gegen-repo.patch`.
-- `muenze/satoshi.nach-designpruefung-unabgenommen.html`: mit den Nachbesserungen der Designprüfung, deren Abnahme abgebrochen wurde.
+- `muenze/satoshi.html`: nach der Designprüfung nachgebessert und unabhängig **abgenommen** (kein Muss-Befund offen). Patch gegen das Repo: `muenze/gegen-repo.patch`.
+- Neu nach der Prüfung: Die Münze zeichnet sich erst, wenn sie ganz im Bild ist und das Rollen ruht. Wer vorher wegrollt, sieht sie beim Zurückkommen von vorn. Das ₿ beginnt am Stamm.
+- Offene Kleinigkeiten der Abnahme: erst zurücknehmen, wenn nichts mehr zu sehen ist; aria-label mit der Schlagzeile; Doku (3.8, 04, 7.1, 7.3, 9.2, Anhang A/B) wegen der Kapitälchen-Ausnahme.
 - Desktop unter den Figuren; unter 75rem am Ende des Buchs, nach „Wie er gemacht ist“ (Platz auf dem Handy: Dominik entscheidet).
 - Bilder: `bilder/muenze-*.png`.
 
 ## 2. Startseite: aufklappbares „Mein digitales Bücherregal“ (Entwurf A, „der Buchrücken“) und Satoshi zeichnet sich selbst (weiß)
-- `startseite/index.html`: fertig gebaut und geprüft (Stand vor der Designprüfung), enthält beides. Patch gegen das Repo: `startseite/gegen-repo.patch`.
-- `startseite/index.designfix-abgebrochen.html`: Nachbesserung der Designprüfung, mittendrin abgebrochen – nur als Ideenquelle, nicht verwenden.
+- `startseite/index.html`: nach der Designprüfung nachgebessert und unabhängig **abgenommen**, enthält beides. Patch gegen das Repo: `startseite/gegen-repo.patch`.
+- Neu nach der Prüfung: kein grauer Hof mehr; der Glanz läuft nur dreimal und einmal beim Wiederkommen; Strich an der Überschrift beim Zeigen und Fokus; Doppelklick wirkt wie ein Klick; erster Klick halb so träge; Band fährt am Telefon ruhiger mit; ein durchgehendes Brett; Zeichen etwas kleiner.
+- Vor dem Livegang zu entscheiden: Zustand des Regals im Verlaufseintrag (für die Zurück-Taste) – mit der Datenschutzerklärung („speichert nichts in Ihrem Browser“) vereinbar oder weglassen.
 - Bilder: `bilder/buecherregal-*.png`, `bilder/satoshi-weiss-vorher-nachher.png`.
 
 ## 3. Variante „Satoshi am Ende schwarz wie die übrigen Rücken“
@@ -25,6 +27,6 @@ Live geht erst etwas, wenn Dominik zugestimmt hat.
 `befunde/*.jsonl` sind die Protokolle der abgebrochenen Prüfläufe, mit den Befunden der Designprüfer (Gestaltung, Bewegung, Technik) und der Prüfung der schwarzen Fassung.
 
 ## Fortsetzen
-1. Designprüfung von Münze und Bücherregal zu Ende führen: Befunde nachbessern und unabhängig abnehmen.
+1. (erledigt) Designprüfung von Münze und Bücherregal: nachgebessert und abgenommen.
 2. Zwei Designprüfer entscheiden zwischen Satoshi weiß und schwarz am Ende; die gewählte Fassung in `startseite/index.html` einarbeiten.
 3. Gemeinsamen Vergleich an Dominik; nach seiner Zustimmung in `website-c/` übernehmen, Doku nachziehen, bauen, alle Prüfprogramme laufen lassen, dann live.

@@ -300,7 +300,10 @@ html.folge .klappbuch[data-folge]:not(.da) { pointer-events: none; }
    Fläche außer Papier, kein Farbakzent. Am Rand die Umschrift wie auf einer Medaille, beide Bögen aufrecht lesbar: oben die
    Schlagzeile, unten die Quelle mit dem Tag; in der Vollkorn in Kapitälchen wie die Namen der Figuren, 13,5 Einheiten groß,
    gesperrt um .042 em, rund wie die Namen (.04 em); textLength hält sie auch in einer Ersatzschrift auf ihrem Bogen. Die Ziffern
-   stehen als Kapitälchenziffern. Der Ausschnitt endet an der Außenkante des Rands: die Münze steht bündig an der Kante der Spalte.
+   stehen als Kapitälchenziffern. Das ist eine Ausnahme von 3.8 der Gestaltung (Kapitälchen sonst nur für das Stichwort eines
+   Verzeichniseintrags): hier sind sie die Inschrift einer Zeichnung, wie auf einer Medaille, kein Etikett. Versalien mit .08 em
+   wären die Lösung ohne Ausnahme, stünden aber lauter neben den Namen. In die Gestaltung (3.8, 9.2, 7.1) einzutragen, wenn
+   Dominik die Münze nimmt. Der Ausschnitt endet an der Außenkante des Rands: die Münze steht bündig an der Kante der Spalte.
    Sie ist 7½ z breit (214 px; die Umschrift rund 12 px), auf dem Tablet 203 px, auf dem Telefon bis 40 rem 7 z (189 px, die
    Umschrift rund 10,7 px, in den Kapitälchen noch klar): so bleibt sie klein neben dem Text. Die Stärken stehen in Einheiten der
    Zeichnung (237,4 breit) und sind je Breite so gewählt, dass sie sichtbar gleich bleiben: Rand und ₿ 1,3 px, die Innenformen
@@ -1097,7 +1100,8 @@ html.folge .muenze:not(.da) svg { opacity: 0; animation: folge-notfall 0s linear
          3. Januar 2009, die Satoshi Nakamoto in den ersten Block schrieb, Zeichen für Zeichen wie dort, wie auf einer Medaille in
          zwei Bögen, beide aufrecht lesbar: oben „Chancellor on brink of second bailout for banks“, unten „The Times 03/Jan/2009“,
          dazwischen je ein Punkt. In der Mitte das ₿ als Kontur, mit Serifen und Haarstrichen, die Balken oben und unten im selben
-         Zug (die Vollkorn hat das Zeichen nicht). Jeder Strich hat pathLength 1, Beginn und Dauer seines Zeichnens (data-ab,
+         Zug (die Vollkorn hat das Zeichen nicht); der Zug beginnt unten links am Stamm und geht ihn hinauf, dann oben die Balken,
+         die Bäuche und unten die Balken: so steht beim Zeichnen zuerst der Stamm und nie eine „3“. Jeder Strich hat pathLength 1, Beginn und Dauer seines Zeichnens (data-ab,
          data-dauer, in ms), die Umschrift dazu den Takt, in dem ihre Zeichen kommen (data-takt). Kein data-nur: sie steht in
          beiden Ausgaben -->
     <div class="muenze">
@@ -1108,7 +1112,7 @@ html.folge .muenze:not(.da) svg { opacity: 0; animation: folge-notfall 0s linear
         </defs>
         <path class="strich" data-ab="0" data-dauer="900" pathLength="1" d="M33.7 200.48A118 118 0 1 1 206.3 39.52A118 118 0 1 1 33.7 200.48"/>
         <path class="strich randstab" data-ab="140" data-dauer="860" pathLength="1" d="M30.55 187.4A112 112 0 1 1 209.45 52.6A112 112 0 1 1 30.55 187.4"/>
-        <path class="strich" data-ab="760" data-dauer="1050" pathLength="1" d="M92.12 82L98.2 82L98.2 71.36L102 71.36L102 82L114.54 82L114.54 71.36L118.34 71.36L118.34 82L124.8 82C138.48 82 144.56 89.22 144.56 99.1C144.56 108.6 138.48 115.06 130.88 116.96C142.28 118.48 149.88 125.7 149.88 136.72C149.88 149.64 140 158 125.56 158L118.34 158L118.34 168.64L114.54 168.64L114.54 158L102 158L102 168.64L98.2 168.64L98.2 158L92.12 158L92.12 154.96C95.16 154.96 96.68 153.06 96.68 149.26L96.68 90.74C96.68 86.94 95.16 85.04 92.12 85.04Z"/>
+        <path class="strich" data-ab="760" data-dauer="1050" pathLength="1" d="M92.12 158L92.12 154.96C95.16 154.96 96.68 153.06 96.68 149.26L96.68 90.74C96.68 86.94 95.16 85.04 92.12 85.04L92.12 82L98.2 82L98.2 71.36L102 71.36L102 82L114.54 82L114.54 71.36L118.34 71.36L118.34 82L124.8 82C138.48 82 144.56 89.22 144.56 99.1C144.56 108.6 138.48 115.06 130.88 116.96C142.28 118.48 149.88 125.7 149.88 136.72C149.88 149.64 140 158 125.56 158L118.34 158L118.34 168.64L114.54 168.64L114.54 158L102 158L102 168.64L98.2 168.64L98.2 158Z"/>
         <path class="strich fein" data-ab="1640" data-dauer="340" pathLength="1" d="M108.46 85.42L124.04 85.42C132.78 85.42 135.82 91.12 135.82 99.48C135.82 108.22 131.64 113.54 123.28 113.54L108.46 113.54Z"/>
         <path class="strich fein" data-ab="1800" data-dauer="380" pathLength="1" d="M108.46 119.24L125.56 119.24C135.82 119.24 140.38 126.46 140.38 136.72C140.38 147.36 135.06 154.58 124.8 154.58L108.46 154.58Z"/>
         <text class="umschrift" lang="en" data-ab="1900" data-dauer="220" data-takt="18"><textPath href="#muenze-unten" textLength="169.19" lengthAdjust="spacing">The Times 03/Jan/2009</textPath></text>
@@ -1396,16 +1400,21 @@ html.folge .muenze:not(.da) svg { opacity: 0; animation: folge-notfall 0s linear
 </script>
 <script>
 /* ================= Die Münze =================
-   Sie zeichnet sich beim ersten Sichtbarwerden einmal selbst, sobald sie zur Hälfte im Bild ist, wie die Flaschenpost auf den
-   Briefen an Juliet: erst der Rand in zwei Zügen, unten links beginnend, wo die Umschrift beginnt, dann das ₿ in einem Zug mit
+   Sie zeichnet sich einmal selbst, wie die Flaschenpost auf den Briefen an Juliet, wenn sie ganz im Bild ist und das Rollen ruht:
+   erst der Rand in zwei Zügen, unten links beginnend, wo die Umschrift beginnt, dann das ₿ in einem Zug, den Stamm hinauf, mit
    seinen Balken, dann seine beiden Innenformen; noch während der zweiten kommt die Umschrift Zeichen für Zeichen, wie getippt, in
    der Reihenfolge des ersten Blocks: unten „The Times 03/Jan/2009“, nach einem Takt Pause oben die Schlagzeile; jedes Zeichen in
    220 ms sanft, alle 18 ms das nächste; zuletzt die beiden Punkte, zusammen rund 3,5 s (data-ab, data-dauer, data-takt). Danach
    steht sie still, und das Skript meldet sich ab.
-   Ob sie im Bild ist, steht aus ihrer zwischengespeicherten Lage (gemessen beim Laden, bei einer Größenänderung und wenn die Seite
-   ihre Höhe ändert), beim Scrollen wird nichts gemessen. Ohne Skript, bei reduzierter Bewegung und nach der Zurück- oder Vor-Taste
-   (.zurueck) steht sie gleich ganz da. .da nimmt das Verbergen aus dem Kopf der Seite zurück (html.folge, Stil „Die Münze“), in
-   jedem Fall, auch wenn sie sich nicht zeichnet. */
+   Wann: Beim Rollen wird nichts gemessen. Erst wenn es 180 ms ruht (nach dem Laden, nach einer Größenänderung, wenn die Seite
+   ihre Höhe ändert, ebenso), misst das Skript einmal: Steht die Münze ganz im Bild, mit 12 px Luft oben und unten, beginnt sie.
+   Ist das Fenster dafür zu niedrig, genügt, dass ihre Mitte im mittleren Drittel steht (30 bis 70 % der Höhe). So sieht man den
+   ersten Strich unten links, und wer schnell vorbeirollt oder mit Ende springt, löst nichts aus. Verlässt sie das Bild (weniger
+   als ein Fünftel zu sehen), bevor 60 % des Ablaufs gelaufen sind (rund 2,1 s), wird alles zurückgenommen, und sie wartet wieder:
+   beim nächsten Mal zeichnet sie sich von vorn. Später läuft sie zu Ende. Den Anteil während des Zeichnens rechnet das Skript
+   aus ihrer Lage beim Beginn, ohne zu messen.
+   Ohne Skript, bei reduzierter Bewegung und nach der Zurück- oder Vor-Taste (.zurueck) steht sie gleich ganz da. .da nimmt das
+   Verbergen aus dem Kopf der Seite zurück (html.folge, Stil „Die Münze“), in jedem Fall, auch wenn sie sich nicht zeichnet. */
 (function () {
   'use strict';
   const svg = document.getElementById('muenze');
@@ -1418,75 +1427,104 @@ html.folge .muenze:not(.da) svg { opacity: 0; animation: folge-notfall 0s linear
   huelle.classList.add('da');
   if (!zeichnet) return;
   const KURVE = 'cubic-bezier(.45, .05, .35, 1)';
-  let lage = null, bild = 0, gezeichnet = false, uhr = 0, beobachter = null;
-  // Die Umschrift in einzelne Zeichen (tspan), erst jetzt: ohne Skript bleibt sie ein Text
+  const RUHE = 180, LUFT = 12, NOCH_ZURUECK = .6, WEG = .2;
+  let laeufe = null, beginn = 0, gesamt = 0, lage = null, fertig = false, ruhe = 0, bild = 0, beobachter = null;
+  const teile = new Map();
+  // Die Umschrift in einzelne Zeichen (tspan), erst beim ersten Zeichnen: ohne Skript bleibt sie ein Text
   function zeichenTeilen(text) {
+    if (teile.has(text)) return teile.get(text);
     const bahn = text.querySelector('textPath');
     const zeichen = Array.from(bahn.textContent);
     bahn.textContent = '';
-    return zeichen.map(z => {
+    const tz = zeichen.map(z => {
       const t = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
       t.textContent = z;
       bahn.appendChild(t);
       return t;
     });
+    teile.set(text, tz);
+    return tz;
   }
   function zeichnen() {
-    gezeichnet = true;
-    abmelden();
-    const laeufe = [];
+    const r = svg.getBoundingClientRect();
+    lage = { oben: r.top + window.scrollY, hoehe: r.height };
+    const meine = laeufe = [];
+    gesamt = 0;
+    const lauf = (el, bilder, ab, dauer, kurve) => {
+      meine.push(el.animate(bilder, { duration: dauer, delay: ab, easing: kurve, fill: 'both' }));
+      gesamt = Math.max(gesamt, ab + dauer);
+    };
     svg.querySelectorAll('[data-ab]').forEach(t => {
       const ab = +t.getAttribute('data-ab') || 0, dauer = +t.getAttribute('data-dauer') || 400;
       if (t.classList.contains('umschrift')) {
         const takt = +t.getAttribute('data-takt') || 18;
-        zeichenTeilen(t).forEach((z, i) => laeufe.push(z.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: dauer, delay: ab + i * takt, easing: 'ease-out', fill: 'both' })));
+        zeichenTeilen(t).forEach((z, i) => lauf(z, [{ fillOpacity: 0 }, { fillOpacity: 1 }], ab + i * takt, dauer, 'ease-out'));
       } else if (t.classList.contains('punkt')) {
-        laeufe.push(t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dauer, delay: ab, easing: 'ease-out', fill: 'both' }));
+        lauf(t, [{ opacity: 0 }, { opacity: 1 }], ab, dauer, 'ease-out');
       } else {
-        laeufe.push(t.animate([{ strokeDashoffset: 1.01 }, { strokeDashoffset: 0 }], { duration: dauer, delay: ab, easing: KURVE, fill: 'both' }));
+        lauf(t, [{ strokeDashoffset: 1.01 }, { strokeDashoffset: 0 }], ab, dauer, KURVE);
       }
     });
-    const fertig = () => {
+    beginn = performance.now();
+    // Zu Ende: stehen lassen, die Läufe ab, das Skript ab. Zurückgenommen (die Läufe abgebrochen): nichts
+    Promise.all(meine.map(a => a.finished)).then(() => {
+      if (laeufe !== meine) return;
+      fertig = true;
       huelle.classList.remove('wartet');
-      laeufe.forEach(a => { try { a.cancel(); } catch (x) { /* schon fertig */ } });
-    };
-    Promise.all(laeufe.map(a => a.finished)).then(fertig, fertig);
+      meine.forEach(a => { try { a.cancel(); } catch (x) { /* schon fertig */ } });
+      laeufe = null;
+      abmelden();
+    }, () => { /* zurückgenommen */ });
   }
-  function pruefen() {
+  function zuruecknehmen() {
+    const alte = laeufe;
+    laeufe = null;
+    alte.forEach(a => a.cancel());
+  }
+  // Nach der Ruhe: einmal messen. Wartet sie und steht ganz im Bild, beginnt sie; zeichnet sie gerade, nur ihre Lage neu
+  function nachRuhe() {
+    ruhe = 0;
+    if (fertig) return;
+    const r = svg.getBoundingClientRect();
+    if (laeufe) { lage = { oben: r.top + window.scrollY, hoehe: r.height }; return; }
+    if (!r.height) return;
+    const H = window.innerHeight;
+    const ganz = r.height <= H - 2 * LUFT
+      ? r.top >= LUFT && r.bottom <= H - LUFT
+      : Math.abs((r.top + r.bottom) / 2 - H / 2) <= H * .2;
+    if (ganz) zeichnen();
+  }
+  // Während der ersten 60 % des Zeichnens: aus dem Bild gerollt?
+  function wegPruefen() {
     bild = 0;
-    if (gezeichnet || !lage || !lage.hoehe) return;
+    if (!laeufe || performance.now() - beginn > gesamt * NOCH_ZURUECK) return;
     const y = window.scrollY, H = window.innerHeight;
     const zuSehen = Math.min(lage.oben + lage.hoehe, y + H) - Math.max(lage.oben, y);
-    if (zuSehen >= lage.hoehe * .5) zeichnen();
+    if (zuSehen < lage.hoehe * WEG) zuruecknehmen();
   }
-  function messen() {
-    if (gezeichnet) return;
-    const r = svg.getBoundingClientRect();
-    lage = { oben: r.top + window.scrollY, hoehe: r.height };
-    pruefen();
-  }
-  const anstossen = () => { if (!bild && !gezeichnet) bild = requestAnimationFrame(pruefen); };
-  const neuMessen = () => { clearTimeout(uhr); uhr = setTimeout(messen, 120); };
+  const planen = () => { clearTimeout(ruhe); ruhe = setTimeout(nachRuhe, RUHE); };
+  const gerollt = () => { planen(); if (laeufe && !bild) bild = requestAnimationFrame(wegPruefen); };
   // Gezeichnet: nichts mehr messen, alle Zuhörer ab
   function abmelden() {
-    window.removeEventListener('scroll', anstossen);
-    window.removeEventListener('resize', neuMessen);
-    window.removeEventListener('load', messen);
-    window.removeEventListener('pageshow', messen);
-    clearTimeout(uhr);
+    window.removeEventListener('scroll', gerollt);
+    window.removeEventListener('resize', planen);
+    window.removeEventListener('load', planen);
+    window.removeEventListener('pageshow', planen);
+    clearTimeout(ruhe);
+    cancelAnimationFrame(bild);
     if (beobachter) beobachter.disconnect();
   }
-  window.addEventListener('scroll', anstossen, { passive: true });
-  window.addEventListener('resize', neuMessen, { passive: true });
-  window.addEventListener('load', messen);
-  window.addEventListener('pageshow', messen);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(messen);
+  window.addEventListener('scroll', gerollt, { passive: true });
+  window.addEventListener('resize', planen, { passive: true });
+  window.addEventListener('load', planen);
+  window.addEventListener('pageshow', planen);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!fertig) planen(); });
   if ('ResizeObserver' in window) {
     let hoehe = -1;
-    beobachter = new ResizeObserver(() => { const h = document.body.scrollHeight; if (h !== hoehe && !gezeichnet) { hoehe = h; requestAnimationFrame(messen); } });
+    beobachter = new ResizeObserver(() => { const h = document.body.scrollHeight; if (h !== hoehe && !fertig) { hoehe = h; planen(); } });
     beobachter.observe(document.body);
   }
-  messen();
+  planen();
 })();
 </script>
 </body>

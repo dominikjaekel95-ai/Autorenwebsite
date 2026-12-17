@@ -347,43 +347,64 @@ html:not(.js) .gelesen-vorwort, html:not(.js) .zeitband { display: none; }
    auch auf dem Handy, und erscheint dann nach und nach bzw. zeichnet sich selbst […] Vielleicht das Regal sogar noch etwas grafisch
    schöner“. Zugeklappt (Ausgangszustand auf allen Breiten) stehen die Überschrift, gleich dahinter auf ihrer Grundlinie ein kleines
    Regal (vier Rücken auf einem Brett, in der Sprache des Regalbilds: Kontur in Tinte, der liebste dunkel und ein wenig
-   herausgezogen, der letzte lehnt) und der erste Satz der Legende. Das Zeichen zeichnet sich selbst, wenn es ins Bild kommt; danach
-   leuchtet es ohne Farbe: alle 5,2 s läuft ein Glanz in Papier über den dunklen Rücken, und über ihm atmet ein Hauch in Grau, nur
-   solange das Zeichen im Bild ist. Ein Klick (auch auf Überschrift oder Satz) zieht den dunklen Rücken heraus, das Brett des Zeichens
-   steht dann in Tinte (offen), und das große Regal zieht sich heraus: Legende und Band wachsen auf ihre Höhe und die Seite rollt im
-   Takt mit, die Achse zeichnet sich von links, die Rücken stehen in der Folge ihrer Jahre auf, von Gilgamesch bis heute, wie eine
-   Welle, und das Brett jeder Reihe läuft mit ihr; die übrigen Sätze der Legende erscheinen Wort für Wort (Skript, herausziehen).
+   herausgezogen, der letzte lehnt) und der erste Satz der Legende. Das Zeichen zeichnet sich selbst, wenn es gut im Bild ist; danach
+   leuchtet es ohne Farbe: ein Glanz in Papier läuft über den dunklen Rücken, dreimal, dann ruht es (nach der Designprüfung; bis dahin
+   alle 5,2 s ohne Ende und dazu ein grauer Hof, der sich auf Papier als Fleck las). Ein Klick (auch auf Überschrift oder Satz) zieht
+   den dunklen Rücken heraus, das Brett des Zeichens steht dann in Tinte (offen), und das große Regal zieht sich heraus: Legende und
+   Band wachsen auf ihre Höhe und die Seite rollt im Takt mit, die Achse zeichnet sich von links, die Rücken stehen in der Folge ihrer
+   Jahre auf, von Gilgamesch bis heute, wie eine Welle, und das Brett jeder Reihe läuft mit ihr; die übrigen Sätze der Legende
+   erscheinen Wort für Wort (Skript, herausziehen). Mit der Tastatur geöffnet steht alles sofort, wie der Band auf Satoshi (9.2).
    Ohne Skript gilt nichts davon (Überschrift und Band wie bisher); bei reduzierter Bewegung steht alles sofort, und das Zeichen
-   ruht. Erst beim Öffnen wird das Band gebaut und vermessen: zugeklappt ist es nicht im Fluss (display: none), und bandBauen wartet.
-   7.3 („kein Pendeln im Leerlauf“): das Leuchten ist auf Dominiks Wunsch die eine Ausnahme, leise und nur im Bild */
-.js #gelesen:not(.offen) .vorwort-mehr, .js #gelesen:not(.offen) > .zeitband, .js #gelesen:not(.offen) > .ganze { display: none; }
+   ruht. Zugeklappt sind Band und „Die ganze Bibliothek“ unsichtbar, aber im Fluss (Höhe 0, visibility): so ist das Band schon beim
+   Laden gebaut und vermessen wie bisher, und ein Klick muss nur noch aufklappen (bis zur Designprüfung wurde es erst beim Klick
+   gebaut, das kostete auf einem langsamen Telefon 150 bis 300 ms vor der ersten Antwort). Unsichtbar heißt auch: kein Fokus, kein
+   Vorleseprogramm.
+   7.3 („kein Pendeln im Leerlauf“): der Glanz ist auf Dominiks Wunsch („ein leuchtendes Ausklapp-Symbol“) eine begrenzte Ausnahme,
+   drei Läufe nach dem Zeichnen und einer beim Wiederkommen, nur zugeklappt und nur im Bild */
+.js #gelesen:not(.offen) .vorwort-mehr { display: none; }
+.js #gelesen:not(.offen) > .zeitband, .js #gelesen:not(.offen) > .ganze { height: 0; margin-top: 0; overflow: hidden; visibility: hidden; }
 html:not(.js) .regal-auf { display: none; }
 .js #gelesen:not(.offen) .gelesen-kopf > .titel, .js #gelesen:not(.offen) .vorwort-erst { cursor: pointer; }
+/* Der erste Satz bricht zugeklappt und offen gleich um: ohne Trennung, „zuerst erschien“ zusammen, und zugeklappt ohne text-wrap:
+   pretty (das sonst die letzten Zeilen des Absatzes neu verteilt; offen sind es nicht seine). Vorher sprang am Telefon beim Auf- und
+   Zuklappen „zuerst er-|schien.“ gegen „in dem ein Buch | zuerst erschien.“ */
+.vorwort-erst { hyphens: manual; -webkit-hyphens: manual; }
+.js #gelesen:not(.offen) .gelesen-vorwort { text-wrap: wrap; }
+/* Zeigen und Fokus (6.20): die Überschrift bekommt den Strich der Bedienung, sofort, ohne Übergang. Zugeklappt beim Zeigen auf
+   Überschrift, Satz oder Zeichen, offen nur auf das Zeichen (es schließt); mit der Tastatur zusätzlich zum Fokusrahmen am Zeichen
+   (Skript: .gemeint, .fokus an der Kopfzeile) */
+.gelesen-kopf.gemeint > .titel, .gelesen-kopf.fokus > .titel {
+  text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .12em;
+  text-decoration-color: currentColor; text-decoration-skip-ink: auto;
+}
 /* Die Kopfzeile: die Überschrift und gleich dahinter, auf ihrer Grundlinie, der Knopf mit dem kleinen Regal. So steht das Zeichen
    neben dem Wort, das es zeigt, und rückt beim Öffnen nicht. Die Überschrift bleibt ein eigenes h2 (Name des Abschnitts), der Knopf
    steht neben ihr, nicht in ihr. Zwischen ihr und dem Zeichen bricht die Zeile nie (nowrap gilt an der Grenze, weil die Kopfzeile ihr
-   nächster gemeinsamer Vorfahr ist; in der Überschrift selbst bricht sie wie sonst): bis rund 348 px Breite steht alles in einer Zeile
+   nächster gemeinsamer Vorfahr ist; in der Überschrift selbst bricht sie wie sonst): bis rund 345 px Breite steht alles in einer Zeile
    wie bisher die Überschrift allein, schmaler bricht sie, und das Zeichen steht hinter „Bücherregal“, nie allein */
 .gelesen-kopf { font-size: var(--g-ueber); line-height: var(--zh-ueber); margin-bottom: var(--z-halb); text-wrap: balance; white-space: nowrap; }
 .gelesen-kopf > .titel { display: inline; margin: 0; white-space: normal; }
-/* Der Knopf: das Zeichen 29 × 21 px, ein Viertelgeviert hinter dem letzten Wort. Als inline-flex hat er die Grundlinie seines
-   Zeichens an dessen Unterkante: dort enden die Rücken, und so stehen sie auf der Grundlinie der Überschrift; das Brett liegt
-   darunter. Die Trefferfläche ist 44 × 44 px, ein ::before über seinen Rand hinaus: so geht sie nicht in die Breite der Zeile ein,
-   und die Zeile wächst nicht. Fokus wie überall: Rahmen 1,5 px in Tinte, 3 px Abstand */
+/* Der Knopf: das Zeichen 26 × 19 px (gezeichnet in 29 × 21, auf 0,9 verkleinert; so endet der dunkle Rücken etwa auf der Höhe der
+   Oberlängen und überragt die Schrift nicht wie ein Piktogramm; bis zur Designprüfung 29 × 21 px), ein Viertelgeviert hinter dem
+   letzten Wort. Als inline-flex hat er die Grundlinie seines Zeichens an dessen Unterkante: dort enden die Rücken, und so stehen sie
+   auf der Grundlinie der Überschrift; das Brett liegt darunter. Die Trefferfläche ist 44 × 44 px, ein ::before über seinen Rand
+   hinaus, links nur 5 px, damit sie den letzten Buchstaben nicht überdeckt: so geht sie nicht in die Breite der Zeile ein, und die
+   Zeile wächst nicht. Fokus wie überall: Rahmen 1,5 px in Tinte, 3 px Abstand */
 .regal-auf {
   appearance: none; -webkit-appearance: none; position: relative; display: inline-flex; vertical-align: baseline;
-  width: 29px; height: 21px; margin: 0 0 0 .25em; padding: 0; border: 0; border-radius: 0; background: none;
+  width: 26px; height: 19px; margin: 0 0 0 .25em; padding: 0; border: 0; border-radius: 0; background: none;
   color: var(--tinte); font: inherit; line-height: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-.regal-auf::before { content: ""; position: absolute; inset: -11.5px -7.5px; }
+.regal-auf::before { content: ""; position: absolute; inset: -12.5px -13px -12.5px -5px; }
 .regal-auf:focus { outline: none; }
 .regal-auf:focus-visible { outline: 1.5px solid var(--tinte); outline-offset: 3px; }
 .regal-auf .rz { display: block; overflow: visible; }
 /* Das kleine Regal in der Sprache des Regalbilds darüber: Rücken mit Kontur 0,75 px in Tinte, der liebste dunkel (seine Kontur in
-   Papier trennt ihn von den Nachbarn), einer lehnt, darunter das Brett */
+   Papier trennt ihn von den Nachbarn), einer lehnt, darunter das Brett. Die Konturen bleiben bei der Verkleinerung 0,75 px
+   (non-scaling-stroke), wie im Regalbild */
 .rz-brett { fill: var(--brett); }
-.rz-a, .rz-c, .rz-d { fill: var(--papier); stroke: var(--tinte); stroke-width: .75; }
-.rz-b { fill: var(--tinte); stroke: var(--papier); stroke-width: .75; }
+.rz-a, .rz-c, .rz-d { fill: var(--papier); stroke: var(--tinte); stroke-width: .75; vector-effect: non-scaling-stroke; }
+.rz-b { fill: var(--tinte); stroke: var(--papier); stroke-width: .75; vector-effect: non-scaling-stroke; }
 .rz-r { transform-box: fill-box; transform-origin: 50% 100%; }
 .rz-d { transform-box: view-box; transform-origin: 20.46px 21px; transform: rotate(-13deg); }
 .rz-brett { transform-box: fill-box; transform-origin: 0 50%; }
@@ -394,32 +415,21 @@ html:not(.js) .regal-auf { display: none; }
 /* Offen steht das Brett des Zeichens in Tinte: so liest es sich auch ohne Maus als offen, und der Knopf als „schließen“ */
 #gelesen.offen .regal-auf .rz-brett { fill: var(--tinte); }
 /* Zeigen (auf den Knopf, zugeklappt auch auf Überschrift oder Satz): die hellen Rücken bekommen die Kontur 1,5 px, ohne Bewegung
-   (14, 6.10; 7.3 „kein Heben unter der Maus“). Nur mit Maus: auf dem Telefon bliebe :hover nach dem Tipp stehen */
+   (14, 6.10; 7.3 „kein Heben unter der Maus“), und die Überschrift den Strich (oben). Nur mit Maus: auf dem Telefon bliebe :hover
+   nach dem Tipp stehen */
 @media (hover: hover) {
   .regal-auf:hover .rz-a, .regal-auf:hover .rz-c, .regal-auf:hover .rz-d { stroke-width: 1.5; }
 }
-.regal-auf.gemeint .rz-a, .regal-auf.gemeint .rz-c, .regal-auf.gemeint .rz-d { stroke-width: 1.5; }
-/* Das Leuchten ohne Farbe. Der Glanz: ein Streif in Papier (die Mitte zu 85 %, nach oben und unten auslaufend), der in 1,6 s von
-   unten nach oben über den dunklen Rücken gleitet, beschnitten auf ihn. Der Hauch: ein kleiner Hof im hellsten Grau des Bands über
-   dem dunklen Rücken, kaum größer als das Zeichen, Deckkraft höchstens 0,45; er wird am hellsten, wenn der Glanz oben ankommt. Beides
-   im selben Takt (5,2 s), nur zugeklappt und solange das Zeichen im Bild ist (.im-bild, Skript); bei reduzierter Bewegung steht der
-   Hauch still, ohne Glanz */
-.rz-hof-innen { stop-color: var(--zb-strich); stop-opacity: 1; }
-.rz-hof-aussen { stop-color: var(--zb-strich); stop-opacity: 0; }
+.gelesen-kopf.gemeint .rz-a, .gelesen-kopf.gemeint .rz-c, .gelesen-kopf.gemeint .rz-d { stroke-width: 1.5; }
+/* Das Leuchten ohne Farbe: ein Streif in Papier (die Mitte zu 85 %, nach oben und unten auslaufend), der in 0,75 s von unten nach
+   oben über den dunklen Rücken gleitet, beschnitten auf ihn. Er ruht unter dem Rücken; das Skript lässt ihn laufen (glaenzen):
+   1,2 s, 6,4 s und 11,6 s nach dem Zeichnen, dann Ruhe; wieder einmal, wenn das Zeichen mindestens 20 s außer Sicht war, höchstens
+   alle 30 s. Nur zugeklappt und im Bild, nicht bei reduzierter Bewegung */
 .rz-glanz-rand { stop-color: var(--papier); stop-opacity: 0; }
 .rz-glanz-mitte { stop-color: var(--papier); stop-opacity: .85; }
-.rz-hof { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; pointer-events: none; }
 .rz-glanz { transform: translateY(19px); }
-.js #gelesen:not(.offen) .regal-auf.gezeichnet .rz-hof { opacity: .14; }
-@media (prefers-reduced-motion: reduce) { .js #gelesen:not(.offen) .regal-auf.gezeichnet .rz-hof { opacity: .3; } }
-@media (prefers-reduced-motion: no-preference) {
-  .js #gelesen:not(.offen) .regal-auf.gezeichnet.im-bild .rz-hof { animation: rz-atmen 5.2s ease-in-out infinite; }
-  .js #gelesen:not(.offen) .regal-auf.gezeichnet.im-bild .rz-glanz { animation: rz-glanz 5.2s cubic-bezier(.4, 0, .3, 1) infinite; }
-}
-@keyframes rz-atmen { 0%, 100% { opacity: .14; transform: scale(.9); } 64% { opacity: .45; transform: scale(1); } }
-@keyframes rz-glanz { 0%, 42% { transform: translateY(19px); } 73%, 100% { transform: translateY(-7px); } }
-/* Das Zeichen zeichnet sich selbst, sobald es ins Bild kommt: erst das Brett von links, dann stehen die Rücken nacheinander auf, der
-   letzte lehnt sich an, und der dunkle zieht sich ein wenig heraus */
+/* Das Zeichen zeichnet sich selbst, sobald es gut im Bild ist (Skript): erst das Brett von links, dann stehen die Rücken
+   nacheinander auf, der letzte lehnt sich an, und der dunkle zieht sich ein wenig heraus */
 .regal-auf.zeichnet .rz-brett { animation: rz-brett 480ms cubic-bezier(.4, 0, .2, 1) both; }
 .regal-auf.zeichnet .rz-r { animation: rz-auf 440ms cubic-bezier(.2, .8, .25, 1) both; }
 .regal-auf.zeichnet .rz-a { animation-delay: 300ms; }
@@ -451,6 +461,11 @@ html:not(.js) .regal-auf { display: none; }
    hinausreicht, ist so lange verdeckt. Waagrecht bleibt alles sichtbar: auf dem Telefon reicht der rollende Rahmen bis an den Rand
    des Schirms */
 #gelesen.klappt > .gelesen-vorwort, #gelesen.klappt > .zeitband, #gelesen.klappt > .ganze { overflow-x: visible; overflow-y: clip; }
+/* Ohne overflow: clip (Safari vor 16) verwürfe der Browser die Zeile oben, und Legende und Band ragten über ihre wachsende Höhe
+   hinaus; dann wird so lange auch waagrecht beschnitten */
+@supports not (overflow: clip) {
+  #gelesen.klappt > .gelesen-vorwort, #gelesen.klappt > .zeitband, #gelesen.klappt > .ganze { overflow: hidden; }
+}
 
 @media (max-width: 62rem) {
   /* Tablet und Telefon quer: die Spalte ist so breit, dass die beiden Glieder des zweiten Satzes auf eine Zeile finden; drei Zeilen
@@ -834,8 +849,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
 </section>
 
 <section class="abschnitt" id="gelesen" aria-labelledby="gelesen-titel">
-  <div class="gelesen-kopf"><h2 class="titel" id="gelesen-titel">Mein digitales Bücherregal</h2><button type="button" class="regal-auf" id="regal-auf" aria-expanded="false" aria-controls="vorwort-mehr zeitband" aria-label="Bücherregal öffnen"><svg class="rz" viewBox="0 0 29 21" width="29" height="21" aria-hidden="true" focusable="false"><defs><radialGradient id="rz-hof-verlauf"><stop offset="0" class="rz-hof-innen"/><stop offset="1" class="rz-hof-aussen"/></radialGradient><linearGradient id="rz-glanz-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rz-glanz-rand"/><stop offset=".5" class="rz-glanz-mitte"/><stop offset="1" class="rz-glanz-rand"/></linearGradient><clipPath id="rz-b-form"><rect x="8" y="2" width="5" height="19"/></clipPath></defs><ellipse class="rz-hof" cx="10.5" cy="3" rx="9.5" ry="7" fill="url(#rz-hof-verlauf)"/><rect class="rz-brett" x=".5" y="21" width="28" height="2"/><rect class="rz-r rz-a" x="3.5" y="4.5" width="4.5" height="16.5"/><g class="rz-zug"><rect class="rz-r rz-b" x="8" y="2" width="5" height="19"/><g clip-path="url(#rz-b-form)"><rect class="rz-glanz" x="8" y="2" width="5" height="7" fill="url(#rz-glanz-verlauf)"/></g></g><rect class="rz-r rz-c" x="13" y="6" width="4" height="15"/><rect class="rz-d" x="20.46" y="4" width="4" height="17"/></svg></button></div>
-  <p class="gelesen-vorwort" id="gelesen-vorwort"><span class="vorwort-erst" id="vorwort-erst">Von Gilgamesch bis Labatut, geordnet nach dem Jahr, in dem ein Buch zuerst erschien.</span><span class="vorwort-mehr" id="vorwort-mehr"> Jeder Strich ist so breit wie der Rücken des Buchs. Dunkel stehen die liebsten, halb so hoch, was ich nicht zu Ende gelesen habe. Ein kleiner Strich darüber zeigt, dass ich ein Buch wieder gelesen habe. Quer darauf liegt, was ich gerade lese.</span></p>
+  <div class="gelesen-kopf"><h2 class="titel" id="gelesen-titel">Mein digitales Bücherregal</h2><button type="button" class="regal-auf" id="regal-auf" aria-expanded="false" aria-controls="vorwort-mehr zeitband" aria-label="Bücherregal"><svg class="rz" viewBox="0 0 29 21" width="26" height="19" aria-hidden="true" focusable="false"><defs><linearGradient id="rz-glanz-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rz-glanz-rand"/><stop offset=".5" class="rz-glanz-mitte"/><stop offset="1" class="rz-glanz-rand"/></linearGradient><clipPath id="rz-b-form"><rect x="8" y="2" width="5" height="19"/></clipPath></defs><rect class="rz-brett" x=".5" y="21" width="28" height="2"/><rect class="rz-r rz-a" x="3.5" y="4.5" width="4.5" height="16.5"/><g class="rz-zug"><rect class="rz-r rz-b" x="8" y="2" width="5" height="19"/><g clip-path="url(#rz-b-form)"><rect class="rz-glanz" x="8" y="2" width="5" height="7" fill="url(#rz-glanz-verlauf)"/></g></g><rect class="rz-r rz-c" x="13" y="6" width="4" height="15"/><rect class="rz-d" x="20.46" y="4" width="4" height="17"/></svg></button></div>
+  <p class="gelesen-vorwort" id="gelesen-vorwort"><span class="vorwort-erst" id="vorwort-erst">Von Gilgamesch bis Labatut, geordnet nach dem Jahr, in dem ein Buch zuerst&nbsp;erschien.</span><span class="vorwort-mehr" id="vorwort-mehr"> Jeder Strich ist so breit wie der Rücken des Buchs. Dunkel stehen die liebsten, halb so hoch, was ich nicht zu Ende gelesen habe. Ein kleiner Strich darüber zeigt, dass ich ein Buch wieder gelesen habe. Quer darauf liegt, was ich gerade lese.</span></p>
   <div class="zeitband" id="zeitband">
     <div class="zeitband-roll" id="zeitband-roll">
       <div id="zb-haupt-ort"></div>
@@ -1729,8 +1744,7 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
 
   function bandBauen() {
     if (!roll || !HAUPT.length) return;
-    // Zugeklappt ist das Band nicht im Fluss und hätte keine Breite: gebaut und vermessen wird erst beim Öffnen (regalOeffnen)
-    if (!regalOffen()) { ZB.veraltet = true; return; }
+    // Auch zugeklappt steht das Band im Fluss (Höhe 0, unsichtbar) und hat seine Breite: gebaut wird es wie bisher beim Laden
     const schmal = bandSchmal();
     const verfuegbar = roll.clientWidth - (schmal ? 2 * (parseFloat(getComputedStyle(roll).paddingLeft) || 0) : 0);
     if (verfuegbar <= 0) return;
@@ -1868,7 +1882,9 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     });
     // Unter dem Band eine Haarlinie mit Strichen an den Jahresmarken; Brüche für die ausgelassenen Jahrhunderte
     const gk = F.masz('--g-klein') || 15;
-    const yL = y0 + 5, yT = yL + Math.round(gk * 1.1);
+    /* Auf dem Telefon steht die Achse 9 px unter den Strichen wie breit die Linie des Reglers (seit dem Brett, 17. Dezember; vorher
+       5 px, dann lagen Brett und Achse 3 px auseinander und lasen sich als Doppellinie) */
+    const yL = y0 + (schmal ? 9 : 5), yT = yL + Math.round(gk * 1.1);
     const fontJ = `${gk}px "Vollkorn"`;
     let sLeiste = '';
     const linie = (x1, x2, y1, y2) => `<line class="haar" x1="${x1.toFixed(1)}" x2="${x2.toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
@@ -1923,24 +1939,22 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
 
     /* Das Brett unter jeder Reihe (17. Dezember, Dominik: „Vielleicht das Regal sogar noch etwas grafisch schöner“): grau wie das Brett
        des Regalbilds über der Kugel (--brett), 2 px, bündig unter den Rücken; die Achse darunter bleibt die Haarlinie in Tinte, so liest
-       sich das Brett nicht als zweite Achse. Unter „gelesen“ ist es dort unterbrochen, wo die Achse Jahrhunderte auslässt; die Reihen
-       darunter haben je ein Brett vom ersten bis zum letzten Buch. Es liegt in der Fläche des Bands (Hh, kH, wH reichen über das Brett),
-       nichts zeichnet über ihren Rand */
+       sich das Brett nicht als zweite Achse. Jede Reihe hat ein durchgehendes Brett vom ersten bis zum letzten Buch; nur die Achse
+       bricht, wo sie Jahrhunderte auslässt (bis zur Designprüfung war auch das Brett dort unterbrochen, doppelte Brüche untereinander).
+       Es liegt in der Fläche des Bands (Hh, kH, wH reichen über das Brett), nichts zeichnet über ihren Rand */
     const brett = (x0, x1, y) => x1 - x0 < 1 ? '' : `<rect class="zb-brett" x="${x0.toFixed(2)}" y="${y.toFixed(2)}" width="${(x1 - x0).toFixed(2)}" height="${BRETT}"/>`;
-    let sBrett = '', bx = Math.max(0, pos[0].x - 3);
-    A2.brueche.forEach(br => { const m = (br.von + br.bis) / 2; sBrett += brett(bx, m - 7, y0); bx = m + 7; });
-    sBrett += brett(bx, Math.min(W, A2.buecherEnde + 3), y0);
+    const sBrett = brett(Math.max(0, pos[0].x - 3), Math.min(W, A2.buecherEnde + 3), y0);
     const brettUnter = (liste, y) => liste.length ? brett(Math.max(0, Math.min(...liste.map(p => p.x)) - 3), Math.min(W, Math.max(...liste.map(p => p.x + p.w)) + 3), y) : '';
     const bretter = inhalt => `<g class="zb-bretter" aria-hidden="true">${inhalt}</g>`;
     const svg = (id, cls, h, inhalt, name) => `<svg id="${id}" class="zb ${cls}" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" tabindex="0" role="listbox" aria-label="${name}">${inhalt}</svg>`;
-    const achse = schmal ? `<g class="zb-achse" aria-hidden="true">${sLeiste}${sJahre}</g><line class="marke" id="zb-marke" x1="0" x2="0" y1="${y0 + 1}" y2="${y0 + 11}" visibility="hidden"/>` : '';
+    const achse = schmal ? `<g class="zb-achse" aria-hidden="true">${sLeiste}${sJahre}</g><line class="marke" id="zb-marke" x1="0" x2="0" y1="${yL - 4}" y2="${yL + 6}" visibility="hidden"/>` : '';
     $('#zb-haupt-ort').innerHTML = svg('zb-haupt', 'zb-hauptband', Hh, `${bretter(sBrett)}<g class="zb-reihe">${sHaupt}</g><g>${sQuer}</g>${achse}`, 'Gelesen, nach dem Jahr des ersten Erscheinens. Pfeiltasten wählen ein Buch, Eingabe zeigt seine Angaben.');
     $('#zb-kind-ort').innerHTML = svg('zb-kind', 'zb-kind', kH + BRETT, `${bretter(brettUnter(kind, kH))}<g class="zb-reihe">${sKind}</g>`, 'Die wichtigsten Bücher aus Kindheit und Jugend');
     $('#zb-warte-ort').innerHTML = svg('zb-warte', 'zb-warte', wH + BRETT, `${bretter(brettUnter(warte, wH))}<g class="zb-reihe">${sWarte}</g>`, 'Was noch wartet');
     /* Die Flächen sind um das Brett höher als bisher; damit die Regler darunter (und alles weiter unten) stehen wie bisher, rückt der
        nächste um so viel herauf: ein negativer Rand unten an der Fläche, der mit dem oberen Rand des Reglers verschmilzt (breit 0, auf
        dem Telefon ½ z). Breit war „gelesen“ bisher 1 px höher als die Striche, auf dem Telefon steht das Brett dort über der Achse im
-       Band und ändert nichts */
+       Band; die Achse rückt dafür 4 px tiefer (yL), und alles darunter mit */
     [['zb-haupt', schmal ? 0 : BRETT - 1], ['zb-kind', BRETT], ['zb-warte', BRETT]].forEach(([id, d]) => { document.getElementById(id).style.marginBottom = d ? -d + 'px' : ''; });
 
     Object.assign(ZB, { items, folgen, aktiv: null, breite: W, schmal, y0, offen: null, reihen, marken, anAchse, gk, fontJ, brueche: A2.brueche, achse: [pos[0].x, A2.buecherEnde] });
@@ -2059,7 +2073,7 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
      breit als in der Ersatzschrift, mit der er gesetzt wurde; er steht beim Laden schon da und ist darum der erste, der falsch läge.
      Ebenso die reservierte Höhe: in der Ersatzschrift gemessen, war sie bei 360 px 108 statt 135 px, und der längste Satz stieß an
      den Namen der Reihe darunter */
-  const nachSchriften = () => { if (ZB.items.length && regalOffen()) bandzeileReservieren(); else if (ZB.items.length) ZB.veraltet = true; ruheSetzen(); };
+  const nachSchriften = () => { if (ZB.items.length) bandzeileReservieren(); ruheSetzen(); regalNachSchrift(); };
   // Offen oder zu: das Bücherregal zum Aufklappen (unten). Ohne den Abschnitt gilt es als offen, wie bisher
   function regalOffen() { const a = document.getElementById('gelesen'); return !a || a.classList.contains('offen'); }
   if (document.fonts) {
@@ -2619,21 +2633,43 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
 
   /* ================= Das Bücherregal zum Aufklappen (17. Dezember; Stil oben) =================
      Zugeklappt (Ausgangszustand auf allen Breiten) stehen nur die Überschrift, der erste Satz der Legende und der Knopf mit dem
-     kleinen Regal. Ein Klick auf ihn, auf die Überschrift oder den Satz öffnet: erst dann wird das Band gebaut und vermessen
-     (bandBauen wartet, solange es zu ist), und mit Bewegung zieht es sich heraus. Legende, Band und „Die ganze Bibliothek“ wachsen in
-     0,72 s auf ihre Höhe, und die Seite rollt Bild für Bild mit, bis das Band mit seinem ersten Regler und „früher später“ zu sehen ist
-     (nie über die Überschrift hinaus). Die Haarlinie der Achse zeichnet sich von links, die Rücken stehen in der Folge ihrer Jahre auf,
-     von Gilgamesch bis heute, wie eine Welle, das Brett jeder Reihe mit ihr; die zwei Reihen darunter folgen etwas später, und die
-     übrigen Sätze der Legende erscheinen Wort für Wort (danach sind sie wieder ein Text, für Vorleseprogramme). Auf dem Telefon fährt
-     das Band dabei mit der Welle von Gilgamesch bis an sein rechtes Ende, wo es auch sonst steht (Standardentscheidung 27). Wer
-     währenddessen ins Band tippt, klickt, rollt oder mit der Tastatur hineingeht, sieht sofort alles. Danach geht alles wie bisher.
-     Bei reduzierter Bewegung steht alles sofort. Der Knopf schließt auch wieder: Band und übrige Sätze blenden aus, die Höhe geht
-     zusammen; liegt der Fokus darin, geht er auf den Knopf. Ein Anker auf das Bücherregal öffnet es, auch nachträglich */
+     kleinen Regal. Ein Klick auf ihn, auf die Überschrift oder den Satz öffnet. Das Band ist dann schon gebaut und vermessen (es steht
+     zugeklappt unsichtbar im Fluss, Stil oben), und mit Bewegung zieht es sich heraus. Legende, Band und „Die ganze Bibliothek“
+     wachsen in 0,72 s auf ihre Höhe, und die Seite rollt in derselben Zeit und Kurve mit, bis das Band mit seinem ersten Regler und
+     „früher später“ zu sehen ist. Nie rollt sie über die Überschrift hinaus: auf sehr niedrigen Schirmen (320 × 568, Telefon quer)
+     bleibt „früher später“ darum unter dem Rand. Die Haarlinie der Achse zeichnet sich von links, die Rücken stehen in der Folge ihrer
+     Jahre auf, von Gilgamesch bis heute, wie eine Welle, das Brett jeder Reihe mit ihr; die zwei Reihen darunter folgen etwas später,
+     und die übrigen Sätze der Legende erscheinen Wort für Wort (danach sind sie wieder ein Text, für Vorleseprogramme). Auf dem
+     Telefon fährt das Band dabei mit der Spitze der Welle von Gilgamesch bis an sein rechtes Ende, wo es auch sonst steht
+     (Standardentscheidung 27). Wer währenddessen ins Band tippt, klickt, rollt oder mit der Tastatur hineingeht, sieht sofort alles.
+     Danach geht alles wie bisher. Mit der Tastatur geöffnet (wie der Band auf Satoshi, 9.2) und bei reduzierter Bewegung steht alles
+     sofort. Der Knopf schließt auch wieder: Band und übrige Sätze blenden aus, die Höhe geht zusammen, und am Ende der Seite rollt
+     sie im selben Takt mit; liegt der Fokus darin, geht er auf den Knopf. Ein Doppelklick wirkt wie ein Klick. Ein Anker auf das
+     Bücherregal öffnet es, auch nachträglich; nach der Zurück-Taste steht es, wie man es verlassen hat (history.state, kein
+     Browserspeicher) */
   const regalAbschnitt = $('#gelesen'), regalAuf = $('#regal-auf'), vorwortMehr = $('#vorwort-mehr'), zeitbandEl = $('#zeitband');
   const regalTitel = $('#gelesen-titel'), vorwortErst = $('#vorwort-erst'), vorwortEl = $('#gelesen-vorwort');
   const ganzeEl = regalAbschnitt ? $('.ganze', regalAbschnitt) : null;
-  let bauEnde = 0, bauRoll = 0, offenSeit = 0, rollFrei = false;
+  const kopfEl = regalAuf ? regalAuf.parentElement : null;
+  const zurueckNav = document.documentElement.classList.contains('zurueck');
+  let bauEnde = 0, bauRoll = 0, offenSeit = 0, rollFrei = false, wechselSeit = -1e9;
   const zuschnitte = [];
+  // Eine Kurve wie cubic-bezier im Stil, für das Rollen der Seite im selben Takt wie die Höhe
+  function kurve(x1, y1, x2, y2) {
+    const b = (a, c, t) => 3 * a * t * (1 - t) * (1 - t) + 3 * c * t * t * (1 - t) + t * t * t;
+    return u => {
+      if (u <= 0) return 0;
+      if (u >= 1) return 1;
+      let lo = 0, hi = 1, t = u;
+      for (let i = 0; i < 22; i++) { t = (lo + hi) / 2; if (b(x1, x2, t) < u) lo = t; else hi = t; }
+      return b(y1, y2, t);
+    };
+  }
+  /* Auf: Höhe und Rollen 0,72 s in einer Kurve. Zu: Ausblenden 0,16 s und Höhe 0,42 s, beide sofort (bis zur Designprüfung begann die
+     Höhe erst nach 80 ms und anlaufend, so stand rund 150 ms ein leerer weißer Block) */
+  const KLAPP_KURVE = 'cubic-bezier(.4, 0, .3, 1)', ZU_KURVE = 'cubic-bezier(.3, 0, .2, 1)';
+  const klappKurve = kurve(.4, 0, .3, 1), zuKurve = kurve(.3, 0, .2, 1);
+  const AUF_DAUER = 720, ZU_DAUER = 420, ZU_BLENDE = 160;
   // Die übrigen Sätze der Legende Wort für Wort, nur solange sie erscheinen; der Text bleibt Zeichen für Zeichen
   function woerterSetzen() {
     if (!vorwortMehr || vorwortMehr.querySelector('.vw')) return;
@@ -2648,33 +2684,64 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     });
   }
   function woerterLoesen() { if (vorwortMehr && vorwortMehr.querySelector('.vw')) vorwortMehr.textContent = vorwortMehr.textContent; }
-  /* Das Zeichen zeichnet sich, sobald es ins Bild kommt; danach leuchtet es, aber nur, solange es im Bild ist (.im-bild) */
-  let zeichenTimer = 0;
+  /* Das Zeichen zeichnet sich einmal, wenn es gut im Bild ist: ein Viertel über der Unterkante des Fensters, 200 ms danach (bis zur
+     Designprüfung schon bei 92 %, also meist noch im Rollen am unteren Rand, und die 1,65 s gingen unter); spätestens 1,2 s, nachdem
+     es überhaupt ins Bild kam. Nach der Zurück-Taste (7.2) und bei reduzierter Bewegung steht es gleich gezeichnet.
+     Danach glänzt es (Stil oben): ein Lauf von 0,75 s, 1,2 s, 6,4 s und 11,6 s nach dem Zeichnen, dann Ruhe; einmal wieder, wenn es
+     mindestens 20 s außer Sicht war, und höchstens alle 30 s. Nur zugeklappt, nur im Bild, nicht im verborgenen Tab, nicht bei
+     reduzierter Bewegung. Bis zur Designprüfung lief der Glanz alle 5,2 s ohne Ende (7.3) */
+  const GLANZ = { dauer: 750, nach: [1200, 6400, 11600], weg: 20000, abstand: 30000 };
+  const glanzEl = regalAuf ? $('.rz-glanz', regalAuf) : null;
+  let zeichenTimer = 0, eintrittTimer = 0, netzTimer = 0, ausSichtSeit = 0, letzterGlanz = -1e9;
+  function glaenzen() {
+    if (!glanzEl || ruhig || typeof glanzEl.animate !== 'function' || document.hidden || regalOffen()) return;
+    if (!regalAuf.classList.contains('gezeichnet') || !regalAuf.classList.contains('im-bild')) return;
+    letzterGlanz = performance.now();
+    glanzEl.animate([{ transform: 'translateY(19px)' }, { transform: 'translateY(-7px)' }], { duration: GLANZ.dauer, easing: KLAPP_KURVE });
+  }
   function zeichenFertig() {
     if (!regalAuf || regalAuf.classList.contains('gezeichnet')) return;
-    clearTimeout(zeichenTimer);
+    clearTimeout(zeichenTimer); clearTimeout(eintrittTimer); clearTimeout(netzTimer);
     regalAuf.classList.remove('wartet', 'zeichnet');
     regalAuf.classList.add('gezeichnet');
   }
+  function zeichnen() {
+    if (!regalAuf.classList.contains('wartet')) return;
+    clearTimeout(eintrittTimer); clearTimeout(netzTimer);
+    regalAuf.classList.remove('wartet');
+    regalAuf.classList.add('zeichnet');
+    zeichenTimer = setTimeout(() => { zeichenFertig(); GLANZ.nach.forEach(ms => setTimeout(glaenzen, ms)); }, 1650);
+  }
   if (regalAuf) {
-    if (ruhig || !('IntersectionObserver' in window)) regalAuf.classList.add('gezeichnet', 'im-bild');
+    const beobachtbar = 'IntersectionObserver' in window;
+    regalAuf.classList.add(ruhig || zurueckNav || !beobachtbar ? 'gezeichnet' : 'wartet');
+    if (!beobachtbar) regalAuf.classList.add('im-bild');
     else {
-      regalAuf.classList.add('wartet');
+      // Im Bild überhaupt: für den Glanz und als Netz für das Zeichnen
       new IntersectionObserver(e => {
-        const sicht = e[e.length - 1].isIntersecting;
+        const sicht = e[e.length - 1].isIntersecting, jetzt = performance.now();
         regalAuf.classList.toggle('im-bild', sicht);
-        if (!sicht || !regalAuf.classList.contains('wartet')) return;
-        regalAuf.classList.remove('wartet');
-        regalAuf.classList.add('zeichnet');
-        zeichenTimer = setTimeout(zeichenFertig, 1650);
-      }, { rootMargin: '0px 0px -8% 0px' }).observe(regalAuf);
+        if (!sicht) { clearTimeout(netzTimer); if (!ausSichtSeit) ausSichtSeit = jetzt; return; }
+        const weg = ausSichtSeit ? jetzt - ausSichtSeit : 0;
+        ausSichtSeit = 0;
+        if (regalAuf.classList.contains('wartet')) netzTimer = setTimeout(zeichnen, 1200);
+        else if (weg >= GLANZ.weg && jetzt - letzterGlanz >= GLANZ.abstand) setTimeout(glaenzen, 400);
+      }).observe(regalAuf);
+      // Gut im Bild: oberhalb des unteren Viertels
+      new IntersectionObserver(e => {
+        clearTimeout(eintrittTimer);
+        if (e[e.length - 1].isIntersecting && regalAuf.classList.contains('wartet')) eintrittTimer = setTimeout(zeichnen, 200);
+      }, { rootMargin: '0px 0px -25% 0px' }).observe(regalAuf);
     }
   }
   function aufbauFertig() {
     if (bauEnde) { clearTimeout(bauEnde); bauEnde = 0; }
     if (bauRoll) { cancelAnimationFrame(bauRoll); bauRoll = 0; }
     if (zeitbandEl) zeitbandEl.classList.remove('baut');
-    if (regalAbschnitt) regalAbschnitt.classList.remove('baut');
+    if (regalAbschnitt) {
+      regalAbschnitt.classList.remove('baut');
+      $$('[style*="--t"]', regalAbschnitt).forEach(el => el.style.removeProperty('--t'));
+    }
     zuschnitte.forEach(z => z.gs.forEach(g => g.removeAttribute('clip-path')));
     zuschnitte.length = 0;
     $$('.zb-zuschnitt').forEach(d => d.remove());
@@ -2682,15 +2749,21 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
   }
   // Die Welle: Beginn (ms ab dem Klick) und Dauer, bis sie über die ganze Breite gelaufen ist; jeder Teil beginnt nach seiner Lage
   const WELLE = { start: 260, dauer: 1600 };
+  const FLANKE = .35;
   const sanft = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
   function herausziehen() {
     aufbauFertig();
     if (!zeitbandEl || !ZB.items.length) return;
+    // Das Netz zuerst: wirft unten etwas, stehen die Striche nach 5 s trotzdem (die Zuschnitte machen sie bis dahin unsichtbar)
+    bauEnde = setTimeout(aufbauFertig, 5000);
+    // Erst messen, dann ändern: so rechnet der Browser Stil und Lage beim Klick nur einmal
+    const max = ZB.schmal ? Math.max(0, roll.scrollWidth - roll.clientWidth) : 0;
+    const padL = ZB.schmal ? parseFloat(getComputedStyle(roll).paddingLeft) || 0 : 0, breite = roll.clientWidth;
     woerterSetzen();
     const W = ZB.breite || 1;
     const bei = (x, start, dauer) => start + dauer * Math.max(0, Math.min(1, x / W));
     const setzen = (el, ms) => { if (el) el.style.setProperty('--t', String(Math.round(ms))); };
-    let spaet = 0;
+    let spaet = 0, fahrt = null;
     const merke = ms => { spaet = Math.max(spaet, ms); return ms; };
     /* Je Reihe ein Zuschnitt: die Welle beginnt, wenn sie den ersten Rücken der Reihe erreicht, und läuft in der Folge der Jahre
        nach rechts; ihre Flanke ist 35 % der Reihe breit und so geformt, dass jeder Rücken aus dem Brett aufsteht und auslaufend
@@ -2698,7 +2771,6 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
        Reihe: an der Spitze der Welle, unten, öffnet er zuerst, so zieht sich das Brett mit ihr von links, und die Rücken stehen
        dahinter darauf auf (bis zum 17. Dezember lief das Brett der Welle voraus und stand unter den zwei unteren Reihen eine Weile
        allein im Bild) */
-    const FLANKE = .35;
     const NS = 'http://www.w3.org/2000/svg';
     const aus = u => 1 - Math.pow(1 - u, 3);
     function zuschnitt(gs, art, t0, d, x0, x1) {
@@ -2736,6 +2808,7 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
       const x0 = Math.min(...f.map(o => o.x)), x1 = Math.max(...f.map(o => o.x + o.w));
       const t0 = bei(x0, start, dauer), d = Math.max(400, dauer * (x1 - x0) / W * (1 + FLANKE));
       zuschnitt([g, $('#' + id + ' .zb-bretter')], 'welle', t0, d, x0, x1);
+      if (folge === 'haupt') fahrt = { t0, d, x0, L: x1 - x0 };
       merke(t0 + d);
     });
     // Auf dem Telefon steht die Achse im Band: sie zieht sich von links, wie breit der Regler darunter
@@ -2754,23 +2827,31 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     $$('.vw', vorwortMehr).forEach((w, i) => setzen(w, i * 22));
     zeitbandEl.classList.add('baut');
     regalAbschnitt.classList.add('baut');
-    /* Ein Takt für die Zuschnitte und, auf dem Telefon, das Mitfahren: das Band fährt von Gilgamesch (links) bis an sein rechtes
-       Ende, sanft an- und auslaufend, so dass die Welle im Bild bleibt */
-    const max = ZB.schmal ? Math.max(0, roll.scrollWidth - roll.clientWidth) : 0, beginn = performance.now();
+    /* Ein Takt für die Zuschnitte und, auf dem Telefon, das Mitfahren. Das Band folgt der Spitze der Welle in „gelesen“: sie steht bei
+       78 % der Breite des Rahmens, und das Band fährt so schnell wie sie (rund 600 px/s), mit weichem Anlauf und Auslauf (weich, r).
+       Bis zur Designprüfung fuhr es in einer eigenen Kurve, in der Mitte bis 1200 px/s, und die Spitze wanderte auf dem Schirm */
+    const beginn = performance.now(), r = 60;
+    const weich = x => x > 8 * r ? x : r * Math.log1p(Math.exp(x / r));
+    const fahrtBei = t => {
+      if (!fahrt) return max;
+      const p = Math.max(0, Math.min(1, (t - fahrt.t0) / fahrt.d)), vorn = fahrt.x0 + p * fahrt.L * (1 + FLANKE);
+      const s = weich(padL + vorn - .78 * breite);
+      return Math.max(0, Math.min(max, max - weich(max - s)));
+    };
     if (ZB.schmal) roll.scrollLeft = 0;
     const takt = jetzt => {
       const t = jetzt - beginn;
       zuschnitte.forEach(z => z.pfad.setAttribute('d', pfad(z, t)));
-      if (ZB.schmal) roll.scrollLeft = Math.round(sanft(Math.max(0, Math.min(1, (t - 420) / 1550))) * max);
+      if (ZB.schmal) roll.scrollLeft = t < spaet ? Math.round(fahrtBei(t)) : max;
       bauRoll = t < spaet ? requestAnimationFrame(takt) : 0;
     };
     zuschnitte.forEach(z => z.pfad.setAttribute('d', pfad(z, 0)));
     bauRoll = requestAnimationFrame(takt);
+    clearTimeout(bauEnde);
     bauEnde = setTimeout(aufbauFertig, spaet + 500);
   }
   /* Das Wachsen und Zusammengehen der Höhe (WAAPI, ohne bleibende Spur: danach gilt wieder die Höhe aus dem Fluss) */
   let klappLaeufe = [];
-  const KLAPP_KURVE = 'cubic-bezier(.4, 0, .3, 1)';
   function laufen(el, kf, o) {
     if (!el || !el.animate) return null;
     const a = el.animate(kf, Object.assign({ easing: KLAPP_KURVE }, o));
@@ -2784,8 +2865,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
   }
   // Höhe und oberer Rand von Band und „Die ganze Bibliothek“, wie sie offen im Fluss stehen
   const flussMasse = () => [zeitbandEl, ganzeEl].filter(Boolean).map(el => ({ el, h: el.offsetHeight, m: parseFloat(getComputedStyle(el).marginTop) || 0 }));
-  /* Die Seite rollt Bild für Bild mit dem wachsenden Band (ein glattes scrollBy des Browsers bliebe am alten Ende der Seite hängen,
-     solange die Seite noch nicht gewachsen ist); jede Eingabe hält sie an */
+  /* Die Seite rollt Bild für Bild mit dem wachsenden oder schrumpfenden Band, in derselben Kurve und Dauer (ein glattes scrollBy des
+     Browsers bliebe am alten Ende der Seite hängen, solange die Seite noch nicht gewachsen ist); jede Eingabe hält sie an */
   let rollLauf = 0;
   const HALT = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
   function rollenHalten() {
@@ -2793,13 +2874,13 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     rollLauf = 0;
     HALT.forEach(t => window.removeEventListener(t, rollenHalten, true));
   }
-  function rollen(d, dauer) {
+  function rollen(d, dauer, f) {
     rollenHalten();
-    const y0 = window.scrollY, t0 = performance.now();
+    const y0 = window.scrollY, t0 = performance.now(), k = f || klappKurve;
     HALT.forEach(t => window.addEventListener(t, rollenHalten, { capture: true, passive: true }));
     const schritt = jetzt => {
-      const t = Math.min(1, (jetzt - t0) / dauer);
-      window.scrollTo(0, y0 + d * sanft(t));
+      const t = Math.min(1, Math.max(0, (jetzt - t0) / dauer));
+      window.scrollTo(0, y0 + d * k(t));
       if (t < 1) rollLauf = requestAnimationFrame(schritt); else rollenHalten();
     };
     rollLauf = requestAnimationFrame(schritt);
@@ -2815,40 +2896,53 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
   function regalInSicht(bewegt) {
     const d = rollWeg();
     if (!d) return;
-    if (bewegt) rollen(d, 850); else { rollenHalten(); window.scrollBy(0, d); }
+    if (bewegt) rollen(d, AUF_DAUER); else { rollenHalten(); window.scrollBy(0, d); }
   }
-  // Nach dem Öffnen gilt das Rollen nur, bis der Leser selbst etwas tut (für das Neubauen, wenn die Schrift nach dem Klick kommt)
+  // Nach dem Öffnen gilt das Rollen nur, bis der Leser selbst etwas tut (für das Nachrollen, wenn die Schrift nach dem Klick kommt)
   HALT.forEach(t => window.addEventListener(t, () => { rollFrei = false; }, { capture: true, passive: true }));
+  /* Kommt die Schrift erst nach dem Öffnen (auch nach der Frist von F.schriften), wird die Legende höher; dann rollt die Seite noch
+     einmal so weit, dass der erste Regler im Bild steht, sofern der Leser seitdem nichts getan hat (höchstens 4 s nach dem Öffnen) */
+  function regalNachSchrift() {
+    if (regalAbschnitt && regalOffen() && rollFrei && performance.now() - offenSeit < 4000) regalInSicht(rollLauf !== 0);
+  }
+  /* Der Name des Knopfs bleibt „Bücherregal“; offen oder zu sagt nur aria-expanded (sonst hieße es doppelt „schließen, erweitert“).
+     Den Zustand merkt sich der Eintrag im Verlauf, für die Zurück-Taste */
   function knopfSetzen(auf) {
     regalAuf.setAttribute('aria-expanded', String(auf));
-    regalAuf.setAttribute('aria-label', auf ? 'Bücherregal schließen' : 'Bücherregal öffnen');
+    try { history.replaceState(Object.assign({}, history.state, { regalOffen: auf }), ''); } catch (e) { }
   }
-  function regalOeffnen(bewegt) {
+  const meinen = an => { if (kopfEl) kopfEl.classList.toggle('gemeint', an); };
+  // Nur die Maus zeigt: nach einem Tipp bliebe :hover am Zeichen stehen, und die offene Überschrift behielte den Strich
+  let mausAufZeichen = false;
+  // ohneRollen: nach der Zurück-Taste stellt der Browser die Lage selbst wieder her
+  function regalOeffnen(bewegt, ohneRollen) {
     if (!regalAbschnitt) return;
     const schloss = regalAbschnitt.classList.contains('schliesst');
     if (regalOffen() && !schloss) return;
+    wechselSeit = performance.now();
     knopfSetzen(true);
     // Noch beim Zuklappen: dann bleibt es einfach offen, mit seiner ganzen Höhe
-    if (schloss) { regalAbschnitt.classList.remove('schliesst'); klappEnde(); return; }
+    if (schloss) { rollenHalten(); regalAbschnitt.classList.remove('schliesst'); klappEnde(); return; }
     zeichenFertig();
-    regalAuf.classList.remove('gemeint');
+    meinen(mausAufZeichen);
     const h0 = vorwortEl ? vorwortEl.offsetHeight : 0;
     regalAbschnitt.classList.add('offen');
     if (ZB.veraltet !== false || !ZB.items.length || ZB.gemessen !== roll.clientWidth) bandBauen();
-    offenSeit = performance.now(); rollFrei = true;
-    if (!bewegt || ruhig) { regalInSicht(false); return; }
+    offenSeit = performance.now(); rollFrei = !ohneRollen;
+    if (!bewegt || ruhig) { if (!ohneRollen) regalInSicht(false); return; }
     // Gemessen in der Lage, die offen gilt; dann wachsen Legende, Band und „Die ganze Bibliothek“ aus der Höhe von zugeklappt
     const h1 = vorwortEl ? vorwortEl.offsetHeight : 0, masse = flussMasse(), d = rollWeg();
     herausziehen();
     regalAbschnitt.classList.add('klappt');
     laufen(vorwortEl, [{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 560 });
-    masse.forEach(({ el, h, m }) => laufen(el, [{ height: '0px', marginTop: '0px' }, { height: h + 'px', marginTop: m + 'px' }], { duration: 720 }));
+    masse.forEach(({ el, h, m }) => laufen(el, [{ height: '0px', marginTop: '0px' }, { height: h + 'px', marginTop: m + 'px' }], { duration: AUF_DAUER }));
     const letzter = klappLaeufe[klappLaeufe.length - 1];
     if (letzter) letzter.onfinish = () => { if (!regalAbschnitt.classList.contains('schliesst')) klappEnde(); };
-    if (d) rollen(d, 850);
+    if (d) rollen(d, AUF_DAUER);
   }
   function regalSchliessen() {
     if (!regalAbschnitt || !regalOffen() || regalAbschnitt.classList.contains('schliesst')) return;
+    wechselSeit = performance.now();
     // Liegt der Fokus in dem, was gleich verschwindet, geht er auf den Knopf (Safari fokussiert einen Knopf beim Klick nicht)
     const fokus = document.activeElement;
     if (fokus && fokus !== regalAuf && [zeitbandEl, vorwortMehr, ganzeEl].some(el => el && el.contains(fokus))) regalAuf.focus({ preventScroll: true });
@@ -2858,35 +2952,58 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     if (ruhig) { zu(); return; }
     const h1 = vorwortEl ? vorwortEl.offsetHeight : 0, masse = flussMasse();
     let h0 = h1;
-    if (vorwortEl && vorwortMehr) { vorwortMehr.style.display = 'none'; h0 = vorwortEl.offsetHeight; vorwortMehr.style.display = ''; }
+    // Die Höhe der Legende zugeklappt: nur der erste Satz, ohne pretty (Stil oben)
+    if (vorwortEl && vorwortMehr) {
+      vorwortMehr.style.display = 'none'; vorwortEl.style.textWrap = 'wrap';
+      h0 = vorwortEl.offsetHeight;
+      vorwortMehr.style.display = ''; vorwortEl.style.textWrap = '';
+    }
+    /* Steht die Seite so weit unten, dass sie zugeklappt kürzer wäre, als das Fenster reicht, rollt sie im selben Takt mit hinauf;
+       sonst setzte der Browser sie erst am Ende zurück, und die Überschrift spränge zuletzt um rund 70 px */
+    const kuerzer = (h1 - h0) + masse.reduce((a, x) => a + x.h + x.m, 0);
+    const maxNachher = Math.max(0, document.documentElement.scrollHeight - kuerzer - window.innerHeight);
     regalAbschnitt.classList.add('schliesst', 'klappt');
-    laufen(vorwortMehr, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
-    laufen(vorwortEl, [{ height: h1 + 'px' }, { height: h0 + 'px' }], { duration: 480, delay: 80, fill: 'forwards' });
+    laufen(vorwortMehr, [{ opacity: 1 }, { opacity: 0 }], { duration: ZU_BLENDE, fill: 'forwards' });
+    laufen(vorwortEl, [{ height: h1 + 'px' }, { height: h0 + 'px' }], { duration: ZU_DAUER, easing: ZU_KURVE, fill: 'forwards' });
     masse.forEach(({ el, h, m }) => {
-      laufen(el, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
-      laufen(el, [{ height: h + 'px', marginTop: m + 'px' }, { height: '0px', marginTop: '0px' }], { duration: 480, delay: 80, fill: 'forwards' });
+      laufen(el, [{ opacity: 1 }, { opacity: 0 }], { duration: ZU_BLENDE, fill: 'forwards' });
+      laufen(el, [{ height: h + 'px', marginTop: m + 'px' }, { height: '0px', marginTop: '0px' }], { duration: ZU_DAUER, easing: ZU_KURVE, fill: 'forwards' });
     });
+    if (window.scrollY > maxNachher + 1) rollen(maxNachher - window.scrollY, ZU_DAUER, zuKurve);
     const letzter = klappLaeufe[klappLaeufe.length - 1];
     if (letzter) letzter.onfinish = () => { if (regalAbschnitt.classList.contains('schliesst')) zu(); };
     else zu();
   }
   if (regalAuf && regalAbschnitt) {
-    regalAuf.addEventListener('click', () => { if (regalOffen() && !regalAbschnitt.classList.contains('schliesst')) regalSchliessen(); else regalOeffnen(true); });
-    // Zugeklappt öffnen auch Überschrift und Satz; wer darin Text markiert, öffnet nichts. Zeigen gibt den Rücken im Zeichen die Kontur
+    /* Ein Doppelklick wirkt wie ein Klick: ein zweiter Klick (detail 2 und mehr) und jeder Wechsel binnen 400 ms nach dem letzten
+       zählen nicht (vorher klappte ein Doppelklick auf das Zeichen auf und gleich wieder zu) */
+    const zuFrueh = () => performance.now() - wechselSeit < 400;
+    regalAuf.addEventListener('click', e => {
+      if (e.detail > 1 || zuFrueh()) return;
+      if (regalOffen() && !regalAbschnitt.classList.contains('schliesst')) regalSchliessen();
+      else regalOeffnen(e.detail !== 0);   // mit der Tastatur (detail 0) sofort, ohne Welle
+    });
+    // Zugeklappt öffnen auch Überschrift und Satz; wer darin Text markiert, öffnet nichts
     [regalTitel, vorwortErst].filter(Boolean).forEach(el => {
-      el.addEventListener('click', () => {
-        if (regalOffen() && !regalAbschnitt.classList.contains('schliesst')) return;
+      el.addEventListener('click', e => {
+        if ((regalOffen() && !regalAbschnitt.classList.contains('schliesst')) || e.detail > 1 || zuFrueh()) return;
         const markiert = window.getSelection ? String(window.getSelection()) : '';
         if (!markiert) regalOeffnen(true);
       });
-      el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !regalOffen()) regalAuf.classList.add('gemeint'); });
-      el.addEventListener('pointerleave', () => regalAuf.classList.remove('gemeint'));
+      el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !regalOffen()) meinen(true); });
+      el.addEventListener('pointerleave', () => meinen(false));
     });
+    // Zeigen und Fokus geben der Überschrift den Strich (6.20) und den hellen Rücken im Zeichen die Kontur 1,5 px
+    regalAuf.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { mausAufZeichen = true; meinen(true); } });
+    regalAuf.addEventListener('pointerleave', () => { mausAufZeichen = false; meinen(false); });
+    regalAuf.addEventListener('focus', () => { let fv = false; try { fv = regalAuf.matches(':focus-visible'); } catch (e) { } kopfEl.classList.toggle('fokus', fv); });
+    regalAuf.addEventListener('blur', () => kopfEl.classList.remove('fokus'));
     // Wer während des Herausziehens ins Band greift, sieht sofort alles
     ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchstart'].forEach(t => zeitbandEl.addEventListener(t, () => { if (zeitbandEl.classList.contains('baut')) aufbauFertig(); }, { capture: true, passive: true }));
     // Führt ein Anker zum Bücherregal, steht es offen: beim Laden und auch, wenn er später auf der Seite gewählt wird
     const zumRegal = () => /^#(?:gelesen|gelesen-titel|zeitband)$/.test(location.hash);
     if (zumRegal()) regalOeffnen(false);
+    else if (zurueckNav && history.state && history.state.regalOffen) regalOeffnen(false, true);
     window.addEventListener('hashchange', () => { if (zumRegal()) regalOeffnen(false); });
   }
 

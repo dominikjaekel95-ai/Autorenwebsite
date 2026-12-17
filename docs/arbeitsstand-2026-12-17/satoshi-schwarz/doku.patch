@@ -1,0 +1,55 @@
+diff -ru a/docs/gestaltung-website-c.md b/docs/gestaltung-website-c.md
+--- a/docs/gestaltung-website-c.md	2026-12-17 19:53:11.430347991 +0000
++++ b/docs/gestaltung-website-c.md	2026-12-17 19:53:34.491525341 +0000
+@@ -844,6 +844,7 @@
+ - Regalbild: die eigenen Rücken (*Satoshi*, die drei Bände von *Ursprung*) und der Stapel vom Nachttisch auf einem Brett. Eigene Rücken weiß mit Kontur 0,75 px in Tinte, Rückentitel aufrecht in der gewöhnlichen Vollkorn, keine Bünde, keine Muster. Liegende Bücher in den Farben ihrer Familie, Autor und Titel aufrecht, ohne Kapitälchen.
+ - Zeigen: Kontur 1,5 px und der Name über dem Rücken. Zeigt man auf einen Eintrag im Werkverzeichnis, bekommt sein Rücken dieselbe Kontur.
+ - Klick: Herausziehen (14) und die Buchzeile unter dem Brett (6.13). Bei eigenen Werken nennt sie Titel, Art und Stand aus `INHALT.werke` und verweist auf die Seite des Werks.
++- Seit 17. Dezember (Dominik, geht dem Gesagten vor): *Satoshi* zeichnet sich einmal selbst, wenn er zum ersten Mal zu sehen ist. Er wartet als Papierfläche; erst zieht sich seine Kontur in Tinte in einem Strich (am Brett beginnend hinauf, über den Kopf, hinab, am Brett zurück), dann steigt darin die Tinte vom Brett auf, mit weicher Kante von 8 px, und spart den Titel aus, der so in Leserichtung erscheint. Fertig steht er genau wie die übrigen eigenen Rücken (in Tinte, Titel in Papier; Änderungsprotokoll, 21. Oktober, 8.). Kein neuer Farbton, kein Farbübergang: nur eine Linie und eine Fläche in Tinte, die sich bewegen. Zeiten in 7.1. Ohne Skript, bei reduzierter Bewegung, bei erzwungenen Farben und nach der Zurück-Taste steht er gleich ganz da; wer das Regal bedient (Klick, Tipp, Taste, Fokus), sieht ihn im selben Bild fertig.
+ - Keine Bildlegende (R10).
+ - **Text:** Die Legende „Was ich schreibe, und daneben, was gerade auf dem Nachttisch liegt.“ entfällt.
+ - Seit 25. Oktober (V86, geht dem Gesagten vor): Die liegenden Bücher liegen auf jeder Breite leicht versetzt, nicht bündig: das größte zuunterst bündig, jedes weitere 1,4 bis 6,3 mm nach links oder rechts, stufenlos, ohne Drehung, mit ihren Konturen (aufeinander teilen sie sich eine). Der Versatz kommt aus Titel und Autor (`versatzMm`, `F.hash`, `VERSATZ = .7`), nie aus Zufall; die Richtung wechselt bei zwei von drei Büchern, so entsteht kein Zickzack. Länder lehnt an dem Buch, das am weitesten herausragt (`anLehne`). Telefon (unter 40 rem): jedes liegende Buch 18 px und 0,03 px je Seite stark (`staerkePx`, Camus 24,4 px, Musil 49 px), der Stapel so hoch wie die Rücken, jedes Buch beschriftet (mindestens 9,5 px). Breiter Stärke nach Seitenzahl im Maßstab der Rücken (Bild 146 px bei 1024, 155 bei 1280, 188 bei 1440, höchstens 191). Ein Tipp irgendwo in die Fläche wählt das nächste Buch (`naechstesStueck`), mit der Maus nur das Buch selbst. In der Bibliothek liegt der Nachttisch weiter bündig (6.14).
+@@ -952,6 +953,7 @@
+ | Einflug des ersten Satzes | Startseite | rund 1,9 s (seit V83 im Tempo „gelassen“: je Wort 0,42 s Deckkraft und 0,8 s Weg, 75 ms Versatz, 0,22 s zwischen den Zeilen, ohne Unschärfe; bis zum 24. Oktober 1,0 s), bei jedem Laden und Seitenwechsel, nicht nach der Zurück-Taste | V13, V83 |
+ | Einflug des Vorspanns | *Satoshi*, auf allen Breiten (bis zum 23. Oktober nur zweispaltig) | rund 2,2 s (wie der erste Satz, 55 ms Versatz; bis zum 24. Oktober 1,0 s) | Dominik, Option B (9.2), V79, V83 |
+ | Einblenden in Folge: erst das Nebenbild, zuletzt der Globus mit Tafel und Steuerzeile | Startseite, *Satoshi*, *Ursprünge* (nicht Länder) | Regal 1,2 s, Buch 1,4 s, Globus 1,4 s (Telefon 1,2 s), nur Deckkraft; die Bewegung 1,6 s nach dem Globus; Zeitpunkte in 7.2 | V83 |
++| *Satoshi* zeichnet sich selbst (6.10) | Regalbild der Startseite, einmal | 1,85 s: der Strich 1,1 s ab 10 % der Blende des Regals, die Tinte 0,8 s ab 1,05 s, beide in der Kurve der Flaschenpost (`cubic-bezier(.45, .05, .35, 1)`), nur `transform`. Bei 1440 × 900 von 0,12 bis 1,97 s nach dem Beginn des Regals, rund 0,27 s bevor der Globus steht; kommt das Regal spät, schneller (bis 0,8-fach), damit er spätestens 0,2 s vor dem Globus steht; in der Kurzform 0,69-fach. Liegt das Regal unter dem ersten Bildschirm (Telefon, Tablet), beginnt er, wenn sein Fuß im Bild und er halb zu sehen ist | Dominik, 17. Dezember |
+ | Erscheinen des Inhaltsbuchs | *Satoshi* | seit V83 in der Folge: bei 1440 × 900 von 3,1 bis 4,5 s, 1,4 s, Deckkraft und 8 px von rechts; der schmale Band (bis 62 rem) liegt beim Laden unter dem ersten Bildschirm und steht sofort (vorher 700 ms, wenn ein Viertel von ihm im Bild war) | V77, V80, V82, V83 (9.2) |
+ | ~~Umblättern des Inhaltsbuchs~~ | ~~*Satoshi*, ab 62,0625 rem~~ | ~~480 ms je Blatt, 90 ms Versatz~~; entfällt seit V82 | V77, V82 (9.2) |
+ | Aufschlagen des Bands | *Satoshi*, auf allen Breiten (am Desktop seit V82) | 600 ms, der Deckel um den Falz; Einträge der linken Seite 280 ms ab 420 ms; „Klappentext“ (nur schmal) 150 ms aus, mit den Einträgen wieder ein | V80, V82 (9.2) |
+diff -ru a/website-c/werkzeuge/aenderungsprotokoll.md b/website-c/werkzeuge/aenderungsprotokoll.md
+--- a/website-c/werkzeuge/aenderungsprotokoll.md	2026-12-17 19:53:11.434304668 +0000
++++ b/website-c/werkzeuge/aenderungsprotokoll.md	2026-12-17 19:53:34.492813235 +0000
+@@ -869,3 +869,32 @@
+ - Startseite: „lebte vier Jahre in Taiwan“ (vorher „auf Taiwan“), wie auf der Vita.
+ - Vita: „über siebzig Länder“ statt „über 70 Länder“; in den Stationen Kaohsiung als Zeitraum „2018 bis 2022“ wie die übrigen
+   mehrjährigen Stationen, Text „Kaohsiung, Taiwan, Lektor und freier Autor“.
++
++## 17. Dezember 2026: *Satoshi* zeichnet sich im Regalbild selbst
++
++Dominik: „Kannst du im digitalen Bücherregal nur Satoshi sich selbst zeichnen lassen, also den Band, und den vielleicht weiß
++machen. (Also hervorheben)“; zum weißen Entwurf: „Vielleicht trotzdem das Buch schwarz am Ende.“
++
++- **Startseite, Regalbild (`index.html`, Stil und Skript):** *Satoshi* wartet als Papierfläche ohne Kontur aus Schatten; dann
++  zieht sich seine Kontur in Tinte in einem Strich (vier Striche, je so breit wie die Kontur des Rückens, nur `transform: scale`),
++  am Brett beginnend hinauf, über den Kopf, hinab und am Brett zurück, 1,1 s. Ist er geschlossen, steigt darin die Tinte vom
++  Brett auf (ein Element mit weicher Oberkante von 8 px, nur `transform: translate`), 0,8 s, und spart den Titel aus, der in
++  Papier schon dasteht und quer liegt: er erscheint in Leserichtung. Danach fallen die Hilfselemente weg; der Rücken ist
++  pixelgleich der von vorher (`stueck eigen dunkel`). Zusammen 1,85 s, Zeiten in 7.1 und 6.10.
++- **In der Folge der Startseite** erscheint das Regal unter einem Schleier in Papier mit einem Loch über *Satoshi* (im Bild
++  dieselbe Blende wie vorher über die Deckkraft); so zeichnet sich der Strich von Anfang an klar. Die Zeiten der Folge ändern
++  sich nicht; der Globus bleibt das Letzte, auch wenn das Regal spät kommt (dann zeichnet *Satoshi* sich schneller).
++- **Wer das Regal bedient**, sieht *Satoshi* im selben Bild fertig, mit Herausziehen und Kontur. Ohne Skript, bei reduzierter
++  Bewegung, bei erzwungenen Farben, nach der Zurück-Taste und bei der Rückkehr aus dem Zurück-Cache steht er gleich ganz da.
++
++Abweichungen von den Regeln, je mit Grund:
++
++1. **Eine Bewegung beim Laden, die nicht nur Deckkraft ist** (7.2: „Eingeblendet wird nur über die Deckkraft, ohne Weg und
++   Maßstab“). Dominiks Wunsch ist die Hervorhebung durch das Zeichnen. Es bleibt eine Linie und eine Fläche in Tinte, einmal,
++   in der Kurve der Flaschenpost; danach unterscheidet *Satoshi* nichts mehr von den übrigen eigenen Rücken.
++2. **Auf Telefon und Tablet beginnt das Zeichnen, wenn der Rücken ins Bild rollt** (7.3: „Kein Einblenden beim Scrollen“). Dort
++   liegt das Regal unter dem ersten Bildschirm; zeichnete er sich beim Laden, sähe ihn niemand. Er beginnt erst, wenn sein Fuß am
++   Brett im Bild und er mindestens zur Hälfte zu sehen ist, und nur einmal.
++3. **Die Oberkante der Tinte ist ein Verlauf von 8 px** (7.3: „Keine Farbübergänge“). Kein Übergang zwischen zwei Farben über die
++   Zeit, sondern die weiche Kante einer Fläche in Tinte, die steigt; mit harter Kante wirkte sie wie ein Ladebalken und schnitte
++   die Buchstaben hart an, mit 16 px läge ein grauer Schleier über dem Titel.

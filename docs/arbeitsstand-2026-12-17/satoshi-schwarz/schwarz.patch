@@ -1,0 +1,223 @@
+--- a/website-c/index.html
++++ b/website-c/index.html
+@@ -219,29 +219,26 @@
+ /* Die eigenen Werke stehen als einheitliche Ausgabe in Tinte, die Titel in Papier: die wichtigsten Bücher des Bilds, ohne neue Farbe.
+    Wo sie sich berühren, trennt sie ihre Kontur in Papier */
+ .stueck.eigen { background: var(--tinte); color: var(--papier); border-color: var(--papier); }
+-/* Nur Satoshi steht weiß, mit Kontur 0,75 px in Tinte und dem Titel in Tinte, wie die eigenen Rücken nach 08 und 21 (Dominik,
+-   17. Dezember 2026: „Kannst du im digitalen Bücherregal nur Satoshi sich selbst zeichnen lassen, also den Band, und den vielleicht
+-   weiß machen. (Also hervorheben)“). Er ist der einzige helle unter den eigenen Werken; das hebt ihn hervor, ohne neue Farbe.
+-   Zeigen, Herausziehen und Fokus wie bei jedem hellen Rücken (unten) */
+-.stueck.eigen.satoshi { background: var(--papier); color: var(--tinte); border-color: var(--tinte); }
+-/* Sich selbst zeichnen (Skript, beim ersten Sichtbarwerden), wie die Flaschenpost auf briefe-an-juliet.html, aber nur mit transform:
+-   so läuft es im Compositor und stockt nicht, wenn die Seite gerade rechnet (die Vorausrechnung des Ablaufs während der Blende des
+-   Globus, ein langsames Gerät). Solange er wartet, hat der Rücken keine eigene Kontur (die Maße bleiben, box-sizing: border-box);
+-   sie zeichnen vier Striche am Rand, jeder eine Fläche in Tinte, so breit wie die Kontur des Rückens: das gibt ihnen eine
+-   durchsichtige Kontur von 0,75 px, die der Browser genauso rundet. Sie wachsen nacheinander in einem Zug (scale, Skript), am Brett
+-   beginnend hinauf, über den Kopf, hinab und zuletzt am Brett entlang; danach stehen sie fest. Am Ende nimmt der Rücken seine Kontur
+-   zurück und die Striche fallen weg, im selben Bild und an denselben Pixeln (bei gebrochenem Geräte-Pixelverhältnis bis auf einzelne
+-   Pixel in den Ecken). overflow: clip mit 1 px Rand, sonst schnitte der Rücken die geglätteten Kanten der Striche ab. Dann schreibt
+-   sich der Titel in Leserichtung: eine Feder in Papier mit weicher Kante gleitet von ihm fort (translate). Bis dahin keine Kontur aus
+-   Schatten, auch nicht beim Zeigen oder als Ziel eines Ankers. Ohne Skript, bei reduzierter Bewegung und nach der Zurück-Taste steht
+-   der Rücken gleich ganz da */
+-.stueck.satoshi.wartet { border-width: 0; box-shadow: none; overflow: clip; overflow-clip-margin: 1px; }
+-.stueck.satoshi > .strich { position: absolute; border: 0 solid transparent; background: var(--tinte); pointer-events: none; }
+-.stueck.satoshi > .strich.l { left: 0; top: 0; bottom: 0; border-left-width: .75px; transform-origin: 50% 100%; transform: scaleY(0); }
+-.stueck.satoshi > .strich.o { left: 0; right: 0; top: 0; border-top-width: .75px; transform-origin: 0 50%; transform: scaleX(0); }
+-.stueck.satoshi > .strich.r { right: 0; top: 0; bottom: 0; border-right-width: .75px; transform-origin: 50% 0; transform: scaleY(0); }
+-.stueck.satoshi > .strich.u { left: 0; right: 0; bottom: 0; border-bottom-width: .75px; transform-origin: 100% 50%; transform: scaleX(0); }
+-.stueck.satoshi .feder { position: absolute; left: 0; top: -.2em; bottom: -.2em; width: calc(100% + 1.2em); background: linear-gradient(90deg, transparent, var(--papier) 1.2em); transform: translateX(-1.2em); }
++/* Satoshi zeichnet sich selbst, einmal, beim ersten Sichtbarwerden (Skript; Dominik, 17. Dezember 2026: „Kannst du im digitalen
++   Bücherregal nur Satoshi sich selbst zeichnen lassen, also den Band, und den vielleicht weiß machen. (Also hervorheben)“, zum weißen
++   Entwurf am selben Tag: „Vielleicht trotzdem das Buch schwarz am Ende.“). Fertig steht er wie die übrigen eigenen Rücken, in Tinte
++   mit dem Titel in Papier, genau wie vorher; hervorgehoben wird er nur durch den Weg dahin. Solange er wartet, ist seine Fläche
++   Papier (der Titel in Papier ist darauf unsichtbar), ohne Kontur aus Schatten, auch nicht beim Zeigen oder als Ziel eines Ankers.
++   Erst zeichnet sich in Tinte die Kante der Fläche, die fertig Tinte ist (innen an seiner Kontur in Papier, die bleibt): vier
++   Striche, jeder so breit wie diese Kontur, also vom Browser genauso gerundet (durchsichtiger Rand, Fläche in Tinte). Sie wachsen
++   nacheinander in einem Zug, am Brett beginnend hinauf, über den Kopf, hinab und zuletzt am Brett entlang. Ist der Strich
++   geschlossen, steigt darin die Tinte vom Brett auf, mit weicher Kante, und spart den Titel aus: er erscheint in Papier, in
++   Leserichtung von unten nach oben. Alles nur mit transform (Skript): es läuft im Compositor und stockt nicht, wenn die Seite gerade
++   rechnet. Am Ende fallen Striche und Tinte weg, und der Rücken ist wieder genau der von vorher. Ohne Skript, bei reduzierter
++   Bewegung, bei erzwungenen Farben und nach der Zurück-Taste steht er gleich so da */
++.stueck.eigen.dunkel.wartet { background: var(--papier); box-shadow: none; }
++.stueck.wartet > .strich { position: absolute; border: 0 solid transparent; background: var(--tinte); pointer-events: none; }
++.stueck.wartet > .strich.l { left: 0; top: 0; bottom: 0; border-left-width: .75px; transform-origin: 50% 100%; transform: scaleY(0); }
++.stueck.wartet > .strich.o { left: 0; right: 0; top: 0; border-top-width: .75px; transform-origin: 0 50%; transform: scaleX(0); }
++.stueck.wartet > .strich.r { right: 0; top: 0; bottom: 0; border-right-width: .75px; transform-origin: 50% 0; transform: scaleY(0); }
++.stueck.wartet > .strich.u { left: 0; right: 0; bottom: 0; border-bottom-width: .75px; transform-origin: 100% 50%; transform: scaleX(0); }
++/* Die Tinte: so hoch wie die Fläche und ihre weiche Kante darüber; sie steigt aus dem Brett, bis die Kante über dem Kopf liegt */
++.stueck.wartet > .tinte { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 8px); background: linear-gradient(to top, var(--tinte) calc(100% - 8px), transparent); transform: translateY(100%); pointer-events: none; }
+ /* Erscheint das Regal in der Folge der Seite (Skript, regalEinblenden), legt sich statt der Deckkraft des Bilds ein Schleier in
+    Papier darüber und blendet aus, im Bild dasselbe. Über Satoshi hat er ein Loch (clip-path, Skript), so zeichnet sich sein Strich
+    von Anfang an klar. z-index: Rücken und Brett stehen in der Folge der Flexbox (order 1) sonst über ihm */
+@@ -1172,33 +1169,38 @@
+   }
+   // Die Stärke eines liegenden Buchs auf dem Telefon in Pixeln, in jedem Maßstab dieselbe: 18 px und 0,03 px je Seite
+   const staerkePx = b => 18 + .03 * (b.p || 250);
+-  /* Satoshi zeichnet sich selbst (Dominik, 17. Dezember 2026; wie die Flaschenpost auf briefe-an-juliet.html), einmal, beim ersten
+-     Sichtbarwerden, wenn der Tab zu sehen ist. Erst die Kontur in einem Strich, 1,1 s wie der Rumpf der Flaschenpost und in ihrer
+-     Kurve; ab 0,95 s schreibt sich der Titel, 0,8 s; zusammen 1,75 s. Alles nur mit transform (Stil oben): es läuft im Compositor und
++  /* Satoshi zeichnet sich selbst (Dominik, 17. Dezember 2026; wie die Flaschenpost auf briefe-an-juliet.html) und steht danach in
++     Tinte wie die übrigen eigenen Rücken („Vielleicht trotzdem das Buch schwarz am Ende.“), einmal, beim ersten Sichtbarwerden, wenn
++     der Tab zu sehen ist. Erst die Kontur in einem Strich, 1,1 s wie der Rumpf der Flaschenpost und in ihrer Kurve. Ist er
++     geschlossen (nach 1,05 s, dann fehlt am Brett weniger als ein Pixel), steigt darin die Tinte, 0,8 s in derselben Kurve, und spart
++     den Titel aus, der so in Leserichtung erscheint; zusammen 1,85 s. Alles nur mit transform (Stil oben): es läuft im Compositor und
+      stockt nicht, auch wenn die Seite gerade rechnet.
+      - Im ersten Bildschirm gehört er zum Nebenbild der Folge (FSeite.folge, eigen: regalEinblenden unten). Das Regal erscheint wie
+        bisher in 1,2 s, unter einem Schleier mit einem Loch über Satoshi; er beginnt bei 10 % der Blende, in voller Tinte. Sein Strich
+-       ist zu rund 85 % gezogen, wenn der Globus kommt (die Blende des Regals ist dann zu 70 % gelaufen), und er steht ganz, rund 0,3 s
+-       bevor der Globus steht; der Globus bleibt das Letzte. Die Zeiten der Folge ändern sich nicht; in ihrer Kurzform läuft alles in
+-       0,7-facher Zeit.
++       ist zu rund 87 % gezogen, wenn der Globus kommt (die Blende des Regals ist dann zu 70 % gelaufen); die Tinte steigt, während
++       der Globus erscheint, und er steht ganz, rund 0,27 s bevor der Globus steht; der Globus bleibt das Letzte. Die Zeiten der Folge
++       ändern sich nicht; in ihrer Kurzform läuft alles in 0,7-facher Zeit. Kommt das Regal später als geplant (langsames Netz,
++       langsames Gerät), beginnt der Globus schon 0,4 s nach ihm; dann zeichnet Satoshi sich so viel schneller, dass er trotzdem
++       spätestens 0,2 s vor dem Globus steht (regalEinblenden).
+      - Liegt er beim Aufruf im ersten Bildschirm, ohne dass die Folge ihn zeigt (Tab im Hintergrund geladen, ein Griff des Lesers
+        vor dem Regal), beginnt er, sobald etwas von ihm zu sehen ist, auch wenn sein Fuß unter dem Fensterrand liegt (1280 × 800,
+        1366 × 768): eine leere Stelle im Regal sähe aus wie ein fehlendes Buch.
+      - Kommt er erst beim Rollen ins Bild (Telefon, Tablet, niedrige Fenster), beginnt er, wenn sein Fuß am Brett im Bild ist und er
+        mindestens zur Hälfte zu sehen ist: so beginnt der Strich dort, wo man ihn sieht.
+-     Wer das Regal bedient (Klick oder Tipp, Taste, Fokus darin), wartet nicht: der Rest läuft in 0,25 s. Ein Wischen über das Regal
+-     zählt nicht, so zeichnet er sich auf dem Telefon auch unter dem Finger zu Ende. Baut regalZeichnen die Rücken neu (Schrift,
+-     Breite, Wechsel des Orts), zeichnet er an derselben Stelle weiter. Bei reduzierter Bewegung, nach der Zurück-Taste und ohne
+-     Element.animate steht er gleich ganz da, ebenso, wenn man die Seite verlässt, bevor er fertig ist (Rückkehr aus dem
+-     Zurück-Cache). Alle übrigen Rücken bleiben, wie sie sind */
+-  const STIFT = { strich: 1100, titelAb: 950, titel: 800, ab: .1, blende: 1200, eilen: 250, kurve: 'cubic-bezier(.45, .05, .35, 1)', feder: 'cubic-bezier(.4, 0, .4, 1)' };
+-  const stift = { fertig: ruhig || document.documentElement.classList.contains('zurueck') || typeof Element.prototype.animate !== 'function', t0: null, vor: 0, f: 1, eilt: false, gerollt: false, laeufe: [], bild: 0, uhr: 0 };
+-  const stiftDauer = () => stift.vor + (STIFT.titelAb + STIFT.titel) * stift.f;
+-  const satoshiRuecken = () => $('.stueck.satoshi', regalFlaeche);
+-  /* Was sich zeichnet: die vier Striche am Rand (links, oben, rechts, unten) und, wo der Rücken einen Titel trägt, die Feder darauf.
+-     Die Striche stehen vor dem Titel: so liegen sie unter der Feder und werden nie mit ihr in eine Ebene des Compositors gezogen
+-     (dort rundete der Browser sie bei gebrochenem Geräte-Pixelverhältnis mitunter anders) */
+-  const STRICHE = '<i class="strich l"></i><i class="strich o"></i><i class="strich r"></i><i class="strich u"></i>';
++     Wer das Regal bedient (Klick oder Tipp, Taste, Fokus darin), wartet nicht: Satoshi steht im selben Bild ganz da, wie vorher,
++     mit Herausziehen und Kontur. Ein Wischen über das Regal zählt nicht, so zeichnet er sich auf dem Telefon auch unter dem Finger
++     zu Ende. Baut regalZeichnen die Rücken neu (Schrift, Breite, Wechsel des Orts), zeichnet er an derselben Stelle weiter. Bei
++     reduzierter Bewegung, bei erzwungenen Farben (Kontrastmodus: dort gibt es weder Tinte noch Papier, nur Konturen), nach der
++     Zurück-Taste und ohne Element.animate steht er gleich ganz da, ebenso, wenn man die Seite verlässt, bevor er fertig ist
++     (Rückkehr aus dem Zurück-Cache). Alle übrigen Rücken bleiben, wie sie sind */
++  // abstand: so bald nach einem späten Regal beginnt der Globus (FOLGE.abstand in seite.js); puffer: so lange steht Satoshi vor ihm
++  const STIFT = { strich: 1100, tinteAb: 1050, tinte: 800, ab: .1, blende: 1200, abstand: 400, puffer: 200, kurve: 'cubic-bezier(.45, .05, .35, 1)' };
++  const stift = { fertig: ruhig || document.documentElement.classList.contains('zurueck') || typeof Element.prototype.animate !== 'function' || !!(window.matchMedia && matchMedia('(forced-colors: active)').matches), t0: null, vor: 0, f: 1, gerollt: false, laeufe: [], bild: 0, uhr: 0 };
++  const stiftDauer = () => stift.vor + (STIFT.tinteAb + STIFT.tinte) * stift.f;
++  const satoshiRuecken = () => $('.stueck[data-werk="satoshi"]', regalFlaeche);
++  /* Was sich zeichnet: die vier Striche am Rand der Fläche (links, oben, rechts, unten) und die Tinte. Beide liegen vor dem Titel,
++     also unter ihm: er steht in Papier auf der Tinte */
++  const STRICHE = '<i class="strich l"></i><i class="strich o"></i><i class="strich r"></i><i class="strich u"></i><i class="tinte"></i>';
+   function stiftLaufen(seit) {
+     stift.laeufe.forEach(a => { try { a.cancel(); } catch (x) { /* schon fort */ } });
+     stift.laeufe = [];
+@@ -1213,19 +1215,20 @@
+     };
+     const striche = [kante('l', 'Y', 0, h / u), kante('o', 'X', h / u, (h + w) / u), kante('r', 'Y', (h + w) / u, (2 * h + w) / u), kante('u', 'X', (2 * h + w) / u, 1)].filter(Boolean);
+     /* Ist der Strich geschlossen, stehen die Striche fest (transform: none, ohne Lauf): Im Compositor rundet der Browser sie bei
+-       gebrochenem Geräte-Pixelverhältnis mitunter auf ganze Gerätepixel, fest gezeichnet liegen sie genau dort, wo die Kontur des
+-       Rückens liegt; die Übergabe am Ende ändert dann keinen Pixel an den Kanten */
++       gebrochenem Geräte-Pixelverhältnis mitunter auf ganze Gerätepixel, fest gezeichnet liegen sie genau am Rand der Fläche, die
++       danach die Tinte füllt */
+     Promise.all(striche.map(a => a.finished)).then(() => striche.forEach(a => { if (a.effect.target) a.effect.target.style.transform = 'none'; a.cancel(); }), () => {});
+     const laeufe = striche.slice();
+-    // Der Titel: die Feder gleitet in Leserichtung von ihm fort, bis ihre weiche Kante hinter seinem letzten Buchstaben liegt
+-    const feder = $('.feder', b);
+-    if (feder) laeufe.push(feder.animate([{ transform: 'translateX(-1.2em)' }, { transform: `translateX(${feder.parentElement.offsetWidth}px)` }], { duration: STIFT.titel * stift.f, delay: stift.vor + STIFT.titelAb * stift.f, easing: STIFT.feder, fill: 'both' }));
++    /* Die Tinte steigt vom Brett, bis ihre weiche Kante über dem Kopf liegt (dort schneidet der Rücken sie ab). Der Titel liegt quer
++       und liest sich von unten nach oben: sie gibt ihn in Leserichtung frei */
++    const tinte = $('.tinte', b);
++    if (tinte) laeufe.push(tinte.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: STIFT.tinte * stift.f, delay: stift.vor + STIFT.tinteAb * stift.f, easing: STIFT.kurve, fill: 'both' }));
+     stift.laeufe = laeufe.filter(Boolean);
+     if (seit) stift.laeufe.forEach(a => { a.currentTime = seit; });
+     const diese = stift.laeufe;
+     Promise.all(diese.map(a => a.finished)).then(() => { if (diese === stift.laeufe) stiftEnde(); }, () => {});
+   }
+-  // vor: so lange nach jetzt beginnt der Strich; f: Faktor der Zeiten (Kurzform der Folge)
++  // vor: so lange nach jetzt beginnt der Strich; f: Faktor der Zeiten (Kurzform der Folge, spätes Regal)
+   function stiftLos(vor, f) {
+     if (stift.fertig || stift.t0 != null) return;
+     stiftAbmelden();
+@@ -1236,7 +1239,8 @@
+     // Melden sich die Läufe nicht (verborgener Tab), steht er spätestens 1 s nach dem geplanten Ende
+     stift.uhr = setTimeout(stiftEnde, stiftDauer() + 1000);
+   }
+-  // Fertig: der Rücken nimmt seine Kontur zurück, Striche und Feder fallen weg, im selben Bild; alles steht wie ohne Zeichnen
++  /* Fertig: Striche und Tinte fallen weg, im selben Bild; der Rücken steht wie ohne Zeichnen, in Tinte wie die übrigen. Auch, wenn
++     jemand das Regal bedient: sofort, nicht in einem schnelleren Lauf (der hinge an einem Hauptfaden, der gerade rechnen kann) */
+   function stiftEnde() {
+     if (stift.fertig) return;
+     stift.fertig = true;
+@@ -1244,22 +1248,14 @@
+     clearTimeout(stift.uhr);
+     const b = satoshiRuecken(), laeufe = stift.laeufe;
+     stift.laeufe = [];
+-    if (b) { b.classList.remove('wartet'); $$('.strich, .feder', b).forEach(x => x.remove()); }
++    if (b) { b.classList.remove('wartet'); $$('.strich, .tinte', b).forEach(x => x.remove()); }
+     laeufe.forEach(a => { try { a.cancel(); } catch (x) { /* schon fort */ } });
+   }
+-  function stiftEilen() {
+-    if (stift.fertig || stift.eilt) return;
+-    if (stift.t0 == null) stiftLos(0, 1);
+-    stift.eilt = true;
+-    const rest = stiftDauer() - (performance.now() - stift.t0);
+-    if (rest > STIFT.eilen) stift.laeufe.forEach(a => { if (a.playState === 'idle') return; if (a.updatePlaybackRate) a.updatePlaybackRate(rest / STIFT.eilen); else a.playbackRate = rest / STIFT.eilen; });
+-  }
+   // Nach jedem Bau der Rücken: weiterzeichnen, wo er war, oder prüfen, ob er beginnen kann
+   function stiftNeu() {
+     schleierLoch();
+     if (stift.fertig) return;
+     if (stift.t0 == null) stiftPruefen();
+-    else if (stift.eilt) stiftEnde();
+     else stiftLaufen(performance.now() - stift.t0);
+   }
+   const imBild = r => r.height > 0 && Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) > 0;
+@@ -1277,9 +1273,11 @@
+   /* Das Regal erscheint in der Folge der Seite (FSeite.folge, eigen). Statt der Deckkraft des Bilds blendet ein Schleier in Papier
+      aus, in Dauer und Kurve der Blende der Folge: im Bild genau dasselbe. Über Satoshi hat er ein Loch (schleierLoch), Satoshi bleibt
+      also, wo er ist, unter dem Schleier und ohne eigene Ebene, und sein Strich ist von Anfang an klar. Ist etwas von ihm im Bild,
+-     zeichnet er sich ab STIFT.ab der Blende */
++     zeichnet er sich ab STIFT.ab der Blende. Der Globus beginnt frühestens zu seiner Planzeit, ist das Regal spät, schon
++     STIFT.abstand nach ihm; Satoshi steht spätestens STIFT.puffer vor dessen Ende, sonst liefe er schneller (nach Plan 1-fach, spät
++     bis 0,8-fach, in der Kurzform 0,69-fach, spät bis 0,59-fach). Steht er schon (erzwungene Farben), blendet die Folge wie vorher */
+   function regalEinblenden(el, dauer) {
+-    if (!el.animate) return null;
++    if (!el.animate || stift.fertig) return null;
+     const schleier = document.createElement('div');
+     schleier.className = 'regal-schleier';
+     schleier.setAttribute('aria-hidden', 'true');
+@@ -1290,7 +1288,12 @@
+     const weg = () => { schleier.remove(); el.classList.remove('blendet'); };
+     a.finished.then(weg, weg);
+     const b = satoshiRuecken();
+-    if (b && !document.hidden && imBild(b.getBoundingClientRect())) stiftLos(STIFT.ab * dauer, Math.min(1, dauer / STIFT.blende));
++    if (b && !document.hidden && imBild(b.getBoundingClientRect())) {
++      const plan = F.folgePlan, jetzt = performance.now(), vor = STIFT.ab * dauer;
++      let f = Math.min(1, dauer / STIFT.blende);
++      if (plan && plan.globus) f = Math.min(f, (Math.max(plan.globus[0], jetzt + STIFT.abstand) + plan.globus[1] - plan.globus[0] - STIFT.puffer - jetzt - vor) / (STIFT.tinteAb + STIFT.tinte));
++      stiftLos(vor, Math.max(.5, f));
++    }
+     return [a];
+   }
+   // Das Loch: Satoshis Rücken und 1,5 px darum (dort ist nur Papier), unten bündig mit ihm, damit das Brett mit dem Regal erscheint
+@@ -1316,7 +1319,7 @@
+     window.addEventListener('resize', stiftAnstossen, { passive: true });
+     document.addEventListener('visibilitychange', stiftAnstossen);
+     if (stiftBeobachter) stiftBeobachter.observe($('#regalbild'), { attributes: true, attributeFilter: ['class'] });
+-    ['click', 'keydown', 'focusin'].forEach(t => regalFlaeche.addEventListener(t, stiftEilen));
++    ['click', 'keydown', 'focusin'].forEach(t => regalFlaeche.addEventListener(t, stiftEnde));
+     window.addEventListener('pagehide', stiftEnde);
+   }
+   function regalZeichnen() {
+@@ -1397,10 +1400,10 @@
+     const schriftEigen = Math.min(13, m * 12.5), schriftLiegend = allein ? Math.max(9.5, Math.min(13, m * 11.5)) : Math.min(13, ms * 11.5);
+     let html = '';
+     EIGEN.forEach(e => {
+-      // Satoshi steht weiß (Stil oben); solange er sich noch nicht gezeichnet hat, wartet er, mit Strichen und Feder zum Zeichnen
+-      const sat = e.id === 'satoshi', wartet = sat && !stift.fertig, klasse = sat ? 'eigen satoshi' + (wartet ? ' wartet' : '') : 'eigen dunkel';
+-      const text = schriftEigen >= 9 ? `<span style="font-size:${schriftEigen.toFixed(1)}px">${esc(e.t)}${wartet ? '<i class="feder"></i>' : ''}</span>` : '';
+-      html += `<button type="button" class="stueck ${klasse}" data-werk="${e.id}" aria-label="${esc(e.t)}" style="left:${(e.x * m - e.schub).toFixed(2)}px;width:${px(e.d)};height:${px(e.h)}${e.neigt ? `;--neig:${e.lehnt}deg` : ''}">${wartet ? STRICHE : ''}${text}</button>`;
++      // Solange Satoshi sich noch nicht gezeichnet hat, wartet er, mit Strichen und Tinte zum Zeichnen (Stil oben); danach wie die übrigen
++      const wartet = e.id === 'satoshi' && !stift.fertig;
++      const text = schriftEigen >= 9 ? `<span style="font-size:${schriftEigen.toFixed(1)}px">${esc(e.t)}</span>` : '';
++      html += `<button type="button" class="stueck eigen dunkel${wartet ? ' wartet' : ''}" data-werk="${e.id}" aria-label="${esc(e.t)}" style="left:${(e.x * m - e.schub).toFixed(2)}px;width:${px(e.d)};height:${px(e.h)}${e.neigt ? `;--neig:${e.lehnt}deg` : ''}">${wartet ? STRICHE : ''}${text}</button>`;
+     });
+     // Die liegenden Bücher; data-stapel sagt, zu welchem Stapel eins gehört (der Name beim Zeigen steht über seinem Stapel)
+     let oben = 222 * m;

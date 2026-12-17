@@ -1,0 +1,200 @@
+--- website-c/satoshi.html	2026-12-09 18:34:16.088704328 +0000
++++ docs/arbeitsstand-2026-12-17/muenze/satoshi.html	2026-12-17 20:28:45.045906705 +0000
+@@ -294,6 +294,62 @@
+   .tage .tag { display: block; }
+   .tage .tag, .tage .was { grid-column: 2; }
+ }
++
++/* ---------- Die Münze ----------
++   Die Genesis-Münze, eine Strichzeichnung wie die Flaschenpost auf den Briefen an Juliet: Striche in Tinte, runde Enden, keine
++   Fläche außer Papier, kein Farbakzent. Am Rand die Umschrift wie auf einer Medaille, beide Bögen aufrecht lesbar: oben die
++   Schlagzeile, unten die Quelle mit dem Tag; in der Vollkorn in Kapitälchen wie die Namen der Figuren, 13,5 Einheiten groß,
++   gesperrt um .042 em, rund wie die Namen (.04 em); textLength hält sie auch in einer Ersatzschrift auf ihrem Bogen. Die Ziffern
++   stehen als Kapitälchenziffern. Der Ausschnitt endet an der Außenkante des Rands: die Münze steht bündig an der Kante der Spalte.
++   Sie ist 7½ z breit (214 px; die Umschrift rund 12 px), auf dem Tablet 203 px, auf dem Telefon bis 40 rem 7 z (189 px, die
++   Umschrift rund 10,7 px, in den Kapitälchen noch klar): so bleibt sie klein neben dem Text. Die Stärken stehen in Einheiten der
++   Zeichnung (237,4 breit) und sind je Breite so gewählt, dass sie sichtbar gleich bleiben: Rand und ₿ 1,3 px, die Innenformen
++   1,1 px, der innere Randstab 1 px (feiner als das ₿, damit der Ring nicht schwerer wiegt als die Mitte).
++   Ab 75 rem in der rechten Spalte unter den Figuren, 2 z darunter wie ein Abschnitt; die Spalte endet mit ihr.
++   Schmaler, wo das Buch eine Spalte ist, steht sie am Ende des Buchs, 3 z unter „Wie er gemacht ist“ und 3 z über dem Fuß: die
++   Schlussvignette am Ende des Buchs. Nach den Figuren stünde sie in einer Spalte mitten im Lesetext, zwischen Samuel und der
++   Frage hinter dem Roman, und läse sich als Bild zu dieser Frage oder als Trenner; am Ende ist sie, was sie breit auch ist, das
++   Letzte ihrer Spalte, und folgt direkt auf den Absatz über Whitepaper und Code. So steht auch die Flaschenpost schmal am Ende
++   des Briefs */
++.muenze { order: 7; margin-top: var(--z-drei); }
++.muenze svg { display: block; width: calc(var(--z) * 7.5); height: auto; overflow: visible; }
++.muenze .strich { fill: none; stroke: var(--tinte); stroke-width: 1.52; stroke-linecap: round; stroke-linejoin: round; }
++.muenze .fein { stroke-width: 1.29; }
++.muenze .randstab { stroke-width: 1.17; }
++.muenze .punkt { fill: none; stroke: var(--tinte); stroke-width: 2.58; stroke-linecap: round; }
++.muenze .umschrift { font-family: var(--schrift); font-size: 13.5px; font-variant-caps: small-caps; letter-spacing: .042em; font-kerning: normal; fill: var(--tinte); }
++@media (max-width: 40rem) {
++  .muenze svg { width: calc(var(--z) * 7); }
++  .muenze .strich { stroke-width: 1.63; }
++  .muenze .fein { stroke-width: 1.38; }
++  .muenze .randstab { stroke-width: 1.26; }
++  .muenze .punkt { stroke-width: 2.76; }
++}
++@media (min-width: 62.0625rem) {
++  .muenze .strich { stroke-width: 1.44; }
++  .muenze .fein { stroke-width: 1.22; }
++  .muenze .randstab { stroke-width: 1.11; }
++  .muenze .punkt { stroke-width: 2.44; }
++}
++@media (min-width: 75rem) {
++  .buch .rechts .muenze { margin-top: var(--z-zwei); }
++}
++/* Sich selbst zeichnen (Skript): bis dahin ist jeder Strich ein Strich der Länge null, ohne Punkte der runden Enden, die
++   Umschrift und die Punkte noch durchsichtig. Schon vor dem Skript, sobald der Kopf der Seite .folge setzt (Bewegung erlaubt,
++   nicht nach der Zurück-Taste), ist die Münze verborgen, bis ihr Skript sie übernimmt (.da): sonst stünde sie in einem hohen
++   Fenster mit Anker einen Augenblick fertig da und verschwände wieder. Läuft das Skript nicht, steht sie nach 7 s von selbst da
++   (folge-notfall aus stil.css, wie die übrige Folge) */
++html.folge .muenze:not(.da) svg { opacity: 0; animation: folge-notfall 0s linear 7s forwards; }
++.muenze.wartet .strich { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
++.muenze.wartet .umschrift { fill-opacity: 0; }
++.muenze.wartet .punkt { opacity: 0; }
++/* Gedruckt (das Exposé wird auch als PDF weitergegeben) steht sie ganz da, auch wenn sie sich noch nicht gezeichnet hat */
++@media print {
++  html.folge .muenze:not(.da) svg { opacity: 1; animation: none; }
++  .muenze.wartet .strich { stroke-dasharray: none; }
++  .muenze.wartet .umschrift { fill-opacity: 1; }
++  .muenze.wartet .punkt { opacity: 1; }
++}
+ </style>
+ <style data-nur="expose">
+ /* Das digitale Exposé (27. Oktober; Dominik: „Also im Grunde die bestehende Seite ohne die Navigationselemente zu den anderen
+@@ -1033,6 +1089,33 @@
+         <p>Samuel ist der Realist des Trios&nbsp;– Sohn eines Ex-Army-Offiziers und einer deutschen Mutter, großgezogen in einer Familie, in der man Pflichten erfüllt, statt über sie zu sprechen.</p>
+       </article>
+     </section>
++
++    <!-- Die Münze (Dominik, 17. Dezember 2026: „Wie findest du, wenn wir analog zu der Juliseite. Auf der Satoshiseite noch eine
++         Bitcoinmünze haben, die sich selbst zeichnet. […] Auf der Desktopversion unter den Figuren. Auf mobil müssen wir schauen
++         ob das passt. Es muss zum eleganten Gesamtdesign passen, bitte darauf achten“). Die Genesis-Münze: eine Strichzeichnung in
++         Tinte, von vorn. Der Rand als zwei Kreise (der Randstab), an ihm entlang die Umschrift: die Schlagzeile der Times vom
++         3. Januar 2009, die Satoshi Nakamoto in den ersten Block schrieb, Zeichen für Zeichen wie dort, wie auf einer Medaille in
++         zwei Bögen, beide aufrecht lesbar: oben „Chancellor on brink of second bailout for banks“, unten „The Times 03/Jan/2009“,
++         dazwischen je ein Punkt. In der Mitte das ₿ als Kontur, mit Serifen und Haarstrichen, die Balken oben und unten im selben
++         Zug (die Vollkorn hat das Zeichen nicht). Jeder Strich hat pathLength 1, Beginn und Dauer seines Zeichnens (data-ab,
++         data-dauer, in ms), die Umschrift dazu den Takt, in dem ihre Zeichen kommen (data-takt). Kein data-nur: sie steht in
++         beiden Ausgaben -->
++    <div class="muenze">
++      <svg id="muenze" viewBox="1.3 1.3 237.4 237.4" role="img" aria-label="Bitcoin-Münze">
++        <defs>
++          <path id="muenze-oben" d="M34.44 163.09A95.8 95.8 0 1 1 205.56 163.09"/>
++          <path id="muenze-unten" d="M44.67 189.63A102.58 102.58 0 0 0 195.33 189.63"/>
++        </defs>
++        <path class="strich" data-ab="0" data-dauer="900" pathLength="1" d="M33.7 200.48A118 118 0 1 1 206.3 39.52A118 118 0 1 1 33.7 200.48"/>
++        <path class="strich randstab" data-ab="140" data-dauer="860" pathLength="1" d="M30.55 187.4A112 112 0 1 1 209.45 52.6A112 112 0 1 1 30.55 187.4"/>
++        <path class="strich" data-ab="760" data-dauer="1050" pathLength="1" d="M92.12 82L98.2 82L98.2 71.36L102 71.36L102 82L114.54 82L114.54 71.36L118.34 71.36L118.34 82L124.8 82C138.48 82 144.56 89.22 144.56 99.1C144.56 108.6 138.48 115.06 130.88 116.96C142.28 118.48 149.88 125.7 149.88 136.72C149.88 149.64 140 158 125.56 158L118.34 158L118.34 168.64L114.54 168.64L114.54 158L102 158L102 168.64L98.2 168.64L98.2 158L92.12 158L92.12 154.96C95.16 154.96 96.68 153.06 96.68 149.26L96.68 90.74C96.68 86.94 95.16 85.04 92.12 85.04Z"/>
++        <path class="strich fein" data-ab="1640" data-dauer="340" pathLength="1" d="M108.46 85.42L124.04 85.42C132.78 85.42 135.82 91.12 135.82 99.48C135.82 108.22 131.64 113.54 123.28 113.54L108.46 113.54Z"/>
++        <path class="strich fein" data-ab="1800" data-dauer="380" pathLength="1" d="M108.46 119.24L125.56 119.24C135.82 119.24 140.38 126.46 140.38 136.72C140.38 147.36 135.06 154.58 124.8 154.58L108.46 154.58Z"/>
++        <text class="umschrift" lang="en" data-ab="1900" data-dauer="220" data-takt="18"><textPath href="#muenze-unten" textLength="169.19" lengthAdjust="spacing">The Times 03/Jan/2009</textPath></text>
++        <text class="umschrift" lang="en" data-ab="2296" data-dauer="220" data-takt="18"><textPath href="#muenze-oben" textLength="390.35" lengthAdjust="spacing">Chancellor on brink of second bailout for banks</textPath></text>
++        <path class="punkt" data-ab="3224" data-dauer="320" d="M38.49 176.52l0 .01M201.51 176.52l0 .01"/>
++      </svg>
++    </div>
+   </div>
+ 
+   <section class="bau" id="bau" aria-labelledby="bau-titel">
+@@ -1311,5 +1394,100 @@
+   });
+ })();
+ </script>
++<script>
++/* ================= Die Münze =================
++   Sie zeichnet sich beim ersten Sichtbarwerden einmal selbst, sobald sie zur Hälfte im Bild ist, wie die Flaschenpost auf den
++   Briefen an Juliet: erst der Rand in zwei Zügen, unten links beginnend, wo die Umschrift beginnt, dann das ₿ in einem Zug mit
++   seinen Balken, dann seine beiden Innenformen; noch während der zweiten kommt die Umschrift Zeichen für Zeichen, wie getippt, in
++   der Reihenfolge des ersten Blocks: unten „The Times 03/Jan/2009“, nach einem Takt Pause oben die Schlagzeile; jedes Zeichen in
++   220 ms sanft, alle 18 ms das nächste; zuletzt die beiden Punkte, zusammen rund 3,5 s (data-ab, data-dauer, data-takt). Danach
++   steht sie still, und das Skript meldet sich ab.
++   Ob sie im Bild ist, steht aus ihrer zwischengespeicherten Lage (gemessen beim Laden, bei einer Größenänderung und wenn die Seite
++   ihre Höhe ändert), beim Scrollen wird nichts gemessen. Ohne Skript, bei reduzierter Bewegung und nach der Zurück- oder Vor-Taste
++   (.zurueck) steht sie gleich ganz da. .da nimmt das Verbergen aus dem Kopf der Seite zurück (html.folge, Stil „Die Münze“), in
++   jedem Fall, auch wenn sie sich nicht zeichnet. */
++(function () {
++  'use strict';
++  const svg = document.getElementById('muenze');
++  if (!svg) return;
++  const huelle = svg.parentNode;
++  const zeichnet = !!(svg.getBoundingClientRect && svg.animate)
++    && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
++    && !document.documentElement.classList.contains('zurueck');
++  if (zeichnet) huelle.classList.add('wartet');
++  huelle.classList.add('da');
++  if (!zeichnet) return;
++  const KURVE = 'cubic-bezier(.45, .05, .35, 1)';
++  let lage = null, bild = 0, gezeichnet = false, uhr = 0, beobachter = null;
++  // Die Umschrift in einzelne Zeichen (tspan), erst jetzt: ohne Skript bleibt sie ein Text
++  function zeichenTeilen(text) {
++    const bahn = text.querySelector('textPath');
++    const zeichen = Array.from(bahn.textContent);
++    bahn.textContent = '';
++    return zeichen.map(z => {
++      const t = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
++      t.textContent = z;
++      bahn.appendChild(t);
++      return t;
++    });
++  }
++  function zeichnen() {
++    gezeichnet = true;
++    abmelden();
++    const laeufe = [];
++    svg.querySelectorAll('[data-ab]').forEach(t => {
++      const ab = +t.getAttribute('data-ab') || 0, dauer = +t.getAttribute('data-dauer') || 400;
++      if (t.classList.contains('umschrift')) {
++        const takt = +t.getAttribute('data-takt') || 18;
++        zeichenTeilen(t).forEach((z, i) => laeufe.push(z.animate([{ fillOpacity: 0 }, { fillOpacity: 1 }], { duration: dauer, delay: ab + i * takt, easing: 'ease-out', fill: 'both' })));
++      } else if (t.classList.contains('punkt')) {
++        laeufe.push(t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dauer, delay: ab, easing: 'ease-out', fill: 'both' }));
++      } else {
++        laeufe.push(t.animate([{ strokeDashoffset: 1.01 }, { strokeDashoffset: 0 }], { duration: dauer, delay: ab, easing: KURVE, fill: 'both' }));
++      }
++    });
++    const fertig = () => {
++      huelle.classList.remove('wartet');
++      laeufe.forEach(a => { try { a.cancel(); } catch (x) { /* schon fertig */ } });
++    };
++    Promise.all(laeufe.map(a => a.finished)).then(fertig, fertig);
++  }
++  function pruefen() {
++    bild = 0;
++    if (gezeichnet || !lage || !lage.hoehe) return;
++    const y = window.scrollY, H = window.innerHeight;
++    const zuSehen = Math.min(lage.oben + lage.hoehe, y + H) - Math.max(lage.oben, y);
++    if (zuSehen >= lage.hoehe * .5) zeichnen();
++  }
++  function messen() {
++    if (gezeichnet) return;
++    const r = svg.getBoundingClientRect();
++    lage = { oben: r.top + window.scrollY, hoehe: r.height };
++    pruefen();
++  }
++  const anstossen = () => { if (!bild && !gezeichnet) bild = requestAnimationFrame(pruefen); };
++  const neuMessen = () => { clearTimeout(uhr); uhr = setTimeout(messen, 120); };
++  // Gezeichnet: nichts mehr messen, alle Zuhörer ab
++  function abmelden() {
++    window.removeEventListener('scroll', anstossen);
++    window.removeEventListener('resize', neuMessen);
++    window.removeEventListener('load', messen);
++    window.removeEventListener('pageshow', messen);
++    clearTimeout(uhr);
++    if (beobachter) beobachter.disconnect();
++  }
++  window.addEventListener('scroll', anstossen, { passive: true });
++  window.addEventListener('resize', neuMessen, { passive: true });
++  window.addEventListener('load', messen);
++  window.addEventListener('pageshow', messen);
++  if (document.fonts && document.fonts.ready) document.fonts.ready.then(messen);
++  if ('ResizeObserver' in window) {
++    let hoehe = -1;
++    beobachter = new ResizeObserver(() => { const h = document.body.scrollHeight; if (h !== hoehe && !gezeichnet) { hoehe = h; requestAnimationFrame(messen); } });
++    beobachter.observe(document.body);
++  }
++  messen();
++})();
++</script>
+ </body>
+ </html>

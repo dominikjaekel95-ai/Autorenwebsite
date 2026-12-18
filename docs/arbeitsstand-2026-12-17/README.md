@@ -45,4 +45,4 @@ Live geht erst etwas, wenn Dominik zugestimmt hat.
 ## Fortsetzen
 1. (erledigt) Designprüfung von Münze und Bücherregal: nachgebessert und abgenommen.
 2. (erledigt) Satoshi weiß gegen schwarz: beide Prüfer für Schwarz, nachgebessert und abgenommen. Endstand in `satoshi-schwarz/index-mit-buecherregal.html`.
-3. Gemeinsamen Vergleich an Dominik; nach seiner Zustimmung in `website-c/` übernehmen, Doku nachziehen, bauen, alle Prüfprogramme laufen lassen, dann live.
+3. (erledigt 18. Dezember) Gemeinsamer Vergleich als privates Artefakt an Dominik, mit den echten Seiten zum Anklicken und acht Fragen mit Empfehlung. Offen: seine Antwort; nach seiner Zustimmung in `website-c/` übernehmen, Doku nachziehen, bauen, alle Prüfprogramme laufen lassen, dann live.

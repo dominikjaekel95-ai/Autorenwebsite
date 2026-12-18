@@ -1,20 +1,30 @@
-# Arbeitsstand 17. Dezember 2026 (nicht live)
+# Arbeitsstand 17. Dezember 2026 (übernommen am 18. Dezember)
 
-Zwischenstand, gesichert vor einer Pause. Nichts davon ist in `website-c/` oder `veroeffentlichung/`;
-die Live-Seite ist unverändert (Vercel baut nur neu, wenn sich `veroeffentlichung/` ändert).
-Live geht erst etwas, wenn Dominik zugestimmt hat.
+**Übernommen am 18. Dezember 2026.** Dominik: „Passt, nimm deine Empfehlungen und mach live.“ Er hat alle acht Empfehlungen
+des Vergleichs angenommen (darunter Schwarz am Ende für *Satoshi*) und den Livegang am 18. Dezember früh ausnahmsweise ohne weitere
+Freigabe erlaubt; dazu wollte er *Satoshi* im Regalbild und das Aufklappen des Bücherregals deutlich langsamer (V99), und der Name
+über einem herausgezogenen Rücken sollte gleich mit behoben werden (V100). Übernommen wurde der abgenommene Endstand (Münze aus
+`muenze/satoshi.html`, Startseite aus `satoshi-schwarz/index-mit-buecherregal.html`), dazu das neue Tempo, Empfehlung 7 (der Zustand
+des Regals steht nicht im Verlauf) und Empfehlung 8 (der Name rückt mit). Die Doku ist nachgezogen: `docs/gestaltung-website-c.md`,
+`website-c/werkzeuge/aenderungsprotokoll.md` (17. und 18. Dezember), `docs/dominik-vorgaben.md` (V96 bis V100), `docs/todo.md`; die
+vorbereitete `satoshi-schwarz/doku.patch` ist darin aufgegangen. Diese Seite bleibt als Protokoll des Wegs dorthin; was unten
+„offen“ oder „vor dem Livegang zu entscheiden“ heißt, ist entschieden oder steht in `docs/todo.md`.
+
+Ursprünglicher Vermerk: Zwischenstand, gesichert vor einer Pause. Nichts davon war in `website-c/` oder `veroeffentlichung/`;
+die Live-Seite war unverändert (Vercel baut nur neu, wenn sich `veroeffentlichung/` ändert).
+Live sollte erst etwas gehen, wenn Dominik zugestimmt hat.
 
 ## 1. Bitcoin-Münze auf der Satoshi-Seite (Entwurf C, „Genesis-Münze“)
 - `muenze/satoshi.html`: nach der Designprüfung nachgebessert und unabhängig **abgenommen** (kein Muss-Befund offen). Patch gegen das Repo: `muenze/gegen-repo.patch`.
 - Neu nach der Prüfung: Die Münze zeichnet sich erst, wenn sie ganz im Bild ist und das Rollen ruht. Wer vorher wegrollt, sieht sie beim Zurückkommen von vorn. Das ₿ beginnt am Stamm.
-- Offene Kleinigkeiten der Abnahme: erst zurücknehmen, wenn nichts mehr zu sehen ist; aria-label mit der Schlagzeile; Doku (3.8, 04, 7.1, 7.3, 9.2, Anhang A/B) wegen der Kapitälchen-Ausnahme.
+- Offene Kleinigkeiten der Abnahme: erst zurücknehmen, wenn nichts mehr zu sehen ist; aria-label mit der Schlagzeile; Doku (3.8, 04, 7.1, 7.3, 9.2, Anhang A/B) wegen der Kapitälchen-Ausnahme. Die Doku ist am 18. Dezember nachgetragen (dazu 3.2, 7.4); die beiden anderen stehen in `docs/todo.md`.
 - Desktop unter den Figuren; unter 75rem am Ende des Buchs, nach „Wie er gemacht ist“ (Platz auf dem Handy: Dominik entscheidet).
 - Bilder: `bilder/muenze-*.png`.
 
 ## 2. Startseite: aufklappbares „Mein digitales Bücherregal“ (Entwurf A, „der Buchrücken“) und Satoshi zeichnet sich selbst (weiß)
 - `startseite/index.html`: nach der Designprüfung nachgebessert und unabhängig **abgenommen**, enthält beides. Patch gegen das Repo: `startseite/gegen-repo.patch`.
 - Neu nach der Prüfung: kein grauer Hof mehr; der Glanz läuft nur dreimal und einmal beim Wiederkommen; Strich an der Überschrift beim Zeigen und Fokus; Doppelklick wirkt wie ein Klick; erster Klick halb so träge; Band fährt am Telefon ruhiger mit; ein durchgehendes Brett; Zeichen etwas kleiner.
-- Vor dem Livegang zu entscheiden: Zustand des Regals im Verlaufseintrag (für die Zurück-Taste) – mit der Datenschutzerklärung („speichert nichts in Ihrem Browser“) vereinbar oder weglassen.
+- Vor dem Livegang zu entscheiden: Zustand des Regals im Verlaufseintrag (für die Zurück-Taste) – mit der Datenschutzerklärung („speichert nichts in Ihrem Browser“) vereinbar oder weglassen. Entschieden am 18. Dezember (Empfehlung 7): weglassen, nach der Zurück-Taste ist das Regal zu.
 - Bilder: `bilder/buecherregal-*.png`, `bilder/satoshi-weiss-vorher-nachher.png`.
 
 ## 3. Variante „Satoshi am Ende schwarz wie die übrigen Rücken“
@@ -45,4 +55,5 @@ Live geht erst etwas, wenn Dominik zugestimmt hat.
 ## Fortsetzen
 1. (erledigt) Designprüfung von Münze und Bücherregal: nachgebessert und abgenommen.
 2. (erledigt) Satoshi weiß gegen schwarz: beide Prüfer für Schwarz, nachgebessert und abgenommen. Endstand in `satoshi-schwarz/index-mit-buecherregal.html`.
-3. (erledigt 18. Dezember) Gemeinsamer Vergleich als privates Artefakt an Dominik, mit den echten Seiten zum Anklicken und acht Fragen mit Empfehlung. Offen: seine Antwort; nach seiner Zustimmung in `website-c/` übernehmen, Doku nachziehen, bauen, alle Prüfprogramme laufen lassen, dann live.
+3. (erledigt 18. Dezember) Gemeinsamer Vergleich als privates Artefakt an Dominik, mit den echten Seiten zum Anklicken und acht Fragen mit Empfehlung. Seine Antwort (18. Dezember): alle Empfehlungen angenommen, Tempo drosseln, live ohne weitere Freigabe.
+4. (18. Dezember) Tempo gedrosselt: je drei Varianten (T1 „ruhig“, T2 „wie die Münze“, T3 „langsam“), zwei Prüfer wählten unabhängig und einig für *Satoshi* und das Aufklappen T2 „wie die Münze“ (*Satoshi* in 3,41 s, steht 3,53 s nach dem Beginn des Regals, dann erst der Globus; Aufklappen erst der Text in rund 3,4 s, dann die Welle in rund 3,5 s, alles steht nach rund 6,4 s). Empfehlungen 7 und 8 eingebaut, in `website-c/` übernommen, beide Ausgaben gebaut, alle Prüfungen ohne Befund, Doku nachgezogen (Änderungsprotokoll, 17. und 18. Dezember, „Geprüft (Livestand)“). Offen: `docs/todo.md`.

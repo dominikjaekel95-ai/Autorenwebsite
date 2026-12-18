@@ -869,3 +869,211 @@ Nach Geminis Durchsicht, mit Dominiks Entscheidungen (Kommentar „Bitte Vorschl
 - Startseite: „lebte vier Jahre in Taiwan“ (vorher „auf Taiwan“), wie auf der Vita.
 - Vita: „über siebzig Länder“ statt „über 70 Länder“; in den Stationen Kaohsiung als Zeitraum „2018 bis 2022“ wie die übrigen
   mehrjährigen Stationen, Text „Kaohsiung, Taiwan, Lektor und freier Autor“.
+
+## 17. und 18. Dezember 2026: Münze auf *Satoshi*, Bücherregal zum Aufklappen, *Satoshi* zeichnet sich im Regalbild, live
+
+Dominik am 17. Dezember: „Auf der Satoshiseite noch eine Bitcoinmünze haben, die sich selbst zeichnet. […] Es muss zum eleganten
+Gesamtdesign passen, bitte darauf achten“; „KAnnst du im digitalen Bücherregal. Nur Satoshi sich selbst zeichnen lassen also den Band
+und den vielelicht weiß machen. (Also hervorheben)“; „Ich würde mein digitals Bücherregal nur zum draufklicken machen …“; zum weißen
+Entwurf: „Vielleicbt trotzdem das Buch schwafz am Ende.“ Am 18. Dezember zum Vergleich mit acht Fragen und Empfehlungen: „Passt, nimm
+deine Empfehlungen und mach live. ABER ... […] Satoshi als Buch kommt zu schnell. UND ... Auch das aufklappen und das eimblenden des
+restlichen Textes der Bibliothek geschieht viel zu schnell.“, zum Namen über dem herausgezogenen Rücken: „das kannst du gerne mitlösen
+in diesem Bau über Nacht“ (alle im Wortlaut in `docs/dominik-vorgaben.md`, V96 bis V100). Live am 18. Dezember früh; Dominik hat
+ausnahmsweise ohne weitere Freigabe zugestimmt.
+
+Weg dahin: je drei Entwürfe für Münze und Bücherregal (gewählt: Münze C „Genesis-Münze“, Bücherregal A „der Buchrücken“), Designprüfung
+durch unabhängige Prüfer (Gestaltung, Bewegung, Technik), Nachbesserung, unabhängige Abnahme ohne Befund „muss“; *Satoshi* weiß gegen
+schwarz von zwei Prüfern beurteilt, beide für Schwarz, nachgebessert und abgenommen; danach der Vergleich für Dominik mit acht Fragen.
+Zwischenstand, Bilder und Prüfprotokolle: `docs/arbeitsstand-2026-12-17/`.
+
+Die acht Empfehlungen, die Dominik angenommen hat („nimm deine Empfehlungen“):
+1. *Satoshi* endet im Regalbild schwarz wie die übrigen eigenen Rücken (nicht weiß).
+2. Die Münze steht auf dem Telefon am Ende des Buchteils, nach „Wie er gemacht ist“.
+3. Die Umschrift der Münze bleibt englisch, die Schlagzeile der Times im Wortlaut des ersten Blocks.
+4. Die Münze bleibt 7½ z groß (214 px).
+5. Die Kapitälchen der Umschrift sind eine eingetragene Ausnahme von 3.8.
+6. Das Bücherregal klappt über ein kleines gezeichnetes Regal auf, nicht über ein Wort oder ein Plus.
+7. Der Zustand des Regals steht nicht im Verlauf: nach der Zurück-Taste ist es zu.
+8. Der Name über einem herausgezogenen Rücken rückt mit, bei allen Rücken.
+
+- **`satoshi.html`, die Münze** (Stil „Die Münze“, `div.muenze` mit `svg#muenze` nach den Figuren, das Skript „Die Münze“ am Ende): eine
+  Strichzeichnung in Tinte wie die Flaschenpost auf den Briefen an Juliet: Randstab aus zwei Kreisen, das ₿ als Kontur mit Serifen (die
+  Vollkorn hat das Zeichen nicht), am Rand die Umschrift „The Times 03/Jan/2009“ und „Chancellor on brink of second bailout for banks“
+  in Kapitälchen, beide Bögen aufrecht lesbar, `textLength` auf dem Bogen. 7½ z breit (214 px), Tablet 203 px, Telefon 7 z (189 px);
+  sichtbar gleiche Stärken (Rand und ₿ 1,3 px, Innenformen 1,1 px, innerer Randstab 1 px). Ab 75 rem in der rechten Spalte 2 z unter den
+  Figuren (die Seite bleibt gleich hoch), schmaler 3 z unter „Wie er gemacht ist“ und 3 z über dem Fuß (270 bis 300 px länger). Sie
+  zeichnet sich einmal, wenn sie ganz im Bild ist (12 px Luft) und das Rollen 180 ms ruht, in rund 3,5 s: Rand, ₿ vom Stamm aus,
+  Innenformen, die Umschrift Zeichen für Zeichen, zuletzt die Punkte. Rollt man sie vor 60 % weg (weniger als ein Fünftel zu sehen),
+  wird alles zurückgenommen. Ohne Skript, bei reduzierter Bewegung, nach Zurück und Vor und im Druck steht sie ganz da; im Kopf der Seite
+  verborgen, bis ihr Skript sie übernimmt, ohne Skript nach 7 s wie die übrige Folge. In beiden Ausgaben. Gestaltung 3.2, 3.8, 04, 7.1,
+  7.3, 7.4, 9.2, Anhang A und B.
+- **`index.html`, Regalbild: *Satoshi* zeichnet sich selbst** (Stil nach `.stueck.eigen`, Skript `STIFT`, `stiftLos`, `stiftEnde`,
+  `regalEinblenden`, `regalBedient`): Er wartet als Papierfläche ohne Kontur aus Schatten; dann zieht sich seine Kontur in Tinte in einem
+  Strich (vier Striche, je so breit wie die Kontur des Rückens, nur `transform: scale`), am Brett beginnend hinauf, über den Kopf, hinab
+  und am Brett zurück. Fehlt nur noch ein Stück am Brett, steigt darin die Tinte vom Brett auf (ein Element mit einer Oberkante von 2 px,
+  nur `transform: translate`) und spart den Titel aus, der in Papier schon dasteht und quer liegt: er erscheint in Leserichtung. Danach
+  fallen die Hilfselemente weg; der Rücken ist pixelgleich der von vorher (`stueck eigen dunkel`). Beide Läufe in der Kurve der
+  Flaschenpost; Zeiten in 7.1 und unten („Tempo“). In der Folge der Startseite erscheint das Regal unter einem Schleier in Papier mit
+  einem Loch über *Satoshi* (im Bild dieselbe Blende wie vorher über die Deckkraft); so zeichnet sich der Strich von Anfang an klar. Der
+  Globus bleibt das Letzte, auch wenn das Regal spät kommt: seit dem Tempo (unten) beginnt er erst, wenn *Satoshi* steht (im abgenommenen
+  Entwurf begann er dann 0,4 s nach dem Regal, und *Satoshi* zeichnete sich so viel schneller, dass er vor dem Ende des Globus stand;
+  `STIFT.abstand` und `STIFT.puffer` sind weggefallen). Wer das Regal bedient (Klick, Tipp, Taste, Fokus darin), sieht ihn im selben
+  Bild fertig, mit Herausziehen und Kontur. Ohne Skript, bei reduzierter Bewegung, bei erzwungenen Farben, nach der Zurück-Taste und bei
+  der Rückkehr aus dem Zurück-Cache steht er gleich ganz da. Nach der Designprüfung vom 18. Dezember: Kante der Tinte 2 px statt 8 px,
+  Tinte früher und kürzer (ab 0,95 s für 0,6 s statt ab 1,05 s für 0,8 s); fertig ist das Regal pixelgleich mit live. Gestaltung 08, 21,
+  6.10, 7.1 bis 7.4, 9.1, Anhang B.
+- **`index.html`, „Mein digitales Bücherregal“ zum Aufklappen** (Stil „Das Bücherregal zum Aufklappen“, `div.gelesen-kopf` mit
+  `button#regal-auf`, die Legende geteilt in `#vorwort-erst` und `#vorwort-mehr`, Skript mit `herausziehen`, `WELLE`, `glaenzen`): beim
+  Aufruf zugeklappt auf allen Breiten, mit der Überschrift, dem Regalzeichen (26 × 19 px, vier Rücken auf einem Brett, der liebste
+  dunkel, der letzte lehnt; Trefferfläche 44 × 44 px) und dem ersten Satz der Legende. Das Zeichen zeichnet sich einmal, wenn es gut im
+  Bild ist, und glänzt danach dreimal (ein Streif in Papier über den dunklen Rücken, 0,75 s; 1,2, 6,4 und 11,6 s nach dem Zeichnen) und
+  einmal beim Wiederkommen nach mindestens 20 s, höchstens alle 30 s. Ein Klick auf Zeichen, Überschrift oder Satz klappt auf: Legende und
+  Band wachsen, die Seite rollt im Takt mit, die Achse zeichnet sich von links, die Rücken stehen in der Folge ihrer Jahre auf wie eine
+  Welle (ein Zuschnitt je Reihe, `clipPath`, kein Bewegen von rund 600 Strichen), das Brett jeder Reihe zieht sich mit, die übrigen Sätze
+  der Legende kommen Wort für Wort. Band und „Die ganze Bibliothek“ sind zugeklappt schon gebaut und vermessen (Höhe 0, `visibility:
+  hidden`), so braucht der erste Klick auf einem langsamen Telefon rund halb so lange. Unter jeder Reihe des Zeitbands ein durchgehendes
+  Brett (2 px, `.zb-brett`, `--brett`); auf dem Telefon steht die Achse 9 px unter den Strichen (vorher 5 px). Zeigen und Fokus: Strich
+  an der Überschrift. Doppelklick wie ein Klick. Mit der Tastatur und bei reduzierter Bewegung steht alles sofort; ohne Skript gilt nichts
+  davon. Nach der Zurück-Taste ist das Regal zu: der Zustand steht nicht im Verlaufseintrag (im abgenommenen Entwurf stand er dort als
+  `history.state`; Empfehlung 7, so bleibt die Datenschutzerklärung wörtlich wahr). Umgesetzt am 18. Dezember: `knopfSetzen` schreibt
+  kein `history.replaceState({ regalOffen })` mehr, das Lesen beim Laden (`zurueckNav && history.state.regalOffen`) ist weg und mit ihm
+  der Parameter `ohneRollen` von `regalOeffnen`, der nur diesem Fall diente; `zurueckNav` bleibt für das Regalzeichen (gleich
+  gezeichnet). Die beiden übrigen `replaceState` gehören zum Anker `#globus`. Auch aus dem Zurück-Cache des Browsers ist das Regal zu
+  (nach der Abnahme des Livestands ergänzt, Stufe „muss“): `pageshow` mit `persisted` ruft `regalSchliessen(true)`, das ohne Bewegung
+  schließt, außer ein Anker führt zum Regal; die Seite speichert nichts. Gestaltung 23, 6.11, 6.20, 7.1, 7.3, 7.4, 8.7, 9.1.
+- **`index.html`, der Name über einem herausgezogenen Rücken** steigt mit ihm (Empfehlung 8, V100), bei allen Rücken des Regalbilds.
+  Vorher blieb er, wo er beim Zeigen stand, und der Kopf des gezogenen Rückens lief rund 10 px in ihn hinein; das war schon live so.
+  Neu ist `rueckenLage(x, mitZug)`: die Lage eines Rückens ohne Zug oder in seiner Endlage nach dem Herausziehen, auch mitten im
+  Übergang (sie zieht die Verschiebung aus der Matrix des `transform` ab und rechnet `--zug` entlang der Neigung `--neig` wieder dazu;
+  ein liegendes Buch gleitet zur Seite). `top` steht wie vorher 2 px über dem Höchsten unter dem Namen, ohne Zug gemessen; die Hebung
+  kommt als `transform: translateY`, mit `transition: transform var(--zug-dauer) ease-out` an `.regal-name`, also in Dauer und Kurve
+  des Rückens. Ein `MutationObserver` auf die Klassen in `#regalbild-flaeche` rechnet bei jedem `ist-offen` nach; der Name hebt sich nur
+  so weit wie nötig (trägt ihn ein höherer Nachbar schon, bleibt er stehen), ein neu erscheinender Name steht sofort. Ausweichfall: schmal
+  steht die Unterschrift über dem Bild mit ¼ z Luft zum Namen; ein angehobener Name „Länder“ käme ihr bei 768, 393 und 360 px um 5 bis
+  6 px zu nahe, darum weicht er dort, solange Länder herausgezogen ist (`.regal-name.weicht`: sofort weg, nach `--zug-dauer` wieder da),
+  wie in der Bibliothek jeder Name beim Herausziehen; die Buchzeile nennt dann das Buch. Dominik hat es so gelassen. `bibliothek.html`
+  ist geprüft und nicht geändert: dort schließt der Name beim Herausziehen schon immer. Gestaltung 14, 6.10, 7.1, 7.3.
+- **Tempo (18. Dezember, V99):** *Satoshi* im Regalbild und das Aufklappen des Bücherregals samt Wort für Wort der Legende laufen deutlich
+  langsamer als im abgenommenen Entwurf, im Tempo der übrigen Bewegungen der Seite; je drei Varianten, zwei Prüfer wählten. Im Entwurf
+  vom 17. Dezember zeichnete sich *Satoshi* in 1,55 s (Strich 1,1 s, Tinte 0,6 s ab 0,95 s); das Aufklappen: Höhe und Rollen 0,72 s, die
+  Welle in „gelesen“ ab 0,26 s über 1,6 s, die Reihen darunter ab rund 0,76 und 1,06 s über je rund 1,35 s, die Wörter der Legende je 0,52 s,
+  22 ms auseinander, „Die ganze Bibliothek“ ab 2,3 s. Die Münze bleibt, wie sie war („Bei der Münze ist es okay“), der Globus bleibt
+  das Letzte der Folge.
+  - **Die Varianten.** *Satoshi*: T1 „ruhig“ (alle Zeiten 1,6-fach, 2,48 s), T2 „wie die Münze“ (2,2-fach, 3,41 s), T3 „langsam“
+    (3-fach, 4,65 s); in allen dreien kommt der Globus erst, wenn *Satoshi* steht. Aufklappen: T1 „ruhig“ (alles 1,6-fach in der
+    bisherigen Folge, Text und Welle ineinander, alles steht nach rund 4,5 s), T2 „wie die Münze“ (erst der Text, dann die Welle, rund
+    6,4 s), T3 „langsam“ (alles 3-fach, rund 8,4 s). Jede Variante gebaut, gemessen und in Bildfolgen nebeneinandergelegt (heute, T1, T2,
+    T3 auf einer Zeitachse).
+  - **Gewählt:** beide Male T2 „wie die Münze“; beide Prüfer unabhängig und einig, ohne Befund „muss“. Grund: Dominik misst das Tempo an
+    der Münze („Bei der Münze ist es okay“, „Das zeichnen der Münze ist doch auch etwas langsamer?“), und T2 trifft ihre Dauer am
+    genauesten; es bewegt sich meist nur eine Sache zugleich (erst *Satoshi*, dann der Globus; erst der Text, dann die Welle). T1 wirkt
+    neben der Münze noch knapp; bei T3 steht der leere Umriss von *Satoshi* 1,5 s da, und der Globus kommt erst 7,8 s nach dem Aufruf; das
+    Aufklappen wirkt in T3 zäh. Gleiche Geschwindigkeit je Strichlänge wäre kein Maß: das ₿ der Münze zieht 270 bis 300 px/s, ihr Rand 740 px/s,
+    *Satoshi* bisher 353 px/s; im Tempo der Münze bekäme sein Strich nur rund 1,3 s, kaum langsamer als vorher. Maß ist darum die
+    Gesamtdauer.
+  - ***Satoshi*, T2:** alle Zeiten 2,2-fach, `STIFT = { strich: 2420, tinteAb: 2090, tinte: 1320 }`: Strich 2,42 s, Tinte ab 2,09 s in
+    1,32 s (so lange wie die Umschrift der Münze), zusammen 3,41 s. Er beginnt bei 10 % der Regalblende und steht 3,53 s nach ihrem
+    Beginn (die Münze braucht 3,55 s). Dann erst beginnt der Globus: `seite.js` bekommt dafür die Folge-Option `einsatz` (der Anteil der
+    Regalblende, zu dem der Globus beginnt, auch nach einem späten Regal); nur `index.html` übergibt sie (`einsatz: stiftAnteil`), ohne
+    sie rechnet `seite.js` wie bisher, `satoshi.html` und *Ursprünge* laufen unverändert. Globus und Einspieler kommen dadurch bei 1440 ×
+    900 rund 2,7 s später (Globus 6,5 bis 7,9 s statt 3,9 bis 5,3 s nach dem Aufruf). Wer während der Folge irgendwo handelt (Zeiger,
+    Taste, Rad, Finger), beendet jetzt auch *Satoshi* (`F.globusSteht.then(stiftEnde)`; vorher taten das nur Griffe ins Regal), sonst
+    erschiene der Globus in 0,25 s, während *Satoshi* sich noch Sekunden zeichnet; ein Wischen auf dem Telefon außerhalb der Folge beendet
+    ihn weiter nicht. Das CSS-Netz für den Globus kommt auf der Startseite nach 10 statt 7 s (`html.folge #globus[data-folge]:not(.da)`),
+    sonst blitzte er bei einem späten Regal auf; fällt `seite.js` ganz aus, steht er dort also erst nach 10 s. Telefon: ab dem Hinrollen
+    Strich 0 bis 2,42 s, Tinte 2,09 bis 3,41 s (vorher fertig nach 1,56 s). Kurzform der Folge 0,7-fach.
+  - **Aufklappen, T2:** `TEMPO = { f: 1.65, ab: 1800, wort: 65 }`, `AUF_DAUER` 1400 (wie Globus und Buch), `AUF_LEGENDE` 1090,
+    `ZU_DAUER` 800, `ZU_BLENDE` 300; die Blenden im Stil im Faktor 1,65 (Legen 693 ms, Ziehen der Regler 2475 ms, Blende 792 ms), die
+    Wörter 0,7 s. `WELLE` beginnt bei 2,23 s und läuft in 2,64 s über die Breite (Spitze rund 375 px/s statt 620). Gemessen ab dem Klick,
+    Desktop 1440 / Telefon 393, am Livebau: erste Antwort nach 23 / 45 ms (das Zeichen zieht heraus, die Höhe wächst, das erste Wort
+    beginnt); Text Wort für Wort 0,02 bis 3,37 s (43 Wörter); Welle 2,27 bis 5,81 s; Telefonband 2,53 bis 5,56 s (601 px); alles steht
+    nach rund 6,4 s, `.baut` endet nach 7,1 s. Zuklappen 0,8 s, gemessen 0,76 bis 0,86 s (vorher 0,16 und 0,42 s); die Überschrift springt
+    dabei höchstens 4 px (Telefon 6 px; vorher 7 und 11 px). Es bleibt eine Überlappung von rund 1,1 s, in der der letzte Satz einblendet,
+    während links die Welle beginnt, so gewollt wie die leicht überlappenden Schritte der Münze. Zwischen dem Ende der Höhe (1,4 s) und
+    Achse und Reglern (1,93 s) steht unter dem Text eine leere Fläche in Bandhöhe, am Telefon rund 0,5 s zu sehen; auch das ist gewollt
+    (erst lesen). Stellschraube, wenn es noch ruhiger lesen soll: `TEMPO.wort` 90 bis 110 und `TEMPO.ab` rund 1000 ms mehr.
+  - Unverändert: das Regalzeichen (1,65 s) und sein Glanz (`GLANZ`), die Münze, der Einflug, Regal- und Globusblende.
+
+Abweichungen von den Regeln, je mit Grund:
+
+1. **Kapitälchen in der Umschrift der Münze** (3.8, 04: „Sonst nirgends“). Die Umschrift ist die Inschrift einer Zeichnung wie auf einer
+   Medaille, kein Etikett, und steht direkt unter den Figurennamen in denselben Kapitälchen; Versalien mit .08 em wären lauter.
+   Dominik hat die Ausnahme angenommen (Empfehlung 5). Gesperrt um .042 em statt .04 em; `textLength` stellt sie ohnehin auf ihren Bogen.
+2. **Eine Bewegung beim Laden, die nicht nur Deckkraft ist** (7.2: „Eingeblendet wird nur über die Deckkraft, ohne Weg und Maßstab“).
+   Dominiks Wunsch ist die Hervorhebung von *Satoshi* durch das Zeichnen. Es bleibt eine Linie und eine Fläche in Tinte, einmal; danach
+   unterscheidet ihn nichts mehr von den übrigen eigenen Rücken.
+3. **Zeichnen, wenn etwas ins Bild kommt** (7.3: „Kein Einblenden beim Scrollen“): *Satoshi* auf Telefon und Tablet (dort liegt das Regal
+   unter dem ersten Bildschirm; zeichnete er sich beim Laden, sähe ihn niemand), die Münze und das Regalzeichen. Je einmal, und erst, wenn
+   man sie wirklich sieht: *Satoshi*, wenn sein Fuß am Brett im Bild und er mindestens halb zu sehen ist, die Münze, wenn sie ganz im
+   Bild ist und das Rollen ruht, das Zeichen ein Viertel über dem unteren Rand. Es kommen nur Striche hinzu, nichts gleitet ein.
+4. **Ein Glanz im Leerlauf** (7.3: „kein Pendeln im Leerlauf“). Dominik: „nur ein leuchtendes ausklappen Symbol“. Begrenzt auf drei Läufe
+   nach dem Zeichnen und einen beim Wiederkommen, nur zugeklappt und im Bild; ohne Farbe (Papier auf Tinte). Der Glanz ohne Ende und der
+   graue Hof des ersten Entwurfs sind nach der Designprüfung weggefallen.
+5. **Wer im Regal handelt, während es noch erscheint, sieht es sofort ganz** (7.2: „Jede Handlung … zeigt alles in 0,25 s“). Die
+   0,25 s der Folge brauchen einen freien Hauptfaden; gleich nach einem Griff rechnet die Seite, und der Schleier stand dann bis zu 0,4 s
+   still, über dem herausgezogenen Kopf von *Satoshi* als graues Band. Jetzt erscheinen Regal, Herausziehen und Kontur im selben Bild wie
+   der Griff. Handlungen außerhalb des Regals bleiben bei 0,25 s.
+6. **Eine Bedienung ohne Wort** (6.20). Das Regalzeichen sagt mit der Überschrift daneben, was es tut; Vorleseprogramme hören
+   „Bücherregal“ mit `aria-expanded`. Ein Wort oder ein Plus stünden lauter (Empfehlung 6).
+7. **Das Bitcoin-Zeichen** (V77 schloss es für die Vignetten des Inhaltsbuchs aus). Die Münze ist Dominiks eigener Wunsch; das ₿ ist
+   gezeichnet, nicht aus einer Schrift.
+8. **Die Folge der Startseite wird länger** (7.2, V83: der Globus bei 70 % der Regalblende, mindestens 0,4 s nach ihr). Seit dem Tempo
+   wartet der Globus, bis *Satoshi* steht; Globus und Einspieler kommen bei 1440 × 900 rund 2,7 s später, das CSS-Netz des Globus nach
+   10 statt 7 s. Grund: Dominik wollte *Satoshi* langsamer (V99), und der Globus soll das Letzte bleiben, ohne dass sich zwei Dinge
+   zugleich bewegen (V97). Das Telefon ist nicht betroffen, dort liegt das Regal nicht in der Folge.
+
+Die weiche Kante der Tinte von 8 px aus dem ersten Entwurf (eine Abweichung von 7.3, „Keine Farbübergänge“) gibt es nicht mehr: 2 px
+sind so viel wie die Kantenglättung.
+
+Geprüft vor der Übernahme (Arbeitsordner außerhalb des Repositorys, Protokolle in `docs/arbeitsstand-2026-12-17/befunde/`): Münze und
+Bücherregal je in beiden Ausgaben gebaut (Bau fehlerfrei); Konsole und CSP leer, beim Bücherregal bei 1440, 1280, 1024, 768, 393, 360,
+320 und 852 × 393, bei der Münze in allen Läufen; bei der Münze kein waagrechter Überlauf von 360 bis 1920 px; reduzierte Bewegung,
+ohne Skript (beim Bücherregal gleiche Höhen wie live), Zurück-Taste, Anker, Größenwechsel, Druck (Münze); zugeklappt ist im Band nichts
+fokussierbar. Die als behoben gemeldeten Befunde der Designprüfung sind in der Abnahme bestätigt (Bücherregal 17, Münze 3), beide
+Abnahmen ohne „muss“; offen blieben Punkte der Stufen „sollte“ und „kann“ (`docs/todo.md`). *Satoshi* schwarz: das fertige Regal pixelgleich mit live (1440, 1280, 768, 393 und 360 px,
+DPR 1 und 2), Konsole und CSP leer, Globus bleibt das Letzte; unabhängig abgenommen.
+
+Übernommen am 18. Dezember: in `website-c/` der abgenommene Endstand (`index.html` mit Bücherregal und *Satoshi* schwarz, `satoshi.html`
+mit der Münze), darauf in dieser Folge die Patches des Tempos für *Satoshi* (`index.html`, `seite.js`), des Tempos für das Aufklappen
+(`index.html`) und der Empfehlungen 7 und 8 (`index.html`), je erst als Probelauf; alle Stücke gingen ohne Konflikt und ohne Unschärfe
+auf, die Reihenfolge ist gleichgültig (gegengeprüft: alle drei Wege ergeben dieselben Dateien). Von den Prüfern gab es keinen Befund
+„muss“. Der Livebau (`python3 website-c/werkzeuge/veroeffentlichen.py`, 42 Dateien, 15 Hashes von Skripten in der CSP) ändert in
+`veroeffentlichung/` fünf Dateien: `index.html` und `satoshi.html`, `seite.js` (nur die Folge-Option `einsatz`, ohne sie rechnet es wie
+bisher), `vercel.json` (nur die Hashes der CSP) und `sitemap.xml` (nur das Datum). Gleich geblieben, Byte für Byte: die beiden Seiten
+der Briefe an Juliet, Vita, Impressum, Datenschutz, 404 und `stil.css`.
+
+Geprüft (Livestand, 18. Dezember; Arbeitsordner außerhalb des Repositorys): Livebau und volle Website (49 Dateien) gebaut, dazu zum
+Vergleich der abgenommene Endstand ohne Tempo und Empfehlungen; alle Prüfserver nach dem Bau gestartet, also mit der neuen CSP.
+1. Konsole, CSP, fremde Anfragen, waagrechtes Rollen bei 1440 × 900 und 393 × 852, das Regal auf- und zugeklappt: im Livebau alle
+   sieben Seiten ohne Befund (nur die absichtlich aufgerufene Adresse `/404-test` meldet 404), in der vollen Website alle 13 Seiten.
+2. *Satoshi* im Regalbild mit dem Prüfprogramm des Tempos, je 14 von 14 Prüfungen in beiden Ausgaben: Endzustand pixelgleich mit dem
+   abgenommenen Stand bei 1440, 1280, 768, 393 und 360 px; reduzierte Bewegung und Zurück-Taste (mit und ohne Zurück-Cache) stehen
+   sofort; ein Klick ins Regal, eine Taste oder ein Klick in den Text mitten im Zeichnen: *Satoshi* steht nach 40 ms, der Globus nach
+   0,44 s; der Globus endet als Letztes bei 1440, 1280 und 1366 px; ohne Skript ist die ganze Startseite pixelgleich.
+3. Folge der Startseite (Sekunden ab dem Aufruf): 1440 × 900, drei Läufe: Regal ab 2,99 bis 3,01, *Satoshi* fertig 6,52 bis 6,55 (3,52
+   bis 3,53 nach dem Beginn des Regals), Globus 6,54 bis 7,96; 1280 × 800: Regal 3,01, *Satoshi* 6,54, Globus 6,56 bis 7,96; vierfach
+   gedrosselte CPU: Regal 4,57 bis 4,72, *Satoshi* 8,04 bis 8,17, Globus bis 9,99. In allen Fällen beginnt der Globus erst, wenn
+   *Satoshi* steht (gedrosselt 0,02 s danach), und endet als Letztes; bis zum CSS-Netz bei 10 s bleiben gedrosselt rund 1,8 s. Zum
+   Vergleich der Stand ohne Tempo: *Satoshi* fertig 4,67, Globus schon 3,86 bis 5,26.
+4. Aufklappen mit dem Prüfprogramm des Zeitbands (Wartezeiten für T2): Umbruch und Satz wie vorher; Tastatur (Eingabe öffnet, Tab läuft
+   durch Band, Regler, früher, später, die Leertaste schließt, danach nichts mehr fokussierbar); reduzierte Bewegung offen nach 60 ms
+   ohne Bewegung und ohne Glanz; ohne Skript, Anker und Seitenhöhe zugeklappt wie vorher; Glanz 3,45, 8,65 und 13,85 s nach dem
+   Hinrollen wie vorher. Endzustand offen und zu pixelgleich mit dem Stand ohne Tempo (Livebau 1440, 1280, 768, 393, 360 px, volle
+   Website 1440 und 393 px; nur der weiterdrehende Globus ragt in den Rahmen und ist dafür verborgen). Zeiten wie oben unter „Tempo“.
+5. Zurück-Taste (Empfehlung 7), mit einem Skript, das `history` und die Speicher beobachtet: geöffnet, geöffnet und ganz nach unten
+   gerollt, zugeklappt, je bei 1440 und 393 px in beiden Ausgaben, alle 12 Fälle ohne Befund: das Regal ist danach zu,
+   `aria-expanded` false, `history.state` null, kein `replaceState` oder `pushState`, kein Zugriff auf `localStorage`,
+   `sessionStorage`, Cookies oder IndexedDB. Gegenprobe am Stand ohne die Empfehlung: dort schreibt die Seite
+   `replaceState({"regalOffen":true})`, und das Regal ist nach der Zurück-Taste offen; die Prüfung erkennt den alten Fall also. Den
+   Zurück-Cache stellt erst das volle Chromium nach (Playwright mit `channel: 'chromium'`, ohne `--disable-back-forward-cache`,
+   `persisted` true): Dort stand das Regal nach Vita und Zurück offen (Befund der Abnahme). Mit dem Handler für `pageshow` ist es zu,
+   je Ausgabe in 16 Fällen (offen, offen und ganz unten, mitten im Auf- und im Zuklappen, zu, wieder auf und zu, reduzierte Bewegung;
+   1440 und 393 px), mit dem Anker `#gelesen` offen wie beim Laden; kein Zugriff auf Verlauf oder Speicher, Konsole leer. Gegenprobe
+   am Stand davor: offen.
+6. Name über dem herausgezogenen Rücken (Empfehlung 8) bei 1440, 1280, 1024, 768, 393 und 360 px, mit Zeigen, Fokus und Tipp über alle
+   13 Rücken: 276 Fälle ohne Befund, Konsole leer; der Name hebt sich bei Bedarf um 12 px, Länder weicht bei 768, 393 und 360 px.
+7. Münze auf *Satoshi* in beiden Ausgaben bei 1440, 1280, 393 und 360 px: vor dem Hinrollen wartet sie, 1,2 s danach laufen 72 bis 74
+   Animationen, am Ende steht sie mit voller Deckkraft, das Zeichnen dauert 3,55 s; am Desktop in der rechten Spalte unter den Figuren
+   (gleiche Flucht), am Telefon das letzte Element des Buchteils.
+8. Byte-Gleichheit wie oben; die Quellen dieser Seiten in `website-c/` sind gleich dem letzten Commit. Datenschutz: In den neuen und
+   entfernten Zeilen steht keiner der gesperrten Begriffe.

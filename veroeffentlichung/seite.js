@@ -274,7 +274,8 @@
       const lm = n ? f0 + n * 60000 / FOLGE.wpm : null;
       let p1 = tm + (kurz ? K.ruhe : FOLGE.ruhe);
       if (!kurz && FOLGE.lesen != null && lm != null && (FOLGE.lesenOhneFlug || (plan && plan.flog))) p1 = Math.max(p1, lm - FOLGE.lesen * (eins.length ? d1 : d2));
-      const p2 = eins.length ? p1 + FOLGE.einsatz * d1 : p1;
+      const es = typeof o.einsatz === 'function' ? o.einsatz() : null;
+      const p2 = eins.length ? p1 + (es != null ? es : FOLGE.einsatz) * d1 : p1;
       planBewegung = p2 + d2 + (kurz ? K.nachGlobus : FOLGE.nachGlobus);
       const netzBei = Math.max(FOLGE.netzMin, p2 + d2 + FOLGE.netzNach);
       clearTimeout(netz);
@@ -285,7 +286,7 @@
         ? warteBis(p1).then(() => Promise.all(eins.map(el => bereit(el)))).then(() => { if (fertig) return; s1 = performance.now(); eins.forEach(el => einblenden(el, d1)); })
         : Promise.resolve();
       return erst
-        .then(() => warteBis(Math.max(p2, s1 + FOLGE.abstand)))
+        .then(() => warteBis(Math.max(p2, s1 + Math.max(FOLGE.abstand, es != null ? es * d1 : 0))))
         .then(() => Promise.all(stufe(2).map(el => bereit(el, kugelDa))))
         .then(() => {
           if (fertig) return null;

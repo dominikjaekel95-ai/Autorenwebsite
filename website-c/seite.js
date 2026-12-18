@@ -49,7 +49,7 @@
      leselinie(elemente, beiSchritt, o)   beim Scrollen: welches Element zuletzt die Leselinie erreicht hat (vor und zurück)
      fortschritt(element, beiWert, o)     beim Scrollen: wie weit ein Element durch das Fenster gewandert ist, 0 bis 1
      imBild(element, { starten, unterbrechen, fortsetzen })   eine Chronik hält an, wenn ihr Globus aus dem Bild ist
-     folge({ text, lesen, kugel, bereit, eigen })   Einblenden in Folge: Text, Nebenbild (data-folge="1"), Globus zuletzt (data-folge="2"),
+     folge({ text, lesen, kugel, bereit, eigen, einsatz })   Einblenden in Folge: Text, Nebenbild (data-folge="1"), Globus zuletzt (data-folge="2"),
                                     an feste Zeitpunkte gebunden (Tempo T2 „gelassen“)
      globusSteht, bewegungFrei      Promise: der Globus ist eingeblendet; ab dann darf ein Einspieler beginnen (wer handelt, für den
                                     ist beides sofort erfüllt; ohne Folge sofort); stille: die Blende des Globus läuft (Zeit für Rechnungen)
@@ -196,7 +196,8 @@
        Nebenbild ab max(TM + ruhe, LM − lesen × Dauer) (lesen null: ohne Lesebindung), in seiner Dauer. Die Lesebindung gilt nur,
        wenn der erste Satz einfliegt (FOLGE.lesenOhneFlug false; Feinjustierung nach den drei Urteilen zum Tempo, 24. Oktober): ohne
        Einflug (Ursprünge; sonst nur, wenn die IM Fell zu spät kommt) beginnt die Folge bei TM + ruhe, also erstes Bild + 1,8 s. Der
-       Globus, wenn das Nebenbild zu FOLGE.einsatz seiner Dauer gelaufen ist (dann ist es zu rund 90 % da). Gibt es im ersten
+       Globus, wenn das Nebenbild zu FOLGE.einsatz seiner Dauer gelaufen ist (dann ist es zu rund 90 % da; die Startseite gibt ihren
+       eigenen Anteil, folge({ einsatz }): dort kommt er erst, wenn Satoshi sich im Regal gezeichnet hat). Gibt es im ersten
        Bildschirm kein Nebenbild (Telefon, Ursprünge), nimmt der Globus dessen Zeitpunkt, auf dem Telefon auch die Dauer des
        Nebenbilds.
        Die Bewegung (Einspieler) beginnt FOLGE.nachGlobus nach dem geplanten Ende des Globus.
@@ -328,11 +329,13 @@
       if (rest > ms) { if (a.updatePlaybackRate) a.updatePlaybackRate(rest / ms); else a.playbackRate = rest / ms; }
     } catch (e) { try { a.finish(); } catch (e2) { /* schon fertig */ } }
   }
-  /* FSeite.folge({ text, lesen, kugel, bereit, eigen }): führt die Folge (oben). text: Promise des Textmoments (FSeite.textmoment);
+  /* FSeite.folge({ text, lesen, kugel, bereit, eigen, einsatz }): führt die Folge (oben). text: Promise des Textmoments (FSeite.textmoment);
      lesen: Wörter des ersten Satzes (Zahl oder (plan) => Zahl; plan.flog: der Satz flog ein); kugel: () => die Globus-Maschine (der
      Globus erscheint erst, wenn sie ihr erstes Bild hat, höchstens 2,5 s; ohne Kugel, mit dem Ersatztext, sofort); bereit: () =>
      true, wenn die Seite den Globus zeigen mag (Ursprünge: erst mit der feinen Karte, V81), sonst nichts; eigen(el, dauer):
-     eigene Animationen für ein Element (Satoshis Buch) oder nichts. Gibt FSeite.globusSteht zurück. Einmal je Seite */
+     eigene Animationen für ein Element (Satoshis Buch) oder nichts; einsatz: () => Anteil der Dauer des Nebenbilds, zu dem der Globus
+     beginnt, auch nach einem späten Nebenbild (Startseite: wenn Satoshi steht), oder null für FOLGE.einsatz. Gibt FSeite.globusSteht
+     zurück. Einmal je Seite */
   let globusStehtJetzt = () => {}, folgeLaeuft = false, stilleJetzt = () => {}, folgePlan = null;
   const globusStehtP = new Promise(r => { globusStehtJetzt = r; });
   const stilleP = new Promise(r => { stilleJetzt = r; });
@@ -431,7 +434,8 @@
       const lm = n ? f0 + n * 60000 / FOLGE.wpm : null;
       let p1 = tm + (kurz ? K.ruhe : FOLGE.ruhe);
       if (!kurz && FOLGE.lesen != null && lm != null && (FOLGE.lesenOhneFlug || (plan && plan.flog))) p1 = Math.max(p1, lm - FOLGE.lesen * (eins.length ? d1 : d2));
-      const p2 = eins.length ? p1 + FOLGE.einsatz * d1 : p1;
+      const es = typeof o.einsatz === 'function' ? o.einsatz() : null;
+      const p2 = eins.length ? p1 + (es != null ? es : FOLGE.einsatz) * d1 : p1;
       planBewegung = p2 + d2 + (kurz ? K.nachGlobus : FOLGE.nachGlobus);
       const netzBei = Math.max(FOLGE.netzMin, p2 + d2 + FOLGE.netzNach);
       clearTimeout(netz);
@@ -442,7 +446,7 @@
         ? warteBis(p1).then(() => Promise.all(eins.map(el => bereit(el)))).then(() => { if (fertig) return; s1 = performance.now(); eins.forEach(el => einblenden(el, d1)); })
         : Promise.resolve();
       return erst
-        .then(() => warteBis(Math.max(p2, s1 + FOLGE.abstand)))
+        .then(() => warteBis(Math.max(p2, s1 + Math.max(FOLGE.abstand, es != null ? es * d1 : 0))))
         .then(() => Promise.all(stufe(2).map(el => bereit(el, kugelDa))))
         .then(() => {
           if (fertig) return null;

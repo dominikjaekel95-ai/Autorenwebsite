@@ -56,6 +56,7 @@ html:not(.js) .einstieg .glied-satz { display: block; }
 .ebenentext .band { padding-left: 1.9em; text-indent: -1.9em; }
 .ebenentext .band-nr { display: inline-block; width: 1.4em; margin-right: .25em; text-align: right; text-indent: 0; font-variant-numeric: lining-nums; }
 html:not(.js) .ebenen, html:not(.js) .globusseite > .globus { display: none; }
+html.folge #globus[data-folge]:not(.da) { animation-delay: 10s; }
 .globusseite > .ebenen, .globusseite > .ebenentext { display: none !important; }
 @media (min-width: 62.0625rem) {
   .globusseite > .regalbild { margin-top: calc(var(--z-zwei) - var(--zh-klein)); }
@@ -77,7 +78,7 @@ html:not(.js) .ebenen, html:not(.js) .globusseite > .globus { display: none; }
     .js .globusseite > .globus { grid-row: 1 / -1; position: sticky; top: min(var(--z-halb), calc(100svh - var(--globus-hoch, var(--globus-block, var(--globus) + var(--tafel-h))) - var(--z-halb))); margin-bottom: calc(var(--z-drei) - var(--z)); }
     .js #schreiben { grid-column: 2; grid-row: 7; padding: var(--z-drei) 0 0; width: var(--neben-globus); }
     .js #gelesen { grid-column: 1 / -1; grid-row: 8 / 12; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; padding: var(--z-drei) 0 0; }
-    .js #gelesen > .titel { grid-column: 2; grid-row: 1; width: var(--neben-globus); }
+    .js #gelesen > .gelesen-kopf { grid-column: 2; grid-row: 1; width: var(--neben-globus); }
     .js #gelesen > .gelesen-vorwort { grid-column: 2; grid-row: 2; width: var(--neben-globus); max-width: none; }
     .js #gelesen > .zeitband { grid-column: 2 / -1; grid-row: 3; margin-right: var(--rand-r); }
     .js #gelesen > .ganze { grid-column: 2 / -1; grid-row: 4; margin-right: var(--rand-r); }
@@ -115,14 +116,24 @@ html:not(.js) .ebenen, html:not(.js) .globusseite > .globus { display: none; }
 .stueck.eigen > span { left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-90deg); }
 .stueck.liegt > span { left: 7px; right: 7px; top: 50%; transform: translateY(-50%); overflow: hidden; text-align: left; }
 .stueck.eigen { background: var(--tinte); color: var(--papier); border-color: var(--papier); }
+.stueck.eigen.dunkel.wartet { background: var(--papier); box-shadow: none; }
+.stueck.wartet > .strich { position: absolute; border: 0 solid transparent; background: var(--tinte); pointer-events: none; }
+.stueck.wartet > .strich.l { left: 0; top: 0; bottom: 0; border-left-width: .75px; transform-origin: 50% 100%; transform: scaleY(0); }
+.stueck.wartet > .strich.o { left: 0; right: 0; top: 0; border-top-width: .75px; transform-origin: 0 50%; transform: scaleX(0); }
+.stueck.wartet > .strich.r { right: 0; top: 0; bottom: 0; border-right-width: .75px; transform-origin: 50% 0; transform: scaleY(0); }
+.stueck.wartet > .strich.u { left: 0; right: 0; bottom: 0; border-bottom-width: .75px; transform-origin: 100% 50%; transform: scaleX(0); }
+.stueck.wartet > .tinte { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 2px); background: linear-gradient(to top, var(--tinte) calc(100% - 2px), transparent); transform: translateY(100%); pointer-events: none; }
+#regalbild.blendet { isolation: isolate; }
+.regal-schleier { position: absolute; inset: 0; z-index: 1; background: var(--papier); pointer-events: none; }
 .stueck:hover, .stueck.ist-gemeint, .stueck.ist-ziel, .stueck.ist-offen { box-shadow: inset 0 0 0 .75px var(--tinte); }
 .stueck.dunkel:hover, .stueck.dunkel.ist-gemeint, .stueck.dunkel.ist-ziel, .stueck.dunkel.ist-offen { box-shadow: inset 0 0 0 .75px var(--tinte), inset 0 0 0 1.75px var(--papier); }
 .stueck:focus-visible { outline: 1.5px solid var(--tinte); outline-offset: 2px; z-index: 1; }
 .stueck.eigen.ist-offen { --hy: var(--zug); }
 .stueck.liegt.ist-offen { --hx: calc(var(--zug) * -1); }
 .brett { height: 4px; background: var(--brett); }
-.regal-name { position: absolute; left: 0; top: 0; width: max-content; max-width: 100%; font-size: var(--g-klein); line-height: var(--zh-klein); background: var(--papier); pointer-events: none; }
+.regal-name { position: absolute; left: 0; top: 0; width: max-content; max-width: 100%; font-size: var(--g-klein); line-height: var(--zh-klein); background: var(--papier); pointer-events: none; transition: transform var(--zug-dauer) ease-out, visibility 0s var(--zug-dauer); }
 .regal-name[hidden] { display: none; }
+.regal-name.weicht { visibility: hidden; transition: transform var(--zug-dauer) ease-out, visibility 0s; }
 html:not(.js) .regalbild { display: none; }
 html.folge #regalbild[data-folge]:not(.da) { pointer-events: none; }
 .gelesen-vorwort { max-width: var(--mass); }
@@ -142,6 +153,7 @@ html.folge #regalbild[data-folge]:not(.da) { pointer-events: none; }
 .zb .jahr { font-family: var(--schrift); font-size: var(--g-klein); fill: var(--tinte); font-variant-numeric: oldstyle-nums tabular-nums; }
 .zb .marke { stroke: var(--tinte); stroke-width: 1.4; }
 .zb-kind rect { fill: var(--zb-kind); }
+.zb .zb-brett { fill: var(--brett); stroke: none; }
 .zb-warte rect { fill: var(--papier); stroke: var(--zb-warte); stroke-width: .65; }
 .zb rect.an, .zb rect.ist-offen { fill: var(--tinte); }
 .zb-warte rect.an, .zb-warte rect.ist-offen { stroke: var(--tinte); }
@@ -176,6 +188,68 @@ html.folge #regalbild[data-folge]:not(.da) { pointer-events: none; }
 .zb-kind, .zb-warte { margin-top: var(--z-viertel); }
 .ganze { margin-top: var(--z-dreiviertel); }
 html:not(.js) .gelesen-vorwort, html:not(.js) .zeitband { display: none; }
+.js #gelesen:not(.offen) .vorwort-mehr { display: none; }
+.js #gelesen:not(.offen) > .zeitband, .js #gelesen:not(.offen) > .ganze { height: 0; margin-top: 0; overflow: hidden; visibility: hidden; }
+html:not(.js) .regal-auf { display: none; }
+.js #gelesen:not(.offen) .gelesen-kopf > .titel, .js #gelesen:not(.offen) .vorwort-erst { cursor: pointer; }
+.vorwort-erst { hyphens: manual; -webkit-hyphens: manual; }
+.js #gelesen:not(.offen) .gelesen-vorwort { text-wrap: wrap; }
+.gelesen-kopf.gemeint > .titel, .gelesen-kopf.fokus > .titel {
+  text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .12em;
+  text-decoration-color: currentColor; text-decoration-skip-ink: auto;
+}
+.gelesen-kopf { font-size: var(--g-ueber); line-height: var(--zh-ueber); margin-bottom: var(--z-halb); text-wrap: balance; white-space: nowrap; }
+.gelesen-kopf > .titel { display: inline; margin: 0; white-space: normal; }
+.regal-auf {
+  appearance: none; -webkit-appearance: none; position: relative; display: inline-flex; vertical-align: baseline;
+  width: 26px; height: 19px; margin: 0 0 0 .25em; padding: 0; border: 0; border-radius: 0; background: none;
+  color: var(--tinte); font: inherit; line-height: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.regal-auf::before { content: ""; position: absolute; inset: -12.5px -13px -12.5px -5px; }
+.regal-auf:focus { outline: none; }
+.regal-auf:focus-visible { outline: 1.5px solid var(--tinte); outline-offset: 3px; }
+.regal-auf .rz { display: block; overflow: visible; }
+.rz-brett { fill: var(--brett); }
+.rz-a, .rz-c, .rz-d { fill: var(--papier); stroke: var(--tinte); stroke-width: .75; vector-effect: non-scaling-stroke; }
+.rz-b { fill: var(--tinte); stroke: var(--papier); stroke-width: .75; vector-effect: non-scaling-stroke; }
+.rz-r { transform-box: fill-box; transform-origin: 50% 100%; }
+.rz-d { transform-box: view-box; transform-origin: 20.46px 21px; transform: rotate(-13deg); }
+.rz-brett { transform-box: fill-box; transform-origin: 0 50%; }
+.rz-zug { transition: transform var(--zug-dauer) ease-out; }
+.regal-auf.gezeichnet .rz-zug { transform: translateY(-2px); }
+#gelesen.offen .regal-auf .rz-zug { transform: translateY(-5px); }
+#gelesen.offen .regal-auf .rz-brett { fill: var(--tinte); }
+@media (hover: hover) {
+  .regal-auf:hover .rz-a, .regal-auf:hover .rz-c, .regal-auf:hover .rz-d { stroke-width: 1.5; }
+}
+.gelesen-kopf.gemeint .rz-a, .gelesen-kopf.gemeint .rz-c, .gelesen-kopf.gemeint .rz-d { stroke-width: 1.5; }
+.rz-glanz-rand { stop-color: var(--papier); stop-opacity: 0; }
+.rz-glanz-mitte { stop-color: var(--papier); stop-opacity: .85; }
+.rz-glanz { transform: translateY(19px); }
+.regal-auf.zeichnet .rz-brett { animation: rz-brett 480ms cubic-bezier(.4, 0, .2, 1) both; }
+.regal-auf.zeichnet .rz-r { animation: rz-auf 440ms cubic-bezier(.2, .8, .25, 1) both; }
+.regal-auf.zeichnet .rz-a { animation-delay: 300ms; }
+.regal-auf.zeichnet .rz-b { animation-delay: 420ms; }
+.regal-auf.zeichnet .rz-c { animation-delay: 540ms; }
+.regal-auf.zeichnet .rz-d { animation: rz-lehnen 900ms cubic-bezier(.3, .7, .3, 1) 640ms both; }
+.regal-auf.wartet .rz-brett { transform: scaleX(0); }
+.regal-auf.wartet .rz-r { transform: scaleY(0); }
+.regal-auf.wartet .rz-d { transform: scaleY(0); }
+@keyframes rz-brett { from { transform: scaleX(0); } }
+@keyframes rz-auf { from { transform: scaleY(0); } }
+@keyframes rz-lehnen { 0% { transform: rotate(0deg) scaleY(0); } 45% { transform: rotate(0deg) scaleY(1); } 100% { transform: rotate(-13deg); } }
+.zeitband.baut .zb rect.quer { animation: zb-legen 693ms cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(var(--t, 0) * 1ms); }
+.zeitband.baut .regler-spur { animation: zb-ziehen 2475ms cubic-bezier(.45, .05, .35, 1) both; animation-delay: calc(var(--t, 0) * 1ms); }
+.zeitband.baut .regler-knopf, .zeitband.baut .zb-schritte, .zeitband.baut .bandname, .zeitband.baut .bandzeile { animation: zb-da 792ms ease-out both; animation-delay: calc(var(--t, 0) * 1ms); }
+#gelesen.baut .vorwort-mehr .vw { animation: zb-da 700ms ease-out both; animation-delay: calc(var(--t, 0) * 1ms); }
+#gelesen.baut > .ganze { animation: zb-da 792ms ease-out both; animation-delay: calc(var(--t, 0) * 1ms); }
+@keyframes zb-da { from { opacity: 0; } }
+@keyframes zb-legen { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes zb-ziehen { from { clip-path: inset(-40px calc(100% + 40px) -40px -40px); } to { clip-path: inset(-40px -40px -40px -40px); } }
+#gelesen.klappt > .gelesen-vorwort, #gelesen.klappt > .zeitband, #gelesen.klappt > .ganze { overflow-x: visible; overflow-y: clip; }
+@supports not (overflow: clip) {
+  #gelesen.klappt > .gelesen-vorwort, #gelesen.klappt > .zeitband, #gelesen.klappt > .ganze { overflow: hidden; }
+}
 @media (max-width: 62rem) {
   .einstieg { --einstieg-zh: calc(var(--z) * 1.25); min-height: calc(var(--einstieg-zh) * 3); }
   .globusseite > .ebenentext { order: 1; margin-top: var(--z); }
@@ -421,8 +495,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
 </section>
 
 <section class="abschnitt" id="gelesen" aria-labelledby="gelesen-titel">
-  <h2 class="titel" id="gelesen-titel">Mein digitales Bücherregal</h2>
-  <p class="gelesen-vorwort">Von Gilgamesch bis Labatut, geordnet nach dem Jahr, in dem ein Buch zuerst erschien. Jeder Strich ist so breit wie der Rücken des Buchs. Dunkel stehen die liebsten, halb so hoch, was ich nicht zu Ende gelesen habe. Ein kleiner Strich darüber zeigt, dass ich ein Buch wieder gelesen habe. Quer darauf liegt, was ich gerade lese.</p>
+  <div class="gelesen-kopf"><h2 class="titel" id="gelesen-titel">Mein digitales Bücherregal</h2><button type="button" class="regal-auf" id="regal-auf" aria-expanded="false" aria-controls="vorwort-mehr zeitband" aria-label="Bücherregal"><svg class="rz" viewBox="0 0 29 21" width="26" height="19" aria-hidden="true" focusable="false"><defs><linearGradient id="rz-glanz-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="rz-glanz-rand"/><stop offset=".5" class="rz-glanz-mitte"/><stop offset="1" class="rz-glanz-rand"/></linearGradient><clipPath id="rz-b-form"><rect x="8" y="2" width="5" height="19"/></clipPath></defs><rect class="rz-brett" x=".5" y="21" width="28" height="2"/><rect class="rz-r rz-a" x="3.5" y="4.5" width="4.5" height="16.5"/><g class="rz-zug"><rect class="rz-r rz-b" x="8" y="2" width="5" height="19"/><g clip-path="url(#rz-b-form)"><rect class="rz-glanz" x="8" y="2" width="5" height="7" fill="url(#rz-glanz-verlauf)"/></g></g><rect class="rz-r rz-c" x="13" y="6" width="4" height="15"/><rect class="rz-d" x="20.46" y="4" width="4" height="17"/></svg></button></div>
+  <p class="gelesen-vorwort" id="gelesen-vorwort"><span class="vorwort-erst" id="vorwort-erst">Von Gilgamesch bis Labatut, geordnet nach dem Jahr, in dem ein Buch zuerst&nbsp;erschien.</span><span class="vorwort-mehr" id="vorwort-mehr"> Jeder Strich ist so breit wie der Rücken des Buchs. Dunkel stehen die liebsten, halb so hoch, was ich nicht zu Ende gelesen habe. Ein kleiner Strich darüber zeigt, dass ich ein Buch wieder gelesen habe. Quer darauf liegt, was ich gerade lese.</span></p>
   <div class="zeitband" id="zeitband">
     <div class="zeitband-roll" id="zeitband-roll">
       <div id="zb-haupt-ort"></div>
@@ -709,7 +783,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     g.auswahl(land.iso);
     reisenZuletzt = null; reisenTafel();
   });
-  F.folge({ text: F.textmoment($('#einstieg')), lesen: () => F.woerter($('#einstieg .einstieg-vorlesen') || $('#einstieg')), kugel: () => g });
+  const einsatz = () => { const b = satoshiRuecken(); return stift.fertig || (b && !imBild(b.getBoundingClientRect())) ? null : stiftAnteil(); };
+  F.folge({ text: F.textmoment($('#einstieg')), lesen: () => F.woerter($('#einstieg .einstieg-vorlesen') || $('#einstieg')), kugel: () => g, eigen: (el, dauer) => el.id === 'regalbild' ? regalEinblenden(el, dauer) : null, einsatz });
   A.leben.einspielen();
   tafelHoehe();
   F.schriften(2500).then(() => { tafelHoehe(); if (g) { blickBerechnen(); g.zeichnen(); } namenNeu(); });
@@ -746,6 +821,117 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     });
   }
   const staerkePx = b => 18 + .03 * (b.p || 250);
+  const STIFT = { strich: 2420, tinteAb: 2090, tinte: 1320, ab: .1, blende: 1200, kurve: 'cubic-bezier(.45, .05, .35, 1)' };
+  const stiftAnteil = () => STIFT.ab + (STIFT.tinteAb + STIFT.tinte) / STIFT.blende;
+  const stift = { fertig: ruhig || document.documentElement.classList.contains('zurueck') || typeof Element.prototype.animate !== 'function' || !!(window.matchMedia && matchMedia('(forced-colors: active)').matches), t0: null, vor: 0, f: 1, gerollt: false, laeufe: [], bild: 0, uhr: 0 };
+  const stiftDauer = () => stift.vor + (STIFT.tinteAb + STIFT.tinte) * stift.f;
+  const satoshiRuecken = () => $('.stueck[data-werk="satoshi"]', regalFlaeche);
+  const STRICHE = '<i class="strich l"></i><i class="strich o"></i><i class="strich r"></i><i class="strich u"></i><i class="tinte"></i>';
+  function stiftLaufen() {
+    stift.laeufe.forEach(a => { try { a.cancel(); } catch (x) {  } });
+    stift.laeufe = [];
+    const b = satoshiRuecken();
+    if (!b) return;
+    const w = b.offsetWidth, h = b.offsetHeight, u = 2 * (w + h) || 1;
+    const zug = { duration: STIFT.strich * stift.f, delay: stift.vor, easing: STIFT.kurve, fill: 'both' };
+    const kante = (k, achse, von, bis) => {
+      const el = $('.strich.' + k, b), t = v => ({ transform: `scale${achse}(${v})` });
+      return el && el.animate([{ ...t(0), offset: 0 }, { ...t(0), offset: von }, { ...t(1), offset: bis }, { ...t(1), offset: 1 }], zug);
+    };
+    const striche = [kante('l', 'Y', 0, h / u), kante('o', 'X', h / u, (h + w) / u), kante('r', 'Y', (h + w) / u, (2 * h + w) / u), kante('u', 'X', (2 * h + w) / u, 1)].filter(Boolean);
+    Promise.all(striche.map(a => a.finished)).then(() => striche.forEach(a => { if (a.effect.target) a.effect.target.style.transform = 'none'; a.cancel(); }), () => {});
+    const laeufe = striche.slice();
+    const tinte = $('.tinte', b);
+    if (tinte) laeufe.push(tinte.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: STIFT.tinte * stift.f, delay: stift.vor + STIFT.tinteAb * stift.f, easing: STIFT.kurve, fill: 'both' }));
+    stift.laeufe = laeufe.filter(Boolean);
+    stift.laeufe.forEach(a => { a.startTime = stift.t0; });
+    const diese = stift.laeufe;
+    Promise.all(diese.map(a => a.finished)).then(() => { if (diese === stift.laeufe) stiftEnde(); }, () => {});
+  }
+  function stiftLos(vor, f, ab) {
+    if (stift.fertig || stift.t0 != null) return;
+    stiftAbmelden();
+    stift.t0 = ab != null ? ab : performance.now();
+    stift.vor = vor || 0;
+    stift.f = f || 1;
+    stiftLaufen();
+    stift.uhr = setTimeout(stiftEnde, stiftDauer() + 1000);
+  }
+  function stiftEnde() {
+    if (stift.fertig) return;
+    stift.fertig = true;
+    stiftAbmelden();
+    clearTimeout(stift.uhr);
+    const b = satoshiRuecken(), laeufe = stift.laeufe;
+    stift.laeufe = [];
+    if (b) { b.classList.remove('wartet'); $$('.strich, .tinte', b).forEach(x => x.remove()); }
+    laeufe.forEach(a => { try { a.cancel(); } catch (x) {  } });
+  }
+  function stiftNeu() {
+    schleierLoch();
+    if (stift.fertig) return;
+    if (stift.t0 == null) stiftPruefen();
+    else stiftLaufen();
+  }
+  const imBild = r => r.height > 0 && Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0) > 0;
+  function stiftPruefen() {
+    stift.bild = 0;
+    if (stift.fertig || stift.t0 != null || document.hidden) return;
+    if (document.documentElement.classList.contains('folge') && !$('#regalbild').classList.contains('da')) return;
+    const b = satoshiRuecken();
+    if (!b) return;
+    const r = b.getBoundingClientRect(), H = window.innerHeight;
+    if (imBild(r) && (!stift.gerollt || (r.bottom <= H + 1 && Math.min(r.bottom, H) - Math.max(r.top, 0) >= r.height * .5))) stiftLos(0, 1);
+  }
+  function regalEinblenden(el, dauer) {
+    if (!el.animate || stift.fertig) return null;
+    const jetzt = performance.now();
+    const schleier = document.createElement('div');
+    schleier.className = 'regal-schleier';
+    schleier.setAttribute('aria-hidden', 'true');
+    el.classList.add('blendet');
+    el.appendChild(schleier);
+    schleierLoch();
+    const a = schleier.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dauer, easing: 'cubic-bezier(.4, 0, .3, 1)', fill: 'forwards' });
+    const weg = () => { schleier.remove(); el.classList.remove('blendet'); };
+    a.finished.then(weg, weg);
+    const b = satoshiRuecken();
+    if (b && !document.hidden && imBild(b.getBoundingClientRect())) {
+      stiftLos(STIFT.ab * dauer, Math.min(1, dauer / STIFT.blende), jetzt);
+      F.globusSteht.then(stiftEnde);
+    }
+    return [a];
+  }
+  function schleierLoch() {
+    const schleier = $('#regalbild .regal-schleier'), b = satoshiRuecken();
+    if (!schleier) return;
+    if (!b) { schleier.style.clipPath = ''; return; }
+    const s = schleier.getBoundingClientRect(), r = b.getBoundingClientRect(), z = n => n.toFixed(2);
+    const l = z(r.left - s.left - 1.5), o = z(r.top - s.top - 1.5), re = z(r.right - s.left + 1.5), u = z(r.bottom - s.top);
+    schleier.style.clipPath = `path(evenodd, 'M0 0H${z(s.width)}V${z(s.height)}H0Z M${l} ${o}H${re}V${u}H${l}Z')`;
+  }
+  function regalBedient() {
+    stiftEnde();
+    const schleier = $('#regalbild .regal-schleier'), a = schleier && schleier.getAnimations()[0];
+    if (a) a.finish();
+  }
+  const stiftAnstossen = () => { if (!stift.bild) stift.bild = requestAnimationFrame(stiftPruefen); };
+  const stiftRollen = () => { if (window.scrollY > 0) stift.gerollt = true; stiftAnstossen(); };
+  const stiftBeobachter = !stift.fertig && 'MutationObserver' in window ? new MutationObserver(stiftAnstossen) : null;
+  function stiftAbmelden() {
+    window.removeEventListener('scroll', stiftRollen);
+    window.removeEventListener('resize', stiftAnstossen);
+    document.removeEventListener('visibilitychange', stiftAnstossen);
+    if (stiftBeobachter) stiftBeobachter.disconnect();
+  }
+  if (!stift.fertig) {
+    window.addEventListener('scroll', stiftRollen, { passive: true });
+    window.addEventListener('resize', stiftAnstossen, { passive: true });
+    document.addEventListener('visibilitychange', stiftAnstossen);
+    if (stiftBeobachter) stiftBeobachter.observe($('#regalbild'), { attributes: true, attributeFilter: ['class'] });
+    ['click', 'keydown', 'focusin'].forEach(t => regalFlaeche.addEventListener(t, regalBedient));
+    window.addEventListener('pagehide', stiftEnde);
+  }
   function regalZeichnen() {
     const platz = regalFlaeche.parentElement.clientWidth;
     if (!platz) return;
@@ -797,8 +983,9 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     const schriftEigen = Math.min(13, m * 12.5), schriftLiegend = allein ? Math.max(9.5, Math.min(13, m * 11.5)) : Math.min(13, ms * 11.5);
     let html = '';
     EIGEN.forEach(e => {
+      const wartet = e.id === 'satoshi' && !stift.fertig;
       const text = schriftEigen >= 9 ? `<span style="font-size:${schriftEigen.toFixed(1)}px">${esc(e.t)}</span>` : '';
-      html += `<button type="button" class="stueck eigen dunkel" data-werk="${e.id}" aria-label="${esc(e.t)}" style="left:${(e.x * m - e.schub).toFixed(2)}px;width:${px(e.d)};height:${px(e.h)}${e.neigt ? `;--neig:${e.lehnt}deg` : ''}">${text}</button>`;
+      html += `<button type="button" class="stueck eigen dunkel${wartet ? ' wartet' : ''}" data-werk="${e.id}" aria-label="${esc(e.t)}" style="left:${(e.x * m - e.schub).toFixed(2)}px;width:${px(e.d)};height:${px(e.h)}${e.neigt ? `;--neig:${e.lehnt}deg` : ''}">${wartet ? STRICHE : ''}${text}</button>`;
     });
     let oben = 222 * m;
     gs.forEach((st, k) => st.forEach(g => {
@@ -818,23 +1005,57 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     });
     rovingSetzen();
     zielZeigen();
+    stiftNeu();
   }
   const regalSatz = b => b.dataset.werk ? F.werkSatz(b.dataset.werk) : F.buch.satz(BUECHER[+b.dataset.buch]);
+  function rueckenLage(x, mitZug) {
+    const q = x.getBoundingClientRect(), t = getComputedStyle(x).transform;
+    const m = t && t !== 'none' ? new DOMMatrixReadOnly(t) : { e: 0, f: 0 };
+    let dx = -m.e, dy = -m.f;
+    if (mitZug && x.classList.contains('ist-offen')) {
+      const z = parseFloat(getComputedStyle(regalFlaeche).getPropertyValue('--zug')) || 0;
+      const w = (parseFloat(x.style.getPropertyValue('--neig')) || 0) * Math.PI / 180;
+      if (x.classList.contains('liegt')) dx -= z; else { dx -= z * Math.sin(w); dy += z * Math.cos(w); }
+    }
+    return { top: q.top + dy, left: q.left + dx, right: q.right + dx };
+  }
+  let regalNameAn = null, regalNameOben = 0;
   function regalNameZeigen(b) {
+    regalNameAn = b;
     if (!b) { regalName.hidden = true; return; }
     const buch = b.dataset.buch != null ? BUECHER[+b.dataset.buch] : null;
     regalName.innerHTML = buch ? `${esc(buch.nn || buch.autor)}, <i>${esc(F.buch.titelKurz(buch.t))}</i>` : werkName(b.dataset.werk);
     regalName.hidden = false;
-    const stapel = buch ? $$('.stueck.liegt', regalFlaeche).filter(x => x.dataset.stapel === b.dataset.stapel) : [b];
-    const oben = Math.min(...stapel.map(x => x.getBoundingClientRect().top));
-    const r = b.getBoundingClientRect(), o = regalName.offsetParent.getBoundingClientRect();
+    const o = regalName.offsetParent.getBoundingClientRect();
     const breite = regalName.offsetWidth, platz = regalName.offsetParent.clientWidth;
-    const links = Math.max(0, Math.min(platz - breite, r.left - o.left));
-    const unter = $$('.stueck', regalFlaeche).map(x => x.getBoundingClientRect()).filter(q => q.right > o.left + links && q.left < o.left + links + breite);
-    const hoechst = Math.min(oben, ...unter.map(q => q.top));
+    const links = Math.max(0, Math.min(platz - breite, rueckenLage(b, true).left - o.left));
     regalName.style.left = links + 'px';
-    regalName.style.top = Math.round(hoechst - o.top - regalName.offsetHeight - 2) + 'px';
+    regalNameOben = regalNameHoehe(false);
+    regalName.style.top = regalNameOben + 'px';
+    regalNameHeben(true);
   }
+  function regalNameHoehe(mitZug) {
+    const b = regalNameAn, buch = b.dataset.buch != null;
+    const o = regalName.offsetParent.getBoundingClientRect(), links = o.left + (parseFloat(regalName.style.left) || 0), breite = regalName.offsetWidth;
+    const lagen = $$('.stueck', regalFlaeche).map(x => Object.assign(rueckenLage(x, mitZug), { x }));
+    const oben = Math.min(...lagen.filter(q => buch ? q.x.classList.contains('liegt') && q.x.dataset.stapel === b.dataset.stapel : q.x === b).map(q => q.top));
+    const unter = lagen.filter(q => q.right > links && q.left < links + breite);
+    const hoechst = Math.min(oben, ...unter.map(q => q.top));
+    return Math.round(hoechst - o.top - regalName.offsetHeight - 2);
+  }
+  function regalNameHeben(sofort) {
+    if (!regalNameAn || regalName.hidden || !regalNameAn.isConnected) return;
+    let d = regalNameHoehe(true) - regalNameOben;
+    const u = $('.regal-unterschrift', regalName.parentElement), o = regalName.offsetParent.getBoundingClientRect();
+    const ub = u ? u.getBoundingClientRect().bottom : null;
+    const weicht = d < 0 && ub !== null && ub <= regalFlaeche.getBoundingClientRect().top && o.top + regalNameOben + d < ub + F.masz('--z-viertel') - .5;
+    if (weicht) d = 0;
+    if (sofort) regalName.style.transition = 'none';
+    regalName.style.transform = d ? `translateY(${d}px)` : '';
+    regalName.classList.toggle('weicht', weicht);
+    if (sofort) { void regalName.offsetWidth; regalName.style.transition = ''; }
+  }
+  new MutationObserver(() => regalNameHeben(false)).observe(regalFlaeche, { subtree: true, attributes: true, attributeFilter: ['class'] });
   function zeileReservieren(el, saetze, breite) {
     if (!el || !el.parentNode) return;
     const probe = el.cloneNode(false);
@@ -981,6 +1202,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     const schmal = bandSchmal();
     const verfuegbar = roll.clientWidth - (schmal ? 2 * (parseFloat(getComputedStyle(roll).paddingLeft) || 0) : 0);
     if (verfuegbar <= 0) return;
+    ZB.veraltet = false; ZB.gemessen = roll.clientWidth;
+    if (document.querySelector('#zeitband.baut')) aufbauFertig();
     bzBand.schliessen();
     const sy = schmal ? 0.4 : Math.max(0.36, Math.min(0.5, verfuegbar / 2300));
     let minL = schmal ? 0.45 : 0.5;
@@ -1104,7 +1327,7 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
       sQuer += `<rect class="quer" id="${id}" role="option" aria-label="${label(l.b)}" ${rect(l.x + .4, y + .4, l.len - .8, l.dick - .8)}/>`;
     });
     const gk = F.masz('--g-klein') || 15;
-    const yL = y0 + 5, yT = yL + Math.round(gk * 1.1);
+    const yL = y0 + (schmal ? 9 : 5), yT = yL + Math.round(gk * 1.1);
     const fontJ = `${gk}px "Vollkorn"`;
     let sLeiste = '';
     const linie = (x1, x2, y1, y2) => `<line class="haar" x1="${x1.toFixed(1)}" x2="${x2.toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y2.toFixed(1)}"/>`;
@@ -1130,7 +1353,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
       sLeiste += linie(m.x, m.x, yL, yL + 3.5);
       sJahre += `<text class="jahr" x="${m.tx.toFixed(1)}" y="${yT}" text-anchor="${m.anker}">${esc(m.text)}</text>`;
     });
-    const Hh = schmal ? yT + Math.ceil(gk * .35) : y0 + 1;
+    const BRETT = 2;
+    const Hh = schmal ? yT + Math.ceil(gk * .35) : y0 + BRETT;
     kind.forEach(p => { p.h = hoehe(p.b, .55); });
     warte.forEach(p => { p.h = hoehe(p.b, .42); });
     const kH = Math.ceil(maxH * .55) + 2, wH = Math.ceil(maxH * .42) + 2;
@@ -1149,11 +1373,16 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
       reihen[k].forEach(o => { o.mitte = o.x + o.w / 2; });
       reihen[k].sort((a, b) => a.mitte - b.mitte).forEach((o, i) => { o.reihe = k; o.ri = i; });
     });
+    const brett = (x0, x1, y) => x1 - x0 < 1 ? '' : `<rect class="zb-brett" x="${x0.toFixed(2)}" y="${y.toFixed(2)}" width="${(x1 - x0).toFixed(2)}" height="${BRETT}"/>`;
+    const sBrett = brett(Math.max(0, pos[0].x - 3), Math.min(W, A2.buecherEnde + 3), y0);
+    const brettUnter = (liste, y) => liste.length ? brett(Math.max(0, Math.min(...liste.map(p => p.x)) - 3), Math.min(W, Math.max(...liste.map(p => p.x + p.w)) + 3), y) : '';
+    const bretter = inhalt => `<g class="zb-bretter" aria-hidden="true">${inhalt}</g>`;
     const svg = (id, cls, h, inhalt, name) => `<svg id="${id}" class="zb ${cls}" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}" tabindex="0" role="listbox" aria-label="${name}">${inhalt}</svg>`;
-    const achse = schmal ? `<g aria-hidden="true">${sLeiste}${sJahre}</g><line class="marke" id="zb-marke" x1="0" x2="0" y1="${y0 + 1}" y2="${y0 + 11}" visibility="hidden"/>` : '';
-    $('#zb-haupt-ort').innerHTML = svg('zb-haupt', 'zb-hauptband', Hh, `<g>${sHaupt}</g><g>${sQuer}</g>${achse}`, 'Gelesen, nach dem Jahr des ersten Erscheinens. Pfeiltasten wählen ein Buch, Eingabe zeigt seine Angaben.');
-    $('#zb-kind-ort').innerHTML = svg('zb-kind', 'zb-kind', kH, sKind, 'Die wichtigsten Bücher aus Kindheit und Jugend');
-    $('#zb-warte-ort').innerHTML = svg('zb-warte', 'zb-warte', wH, sWarte, 'Was noch wartet');
+    const achse = schmal ? `<g class="zb-achse" aria-hidden="true">${sLeiste}${sJahre}</g><line class="marke" id="zb-marke" x1="0" x2="0" y1="${yL - 4}" y2="${yL + 6}" visibility="hidden"/>` : '';
+    $('#zb-haupt-ort').innerHTML = svg('zb-haupt', 'zb-hauptband', Hh, `${bretter(sBrett)}<g class="zb-reihe">${sHaupt}</g><g>${sQuer}</g>${achse}`, 'Gelesen, nach dem Jahr des ersten Erscheinens. Pfeiltasten wählen ein Buch, Eingabe zeigt seine Angaben.');
+    $('#zb-kind-ort').innerHTML = svg('zb-kind', 'zb-kind', kH + BRETT, `${bretter(brettUnter(kind, kH))}<g class="zb-reihe">${sKind}</g>`, 'Die wichtigsten Bücher aus Kindheit und Jugend');
+    $('#zb-warte-ort').innerHTML = svg('zb-warte', 'zb-warte', wH + BRETT, `${bretter(brettUnter(warte, wH))}<g class="zb-reihe">${sWarte}</g>`, 'Was noch wartet');
+    [['zb-haupt', schmal ? 0 : BRETT - 1], ['zb-kind', BRETT], ['zb-warte', BRETT]].forEach(([id, d]) => { document.getElementById(id).style.marginBottom = d ? -d + 'px' : ''; });
     Object.assign(ZB, { items, folgen, aktiv: null, breite: W, schmal, y0, offen: null, reihen, marken, anAchse, gk, fontJ, brueche: A2.brueche, achse: [pos[0].x, A2.buecherEnde] });
     bandzeile.style.width = W + 'px';
     bandzeile.classList.remove('zeigt');
@@ -1238,7 +1467,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     einpassen(zeileRuheEl, o);
   }
   if (zeileRuheEl) zeileRuheEl.addEventListener('click', () => { if (bandzeile.classList.contains('ruht')) waehlen(ruheBuch()); });
-  const nachSchriften = () => { if (ZB.items.length) bandzeileReservieren(); ruheSetzen(); };
+  const nachSchriften = () => { if (ZB.items.length) bandzeileReservieren(); ruheSetzen(); regalNachSchrift(); };
+  function regalOffen() { const a = document.getElementById('gelesen'); return !a || a.classList.contains('offen'); }
   if (document.fonts) {
     document.fonts.addEventListener('loadingdone', nachSchriften);
     document.fonts.ready.then(nachSchriften);
@@ -1683,8 +1913,319 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     if (rollBild) return;
     rollBild = requestAnimationFrame(() => { rollBild = 0; einpassen(zeileZeigenEl, ZB.aktiv); einpassen(zeileOffenEl, ZB.offen); if (bandzeile.classList.contains('ruht')) einpassen(zeileRuheEl, ruheBuch()); sichtZeichnen(); });
   }, { passive: true });
+  const regalAbschnitt = $('#gelesen'), regalAuf = $('#regal-auf'), vorwortMehr = $('#vorwort-mehr'), zeitbandEl = $('#zeitband');
+  const regalTitel = $('#gelesen-titel'), vorwortErst = $('#vorwort-erst'), vorwortEl = $('#gelesen-vorwort');
+  const ganzeEl = regalAbschnitt ? $('.ganze', regalAbschnitt) : null;
+  const kopfEl = regalAuf ? regalAuf.parentElement : null;
+  const zurueckNav = document.documentElement.classList.contains('zurueck');
+  let bauEnde = 0, bauRoll = 0, offenSeit = 0, rollFrei = false, wechselSeit = -1e9;
+  const zuschnitte = [];
+  function kurve(x1, y1, x2, y2) {
+    const b = (a, c, t) => 3 * a * t * (1 - t) * (1 - t) + 3 * c * t * t * (1 - t) + t * t * t;
+    return u => {
+      if (u <= 0) return 0;
+      if (u >= 1) return 1;
+      let lo = 0, hi = 1, t = u;
+      for (let i = 0; i < 22; i++) { t = (lo + hi) / 2; if (b(x1, x2, t) < u) lo = t; else hi = t; }
+      return b(y1, y2, t);
+    };
+  }
+  const KLAPP_KURVE = 'cubic-bezier(.4, 0, .3, 1)', ZU_KURVE = 'cubic-bezier(.3, 0, .2, 1)';
+  const klappKurve = kurve(.4, 0, .3, 1), zuKurve = kurve(.3, 0, .2, 1);
+  const AUF_DAUER = 1400, AUF_LEGENDE = 1090, ZU_DAUER = 800, ZU_BLENDE = 300;
+  function woerterSetzen() {
+    if (!vorwortMehr || vorwortMehr.querySelector('.vw')) return;
+    const text = vorwortMehr.textContent;
+    vorwortMehr.textContent = '';
+    text.split(/(\s+)/).forEach(t => {
+      if (!t) return;
+      if (/^\s+$/.test(t)) { vorwortMehr.appendChild(document.createTextNode(t)); return; }
+      const w = document.createElement('span');
+      w.className = 'vw'; w.textContent = t;
+      vorwortMehr.appendChild(w);
+    });
+  }
+  function woerterLoesen() { if (vorwortMehr && vorwortMehr.querySelector('.vw')) vorwortMehr.textContent = vorwortMehr.textContent; }
+  const GLANZ = { dauer: 750, nach: [1200, 6400, 11600], weg: 20000, abstand: 30000 };
+  const glanzEl = regalAuf ? $('.rz-glanz', regalAuf) : null;
+  let zeichenTimer = 0, eintrittTimer = 0, netzTimer = 0, ausSichtSeit = 0, letzterGlanz = -1e9;
+  function glaenzen() {
+    if (!glanzEl || ruhig || typeof glanzEl.animate !== 'function' || document.hidden || regalOffen()) return;
+    if (!regalAuf.classList.contains('gezeichnet') || !regalAuf.classList.contains('im-bild')) return;
+    letzterGlanz = performance.now();
+    glanzEl.animate([{ transform: 'translateY(19px)' }, { transform: 'translateY(-7px)' }], { duration: GLANZ.dauer, easing: KLAPP_KURVE });
+  }
+  function zeichenFertig() {
+    if (!regalAuf || regalAuf.classList.contains('gezeichnet')) return;
+    clearTimeout(zeichenTimer); clearTimeout(eintrittTimer); clearTimeout(netzTimer);
+    regalAuf.classList.remove('wartet', 'zeichnet');
+    regalAuf.classList.add('gezeichnet');
+  }
+  function zeichnen() {
+    if (!regalAuf.classList.contains('wartet')) return;
+    clearTimeout(eintrittTimer); clearTimeout(netzTimer);
+    regalAuf.classList.remove('wartet');
+    regalAuf.classList.add('zeichnet');
+    zeichenTimer = setTimeout(() => { zeichenFertig(); GLANZ.nach.forEach(ms => setTimeout(glaenzen, ms)); }, 1650);
+  }
+  if (regalAuf) {
+    const beobachtbar = 'IntersectionObserver' in window;
+    regalAuf.classList.add(ruhig || zurueckNav || !beobachtbar ? 'gezeichnet' : 'wartet');
+    if (!beobachtbar) regalAuf.classList.add('im-bild');
+    else {
+      new IntersectionObserver(e => {
+        const sicht = e[e.length - 1].isIntersecting, jetzt = performance.now();
+        regalAuf.classList.toggle('im-bild', sicht);
+        if (!sicht) { clearTimeout(netzTimer); if (!ausSichtSeit) ausSichtSeit = jetzt; return; }
+        const weg = ausSichtSeit ? jetzt - ausSichtSeit : 0;
+        ausSichtSeit = 0;
+        if (regalAuf.classList.contains('wartet')) netzTimer = setTimeout(zeichnen, 1200);
+        else if (weg >= GLANZ.weg && jetzt - letzterGlanz >= GLANZ.abstand) setTimeout(glaenzen, 400);
+      }).observe(regalAuf);
+      new IntersectionObserver(e => {
+        clearTimeout(eintrittTimer);
+        if (e[e.length - 1].isIntersecting && regalAuf.classList.contains('wartet')) eintrittTimer = setTimeout(zeichnen, 200);
+      }, { rootMargin: '0px 0px -25% 0px' }).observe(regalAuf);
+    }
+  }
+  function aufbauFertig() {
+    if (bauEnde) { clearTimeout(bauEnde); bauEnde = 0; }
+    if (bauRoll) { cancelAnimationFrame(bauRoll); bauRoll = 0; }
+    if (zeitbandEl) zeitbandEl.classList.remove('baut');
+    if (regalAbschnitt) {
+      regalAbschnitt.classList.remove('baut');
+      $$('[style*="--t"]', regalAbschnitt).forEach(el => el.style.removeProperty('--t'));
+    }
+    zuschnitte.forEach(z => z.gs.forEach(g => g.removeAttribute('clip-path')));
+    zuschnitte.length = 0;
+    $$('.zb-zuschnitt').forEach(d => d.remove());
+    woerterLoesen();
+  }
+  const TEMPO = { f: 1.65, ab: 1800, wort: 65 };
+  const zeit = ms => TEMPO.ab + ms * TEMPO.f;
+  const WELLE = { start: zeit(260), dauer: 1600 * TEMPO.f };
+  const FLANKE = .35;
+  const sanft = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  function herausziehen() {
+    aufbauFertig();
+    if (!zeitbandEl || !ZB.items.length) return;
+    bauEnde = setTimeout(aufbauFertig, zeit(5000));
+    const max = ZB.schmal ? Math.max(0, roll.scrollWidth - roll.clientWidth) : 0;
+    const padL = ZB.schmal ? parseFloat(getComputedStyle(roll).paddingLeft) || 0 : 0, breite = roll.clientWidth;
+    woerterSetzen();
+    const W = ZB.breite || 1;
+    const bei = (x, start, dauer) => start + dauer * Math.max(0, Math.min(1, x / W));
+    const setzen = (el, ms) => { if (el) el.style.setProperty('--t', String(Math.round(ms))); };
+    let spaet = 0, fahrt = null;
+    const merke = ms => { spaet = Math.max(spaet, ms); return ms; };
+    const NS = 'http://www.w3.org/2000/svg';
+    const aus = u => 1 - Math.pow(1 - u, 3);
+    function zuschnitt(gs, art, t0, d, x0, x1) {
+      gs = gs.filter(Boolean);
+      const svg = gs.length && gs[0].ownerSVGElement;
+      if (!svg) return;
+      const id = svg.id + '-' + art;
+      let cp = document.getElementById(id);
+      if (!cp) {
+        const defs = document.createElementNS(NS, 'defs');
+        defs.setAttribute('class', 'zb-zuschnitt');
+        cp = document.createElementNS(NS, 'clipPath');
+        cp.id = id; cp.setAttribute('clipPathUnits', 'userSpaceOnUse');
+        cp.appendChild(document.createElementNS(NS, 'path'));
+        defs.appendChild(cp); svg.insertBefore(defs, svg.firstChild);
+      }
+      gs.forEach(g => g.setAttribute('clip-path', `url(#${id})`));
+      const h = +svg.getAttribute('height') || 0;
+      zuschnitte.push({ gs, pfad: cp.firstChild, art, t0, d, x0, x1, oben: -14, unten: h + 30 });
+    }
+    function pfad(z, t) {
+      const p = Math.max(0, Math.min(1, (t - z.t0) / z.d)), L = z.x1 - z.x0, links = z.x0 - 24;
+      if (z.art === 'achse') {
+        const r = links + sanft(p) * (L + 48);
+        return `M${links} ${z.oben}H${r.toFixed(1)}V${z.unten}H${links}Z`;
+      }
+      const R = FLANKE * L, vorn = z.x0 + p * (L + R) + (p >= 1 ? 30 : 0);
+      let d = `M${links} ${z.oben}L${(vorn - R).toFixed(1)} ${z.oben}`;
+      [.82, .64, .48, .34, .22, .12, .05, 0].forEach(u => { d += `L${(vorn - R * u).toFixed(1)} ${(z.unten - aus(u) * (z.unten - z.oben)).toFixed(1)}`; });
+      return d + `L${links} ${z.unten}Z`;
+    }
+    [['zb-haupt', 'haupt', WELLE.start, WELLE.dauer], ['zb-kind', 'kind', zeit(760), 1350 * TEMPO.f], ['zb-warte', 'warte', zeit(1060), 1350 * TEMPO.f]].forEach(([id, folge, start, dauer]) => {
+      const g = $('#' + id + ' .zb-reihe'), f = ZB.folgen[folge];
+      if (!g || !f || !f.length) return;
+      const x0 = Math.min(...f.map(o => o.x)), x1 = Math.max(...f.map(o => o.x + o.w));
+      const t0 = bei(x0, start, dauer), d = Math.max(400 * TEMPO.f, dauer * (x1 - x0) / W * (1 + FLANKE));
+      zuschnitt([g, $('#' + id + ' .zb-bretter')], 'welle', t0, d, x0, x1);
+      if (folge === 'haupt') fahrt = { t0, d, x0, L: x1 - x0 };
+      merke(t0 + d);
+    });
+    const achseG = $('#zb-haupt .zb-achse');
+    if (achseG) zuschnitt([achseG], 'achse', zeit(80), 1500 * TEMPO.f, ZB.achse[0], ZB.achse[1]);
+    ZB.folgen.quer.forEach(o => setzen(document.getElementById(o.id), merke(bei(o.x + o.w / 2, WELLE.start, WELLE.dauer) + 520 * TEMPO.f)));
+    REGLER.forEach(r => {
+      const start = zeit(r.reihe === 'gelesen' ? 80 : r.reihe === 'kind' ? 620 : 920);
+      setzen(r.spur, start);
+      setzen(r.knopf, start + (r.reihe === 'gelesen' ? 760 : 1250) * TEMPO.f);
+    });
+    setzen($('.zb-schritte', zeitbandEl), zeit(1050));
+    setzen($('#bandzeile'), zeit(1500));
+    $$('.bandname', zeitbandEl).forEach((b, i) => setzen(b, zeit(i ? 980 : 680)));
+    setzen(ganzeEl, merke(zeit(2300)));
+    $$('.vw', vorwortMehr).forEach((w, i) => setzen(w, i * TEMPO.wort));
+    zeitbandEl.classList.add('baut');
+    regalAbschnitt.classList.add('baut');
+    const beginn = performance.now(), r = 60;
+    const weich = x => x > 8 * r ? x : r * Math.log1p(Math.exp(x / r));
+    const fahrtBei = t => {
+      if (!fahrt) return max;
+      const p = Math.max(0, Math.min(1, (t - fahrt.t0) / fahrt.d)), vorn = fahrt.x0 + p * fahrt.L * (1 + FLANKE);
+      const s = weich(padL + vorn - .78 * breite);
+      return Math.max(0, Math.min(max, max - weich(max - s)));
+    };
+    if (ZB.schmal) roll.scrollLeft = 0;
+    const takt = jetzt => {
+      const t = jetzt - beginn;
+      zuschnitte.forEach(z => z.pfad.setAttribute('d', pfad(z, t)));
+      if (ZB.schmal) roll.scrollLeft = t < spaet ? Math.round(fahrtBei(t)) : max;
+      bauRoll = t < spaet ? requestAnimationFrame(takt) : 0;
+    };
+    zuschnitte.forEach(z => z.pfad.setAttribute('d', pfad(z, 0)));
+    bauRoll = requestAnimationFrame(takt);
+    clearTimeout(bauEnde);
+    bauEnde = setTimeout(aufbauFertig, spaet + 500 * TEMPO.f);
+  }
+  let klappLaeufe = [];
+  function laufen(el, kf, o) {
+    if (!el || !el.animate) return null;
+    const a = el.animate(kf, Object.assign({ easing: KLAPP_KURVE }, o));
+    klappLaeufe.push(a);
+    return a;
+  }
+  function klappEnde() {
+    const l = klappLaeufe; klappLaeufe = [];
+    l.forEach(a => { try { a.cancel(); } catch (e) { } });
+    if (regalAbschnitt) regalAbschnitt.classList.remove('klappt');
+  }
+  const flussMasse = () => [zeitbandEl, ganzeEl].filter(Boolean).map(el => ({ el, h: el.offsetHeight, m: parseFloat(getComputedStyle(el).marginTop) || 0 }));
+  let rollLauf = 0;
+  const HALT = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  function rollenHalten() {
+    if (rollLauf) cancelAnimationFrame(rollLauf);
+    rollLauf = 0;
+    HALT.forEach(t => window.removeEventListener(t, rollenHalten, true));
+  }
+  function rollen(d, dauer, f) {
+    rollenHalten();
+    const y0 = window.scrollY, t0 = performance.now(), k = f || klappKurve;
+    HALT.forEach(t => window.addEventListener(t, rollenHalten, { capture: true, passive: true }));
+    const schritt = jetzt => {
+      const t = Math.min(1, Math.max(0, (jetzt - t0) / dauer));
+      window.scrollTo(0, y0 + d * k(t));
+      if (t < 1) rollLauf = requestAnimationFrame(schritt); else rollenHalten();
+    };
+    rollLauf = requestAnimationFrame(schritt);
+  }
+  function rollWeg() {
+    if (!regalTitel || !zeitbandEl) return 0;
+    const unten = (document.getElementById('zb-regler') || zeitbandEl).getBoundingClientRect().bottom, H = window.innerHeight;
+    if (unten <= H - 12) return 0;
+    const d = Math.min(unten - H + 24, regalTitel.getBoundingClientRect().top - 12);
+    return d > 2 ? d : 0;
+  }
+  function regalInSicht(bewegt) {
+    const d = rollWeg();
+    if (!d) return;
+    if (bewegt) rollen(d, AUF_DAUER); else { rollenHalten(); window.scrollBy(0, d); }
+  }
+  HALT.forEach(t => window.addEventListener(t, () => { rollFrei = false; }, { capture: true, passive: true }));
+  function regalNachSchrift() {
+    if (regalAbschnitt && regalOffen() && rollFrei && performance.now() - offenSeit < 4000) regalInSicht(rollLauf !== 0);
+  }
+  function knopfSetzen(auf) {
+    regalAuf.setAttribute('aria-expanded', String(auf));
+  }
+  const meinen = an => { if (kopfEl) kopfEl.classList.toggle('gemeint', an); };
+  let mausAufZeichen = false;
+  function regalOeffnen(bewegt) {
+    if (!regalAbschnitt) return;
+    const schloss = regalAbschnitt.classList.contains('schliesst');
+    if (regalOffen() && !schloss) return;
+    wechselSeit = performance.now();
+    knopfSetzen(true);
+    if (schloss) { rollenHalten(); regalAbschnitt.classList.remove('schliesst'); klappEnde(); return; }
+    zeichenFertig();
+    meinen(mausAufZeichen);
+    const h0 = vorwortEl ? vorwortEl.offsetHeight : 0;
+    regalAbschnitt.classList.add('offen');
+    if (ZB.veraltet !== false || !ZB.items.length || ZB.gemessen !== roll.clientWidth) bandBauen();
+    offenSeit = performance.now(); rollFrei = true;
+    if (!bewegt || ruhig) { regalInSicht(false); return; }
+    const h1 = vorwortEl ? vorwortEl.offsetHeight : 0, masse = flussMasse(), d = rollWeg();
+    herausziehen();
+    regalAbschnitt.classList.add('klappt');
+    laufen(vorwortEl, [{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: AUF_LEGENDE });
+    masse.forEach(({ el, h, m }) => laufen(el, [{ height: '0px', marginTop: '0px' }, { height: h + 'px', marginTop: m + 'px' }], { duration: AUF_DAUER }));
+    const letzter = klappLaeufe[klappLaeufe.length - 1];
+    if (letzter) letzter.onfinish = () => { if (!regalAbschnitt.classList.contains('schliesst')) klappEnde(); };
+    if (d) rollen(d, AUF_DAUER);
+  }
+  function regalSchliessen(sofort) {
+    if (!regalAbschnitt || !regalOffen() || regalAbschnitt.classList.contains('schliesst')) return;
+    wechselSeit = performance.now();
+    const fokus = document.activeElement;
+    if (fokus && fokus !== regalAuf && [zeitbandEl, vorwortMehr, ganzeEl].some(el => el && el.contains(fokus))) regalAuf.focus({ preventScroll: true });
+    aufbauFertig(); rollenHalten(); klappEnde(); rollFrei = false;
+    knopfSetzen(false);
+    const zu = () => { klappEnde(); regalAbschnitt.classList.remove('offen', 'schliesst'); };
+    if (ruhig || sofort) { zu(); return; }
+    const h1 = vorwortEl ? vorwortEl.offsetHeight : 0, masse = flussMasse();
+    let h0 = h1;
+    if (vorwortEl && vorwortMehr) {
+      vorwortMehr.style.display = 'none'; vorwortEl.style.textWrap = 'wrap';
+      h0 = vorwortEl.offsetHeight;
+      vorwortMehr.style.display = ''; vorwortEl.style.textWrap = '';
+    }
+    const kuerzer = (h1 - h0) + masse.reduce((a, x) => a + x.h + x.m, 0);
+    const maxNachher = Math.max(0, document.documentElement.scrollHeight - kuerzer - window.innerHeight);
+    regalAbschnitt.classList.add('schliesst', 'klappt');
+    laufen(vorwortMehr, [{ opacity: 1 }, { opacity: 0 }], { duration: ZU_BLENDE, fill: 'forwards' });
+    laufen(vorwortEl, [{ height: h1 + 'px' }, { height: h0 + 'px' }], { duration: ZU_DAUER, easing: ZU_KURVE, fill: 'forwards' });
+    masse.forEach(({ el, h, m }) => {
+      laufen(el, [{ opacity: 1 }, { opacity: 0 }], { duration: ZU_BLENDE, fill: 'forwards' });
+      laufen(el, [{ height: h + 'px', marginTop: m + 'px' }, { height: '0px', marginTop: '0px' }], { duration: ZU_DAUER, easing: ZU_KURVE, fill: 'forwards' });
+    });
+    if (window.scrollY > maxNachher + 1) rollen(maxNachher - window.scrollY, ZU_DAUER, zuKurve);
+    const letzter = klappLaeufe[klappLaeufe.length - 1];
+    if (letzter) letzter.onfinish = () => { if (regalAbschnitt.classList.contains('schliesst')) zu(); };
+    else zu();
+  }
+  if (regalAuf && regalAbschnitt) {
+    const zuFrueh = () => performance.now() - wechselSeit < 400;
+    regalAuf.addEventListener('click', e => {
+      if (e.detail > 1 || zuFrueh()) return;
+      if (regalOffen() && !regalAbschnitt.classList.contains('schliesst')) regalSchliessen();
+      else regalOeffnen(e.detail !== 0);
+    });
+    [regalTitel, vorwortErst].filter(Boolean).forEach(el => {
+      el.addEventListener('click', e => {
+        if ((regalOffen() && !regalAbschnitt.classList.contains('schliesst')) || e.detail > 1 || zuFrueh()) return;
+        const markiert = window.getSelection ? String(window.getSelection()) : '';
+        if (!markiert) regalOeffnen(true);
+      });
+      el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !regalOffen()) meinen(true); });
+      el.addEventListener('pointerleave', () => meinen(false));
+    });
+    regalAuf.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { mausAufZeichen = true; meinen(true); } });
+    regalAuf.addEventListener('pointerleave', () => { mausAufZeichen = false; meinen(false); });
+    regalAuf.addEventListener('focus', () => { let fv = false; try { fv = regalAuf.matches(':focus-visible'); } catch (e) { } kopfEl.classList.toggle('fokus', fv); });
+    regalAuf.addEventListener('blur', () => kopfEl.classList.remove('fokus'));
+    ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchstart'].forEach(t => zeitbandEl.addEventListener(t, () => { if (zeitbandEl.classList.contains('baut')) aufbauFertig(); }, { capture: true, passive: true }));
+    const zumRegal = () => /^#(?:gelesen|gelesen-titel|zeitband)$/.test(location.hash);
+    if (zumRegal()) regalOeffnen(false);
+    window.addEventListener('hashchange', () => { if (zumRegal()) regalOeffnen(false); });
+    window.addEventListener('pageshow', e => { if (e.persisted && !zumRegal()) regalSchliessen(true); });
+  }
   bandBauen();
-  F.schriften(3000).then(() => { regalZeichnen(); bandBauen(); ankerSetzen(); zielAnfahren(); });
+  F.schriften(3000).then(() => { regalZeichnen(); bandBauen(); ankerSetzen(); zielAnfahren(); if (regalOffen() && rollFrei && performance.now() - offenSeit < 4000) regalInSicht(rollLauf !== 0); });
   let breiteVorher = window.innerWidth, warte = null;
   window.addEventListener('resize', () => {
     clearTimeout(warte);

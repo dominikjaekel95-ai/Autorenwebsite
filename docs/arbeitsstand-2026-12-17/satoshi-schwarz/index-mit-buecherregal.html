@@ -226,19 +226,21 @@ html:not(.js) .ebenen, html:not(.js) .globusseite > .globus { display: none; }
    Papier (der Titel in Papier ist darauf unsichtbar), ohne Kontur aus Schatten, auch nicht beim Zeigen oder als Ziel eines Ankers.
    Erst zeichnet sich in Tinte die Kante der Fläche, die fertig Tinte ist (innen an seiner Kontur in Papier, die bleibt): vier
    Striche, jeder so breit wie diese Kontur, also vom Browser genauso gerundet (durchsichtiger Rand, Fläche in Tinte). Sie wachsen
-   nacheinander in einem Zug, am Brett beginnend hinauf, über den Kopf, hinab und zuletzt am Brett entlang. Ist der Strich
-   geschlossen, steigt darin die Tinte vom Brett auf, mit weicher Kante, und spart den Titel aus: er erscheint in Papier, in
-   Leserichtung von unten nach oben. Alles nur mit transform (Skript): es läuft im Compositor und stockt nicht, wenn die Seite gerade
-   rechnet. Am Ende fallen Striche und Tinte weg, und der Rücken ist wieder genau der von vorher. Ohne Skript, bei reduzierter
-   Bewegung, bei erzwungenen Farben und nach der Zurück-Taste steht er gleich so da */
+   nacheinander in einem Zug, am Brett beginnend hinauf, über den Kopf, hinab und zuletzt am Brett entlang. Fehlt ihm nur noch ein
+   Stück am Brett, steigt darin die Tinte vom Brett auf, nimmt diesen Rest mit und spart den Titel aus: er erscheint in Papier, in
+   Leserichtung von unten nach oben. Ihre Kante ist nur 2 px weich, so viel wie die Kantenglättung: sie steigt als Linie in Tinte,
+   nicht als grauer Schleier, wie es sonst auf der Seite keine unscharfe Kante gibt (Designprüfung vom 18. Dezember; vorher 8 px).
+   Alles nur mit transform (Skript): es läuft im Compositor und stockt nicht, wenn die Seite gerade rechnet. Am Ende fallen Striche
+   und Tinte weg, und der Rücken ist wieder genau der von vorher. Ohne Skript, bei reduzierter Bewegung, bei erzwungenen Farben und
+   nach der Zurück-Taste steht er gleich so da */
 .stueck.eigen.dunkel.wartet { background: var(--papier); box-shadow: none; }
 .stueck.wartet > .strich { position: absolute; border: 0 solid transparent; background: var(--tinte); pointer-events: none; }
 .stueck.wartet > .strich.l { left: 0; top: 0; bottom: 0; border-left-width: .75px; transform-origin: 50% 100%; transform: scaleY(0); }
 .stueck.wartet > .strich.o { left: 0; right: 0; top: 0; border-top-width: .75px; transform-origin: 0 50%; transform: scaleX(0); }
 .stueck.wartet > .strich.r { right: 0; top: 0; bottom: 0; border-right-width: .75px; transform-origin: 50% 0; transform: scaleY(0); }
 .stueck.wartet > .strich.u { left: 0; right: 0; bottom: 0; border-bottom-width: .75px; transform-origin: 100% 50%; transform: scaleX(0); }
-/* Die Tinte: so hoch wie die Fläche und ihre weiche Kante darüber; sie steigt aus dem Brett, bis die Kante über dem Kopf liegt */
-.stueck.wartet > .tinte { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 8px); background: linear-gradient(to top, var(--tinte) calc(100% - 8px), transparent); transform: translateY(100%); pointer-events: none; }
+/* Die Tinte: so hoch wie die Fläche und ihre Kante von 2 px darüber; sie steigt aus dem Brett, bis die Kante über dem Kopf liegt */
+.stueck.wartet > .tinte { position: absolute; left: 0; right: 0; bottom: 0; height: calc(100% + 2px); background: linear-gradient(to top, var(--tinte) calc(100% - 2px), transparent); transform: translateY(100%); pointer-events: none; }
 /* Erscheint das Regal in der Folge der Seite (Skript, regalEinblenden), legt sich statt der Deckkraft des Bilds ein Schleier in
    Papier darüber und blendet aus, im Bild dasselbe. Über Satoshi hat er ein Loch (clip-path, Skript), so zeichnet sich sein Strich
    von Anfang an klar. z-index: Rücken und Brett stehen in der Folge der Flexbox (order 1) sonst über ihm */
@@ -1298,17 +1300,19 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
   const staerkePx = b => 18 + .03 * (b.p || 250);
   /* Satoshi zeichnet sich selbst (Dominik, 17. Dezember 2026; wie die Flaschenpost auf briefe-an-juliet.html) und steht danach in
      Tinte wie die übrigen eigenen Rücken („Vielleicht trotzdem das Buch schwarz am Ende.“), einmal, beim ersten Sichtbarwerden, wenn
-     der Tab zu sehen ist. Erst die Kontur in einem Strich, 1,1 s wie der Rumpf der Flaschenpost und in ihrer Kurve. Ist er
-     geschlossen (nach 1,05 s, dann fehlt am Brett weniger als ein Pixel), steigt darin die Tinte, 0,8 s in derselben Kurve, und spart
-     den Titel aus, der so in Leserichtung erscheint; zusammen 1,85 s. Alles nur mit transform (Stil oben): es läuft im Compositor und
-     stockt nicht, auch wenn die Seite gerade rechnet.
+     der Tab zu sehen ist. Erst die Kontur in einem Strich, 1,1 s wie der Rumpf der Flaschenpost und in ihrer Kurve. Fehlt ihm nur
+     noch ein Stück am Brett (nach 0,95 s, 1,6 % des Wegs, bei 1440 × 900 rund 6 px), steigt darin die Tinte, 0,6 s in derselben
+     Kurve: sie deckt das Brett nach rund 40 ms, bevor der Strich dort ankommt, sein Rest geht in ihr auf. Sie spart den Titel aus, der
+     so in Leserichtung erscheint; zusammen 1,55 s. Alles nur mit transform (Stil oben): es läuft im Compositor und stockt nicht, auch
+     wenn die Seite gerade rechnet.
      - Im ersten Bildschirm gehört er zum Nebenbild der Folge (FSeite.folge, eigen: regalEinblenden unten). Das Regal erscheint wie
        bisher in 1,2 s, unter einem Schleier mit einem Loch über Satoshi; er beginnt bei 10 % der Blende, in voller Tinte. Sein Strich
        ist zu rund 87 % gezogen, wenn der Globus kommt (die Blende des Regals ist dann zu 70 % gelaufen); die Tinte steigt, während
-       der Globus erscheint, und er steht ganz, rund 0,27 s bevor der Globus steht; der Globus bleibt das Letzte. Die Zeiten der Folge
-       ändern sich nicht; in ihrer Kurzform läuft alles in 0,7-facher Zeit. Kommt das Regal später als geplant (langsames Netz,
-       langsames Gerät), beginnt der Globus schon 0,4 s nach ihm; dann zeichnet Satoshi sich so viel schneller, dass er trotzdem
-       spätestens 0,2 s vor dem Ende des Globus steht (regalEinblenden).
+       der Globus zu erscheinen beginnt, und er steht ganz, rund 0,57 s bevor der Globus steht: so lange gehört die Blende dem Globus
+       allein, er bleibt das Letzte (Designprüfung vom 18. Dezember; vorher Tinte ab 1,05 s, 0,8 s, er stand 0,27 s vor dem Globus).
+       Die Zeiten der Folge ändern sich nicht; in ihrer Kurzform läuft alles in 0,7-facher Zeit. Kommt das Regal später als geplant
+       (langsames Netz, langsames Gerät), beginnt der Globus schon 0,4 s nach ihm; dann zeichnet Satoshi sich so viel schneller, dass
+       er trotzdem spätestens 0,2 s vor dem Ende des Globus steht (regalEinblenden).
      - Liegt er beim Aufruf im ersten Bildschirm, ohne dass die Folge ihn zeigt (Tab im Hintergrund geladen, ein Griff des Lesers
        vor dem Regal), beginnt er, sobald etwas von ihm zu sehen ist, auch wenn sein Fuß unter dem Fensterrand liegt (1280 × 800,
        1366 × 768): eine leere Stelle im Regal sähe aus wie ein fehlendes Buch.
@@ -1321,7 +1325,7 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
      Papier, nur die Farben des Systems), nach der Zurück-Taste und ohne Element.animate steht er gleich ganz da, ebenso, wenn man
      die Seite verlässt, bevor er fertig ist (Rückkehr aus dem Zurück-Cache). Alle übrigen Rücken bleiben, wie sie sind */
   // abstand: so bald nach einem späten Regal beginnt der Globus (FOLGE.abstand, seite.js); puffer: so lange vor seinem Ende steht er
-  const STIFT = { strich: 1100, tinteAb: 1050, tinte: 800, ab: .1, blende: 1200, abstand: 400, puffer: 200, kurve: 'cubic-bezier(.45, .05, .35, 1)' };
+  const STIFT = { strich: 1100, tinteAb: 950, tinte: 600, ab: .1, blende: 1200, abstand: 400, puffer: 200, kurve: 'cubic-bezier(.45, .05, .35, 1)' };
   const stift = { fertig: ruhig || document.documentElement.classList.contains('zurueck') || typeof Element.prototype.animate !== 'function' || !!(window.matchMedia && matchMedia('(forced-colors: active)').matches), t0: null, vor: 0, f: 1, gerollt: false, laeufe: [], bild: 0, uhr: 0 };
   const stiftDauer = () => stift.vor + (STIFT.tinteAb + STIFT.tinte) * stift.f;
   const satoshiRuecken = () => $('.stueck[data-werk="satoshi"]', regalFlaeche);
@@ -1343,11 +1347,11 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
     const striche = [kante('l', 'Y', 0, h / u), kante('o', 'X', h / u, (h + w) / u), kante('r', 'Y', (h + w) / u, (2 * h + w) / u), kante('u', 'X', (2 * h + w) / u, 1)].filter(Boolean);
     /* Ist der Strich geschlossen, stehen die Striche fest (transform: none, ohne Lauf): Im Compositor rundet der Browser sie bei
        gebrochenem Geräte-Pixelverhältnis mitunter auf ganze Gerätepixel, fest gezeichnet liegen sie genau am Rand der Fläche, die
-       danach die Tinte füllt */
+       die Tinte füllt */
     Promise.all(striche.map(a => a.finished)).then(() => striche.forEach(a => { if (a.effect.target) a.effect.target.style.transform = 'none'; a.cancel(); }), () => {});
     const laeufe = striche.slice();
-    /* Die Tinte steigt vom Brett, bis ihre weiche Kante über dem Kopf liegt (dort schneidet der Rücken sie ab). Der Titel liegt quer
-       und liest sich von unten nach oben: sie gibt ihn in Leserichtung frei */
+    /* Die Tinte steigt vom Brett, bis ihre Kante über dem Kopf liegt (dort schneidet der Rücken sie ab). Der Titel liegt quer und
+       liest sich von unten nach oben: sie gibt ihn in Leserichtung frei */
     const tinte = $('.tinte', b);
     if (tinte) laeufe.push(tinte.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: STIFT.tinte * stift.f, delay: stift.vor + STIFT.tinteAb * stift.f, easing: STIFT.kurve, fill: 'both' }));
     stift.laeufe = laeufe.filter(Boolean);
@@ -1405,7 +1409,8 @@ html[data-ausgabe="platzhalter"]:not(.js) #schreiben { padding-top: 0; }
      also, wo er ist, unter dem Schleier und ohne eigene Ebene, und sein Strich ist von Anfang an klar. Ist etwas von ihm im Bild,
      zeichnet er sich ab STIFT.ab der Blende. Der Globus beginnt frühestens zu seiner Planzeit, ist das Regal spät, schon
      STIFT.abstand nach ihm; Satoshi steht spätestens STIFT.puffer vor dessen Ende, sonst läuft er schneller (nach Plan 1-fach, spät
-     0,8-fach, in der Kurzform 0,69-fach, spät 0,59-fach). Steht er schon (erzwungene Farben), blendet die Folge das Regal wie vorher */
+     bis 0,96-fach, in der Kurzform 0,7-fach wie die Folge, auch spät). Steht er schon (erzwungene Farben), blendet die Folge das Regal
+     wie vorher */
   function regalEinblenden(el, dauer) {
     if (!el.animate || stift.fertig) return null;
     // Ab hier zählt die Folge den Globus (seite.js, s1) und Satoshi seine Läufe; gemessen vor dem Loch, für das der Browser rechnet
